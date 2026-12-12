@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.16 - first crypto paper-trading research snapshot (grok-preflight)
+
+Research artefacts only — **no `alphalab` package code change** (package remains 0.15.1).
+
+- **`results/v0.16-2026-12-12/`** — opening night of the external `grok-preflight` Solana
+  memecoin paper run (started 2026-12-12 ~23:00 GMT). Seven-gate GO/NO-GO safety filter;
+  Helius paper trading; outcomes at +1h/+6h/+24h/+72h not yet priced.
+- **Source of truth:** committed SQLite dump snapshot at **23:44:08 UTC** — **70** coins
+  checked, **8** GO, **56** gate rejects, **6** infra failures, GO rate of judged **12.5%**.
+  Liquidity (29) and sell-sim (18) lead rejects. P&L / win rate / median / worst: **null**.
+- **Honest status:** no P&L, tiny sample, **not evidence of alpha**. Design findings
+  (RugCheck cache, decoy pools, DLMM ownership, Jupiter no-route on RugCheck-new) are
+  checker-engineering notes, not return claims.
+- Bot 23:37 GMT status (54 / 6 / 44 / 4) retained under `sources/` for comparison only.
+
 ## v0.15.1 - artefact integrity (ledger, library, revalidation)
 
 - **`alphalab repair`** — dry-run by default; with `--apply`, migrates mixed-width

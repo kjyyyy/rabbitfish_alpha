@@ -273,6 +273,13 @@ See `results/`. No discovered factor has ever passed a Deflated-Sharpe test that
 every trial; the strongest in-sample factors lose about two-thirds of their IC after discovery;
 and no strategy has earned more than the "research-aid" tier.
 
+**v0.16** (`results/v0.16-2026-12-12/`) is the first crypto research snapshot in this repo: the
+opening night of an external `grok-preflight` Solana memecoin **paper** run (7-gate GO/NO-GO
+safety filter on Helius). Dump at 23:44 UTC on 2026-12-12: **70** checked, **8** GO, **56**
+rejected, **6** infra; liquidity and sell-sim lead. **No P&L yet**, sample is tiny, and
+**nothing here is evidence of alpha** — design findings about RugCheck caching, decoy pools and
+DLMM ownership are checker hygiene, not a return claim.
+
 The v0.3 portfolio layer produced the two most useful findings so far:
 
 - **No-trade bands** cut turnover from 99% to 79% per rebalance and lifted the information ratio

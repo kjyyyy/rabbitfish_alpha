@@ -1,0 +1,44 @@
+{
+  "coins_checked": 54,
+  "go": 6,
+  "rejected": 44,
+  "infra_failures": 4,
+  "go_rate_pct_of_judged": 12.0,
+  "nogo_by_gate": {
+    "3_liquidity": 24,
+    "2_sell_sim": 14,
+    "4_holders": 4,
+    "6_chase_impact": 1,
+    "1_authority": 1
+  },
+  "infra_by_gate": {
+    "4_holders": 4
+  },
+  "paper_pnl": {
+    "positions_with_outcome": 0,
+    "total_sol": 0.0,
+    "win_rate_pct": null,
+    "median_pct": null,
+    "worst_pct": null
+  },
+  "rejected_then_ran_2x": [],
+  "ran_2x_by_gate": {},
+  "go_then_fell_90pct": [],
+  "outcomes_pending": 208,
+  "signals_by_source": {
+    "dexscreener_profiles": 28,
+    "rugcheck_new": 27
+  },
+  "last_check": 1797118665.1680768
+}
+
+Coins checked: 54 (GO 6, rejected by a gate 44, infra failures 4)
+GO rate (of coins a gate actually judged): 12.0%
+NO-GO by gate: 3_liquidity 24, 2_sell_sim 14, 4_holders 4, 6_chase_impact 1, 1_authority 1
+Infra failures (timeouts/RPC errors, kept out of gate stats): 4_holders 4
+Paper P&L on GO buys (0 with an outcome so far): total 0.0 SOL, win rate None%, median None%, worst None%
+Rejected then ran 2x+: 0 by gate {}
+GO then fell 90%+: 0
+Outcome quotes still pending: 208
+Signals by source: {'dexscreener_profiles': 28, 'rugcheck_new': 27}
+Last check: 2026-12-12 23:37 GMT
