@@ -1,0 +1,90 @@
+{
+  "version": "v0.16-2026-12-12",
+  "title": "grok-preflight opening night paper trading",
+  "claim_tier": null,
+  "evidence_of_alpha": false,
+  "market": "solana_memecoin",
+  "mode": "paper",
+  "strategy": "grok-preflight_7_gate_go_nogo",
+  "snapshot": {
+    "source_of_truth": "sources/paper-db-dump.sql",
+    "sha256": "6f9d3d29e1446d0f172817cbb71fe2b9b8c56c59fdc573871f6e2cd2e9a6fd8a",
+    "max_check_ts_utc": "2026-12-12T23:44:08.104167+00:00",
+    "min_check_ts_utc": "2026-12-12T23:11:52.230193+00:00",
+    "note": "Dump taken later than the bot 23:37 GMT status report; dump counts are authoritative for this folder."
+  },
+  "funnel": {
+    "coins_checked": 70,
+    "go": 8,
+    "rejected": 56,
+    "infra_failures": 6,
+    "go_rate_pct_of_judged": 12.5,
+    "nogo_by_gate": {
+      "1_authority": 2,
+      "2_sell_sim": 18,
+      "3_liquidity": 29,
+      "4_holders": 6,
+      "5_creator": 0,
+      "6_chase_impact": 1,
+      "7_freshness": 0
+    },
+    "infra_by_gate": {
+      "4_holders": 5,
+      "3_liquidity_recheck": 1
+    }
+  },
+  "signals_by_source": {
+    "dexscreener_profiles": 34,
+    "rugcheck_new": 37
+  },
+  "checks_by_source": {
+    "dexscreener_profiles": {"go": 8, "reject": 19, "infra": 6},
+    "rugcheck_new": {"go": 0, "reject": 37, "infra": 0}
+  },
+  "sell_sim_no_routes": {
+    "count": 16,
+    "all_from_source": "rugcheck_new"
+  },
+  "paper_pnl": {
+    "positions_with_outcome": 0,
+    "total_sol": null,
+    "win_rate_pct": null,
+    "median_pct": null,
+    "worst_pct": null
+  },
+  "outcomes": {
+    "rows_total": 280,
+    "pending": 268,
+    "no_position": 12,
+    "priced": 0,
+    "go_pending": 32,
+    "horizons_h": [1, 6, 24, 72],
+    "rejected_then_ran_2x": null,
+    "go_then_fell_90pct": null
+  },
+  "go_paper_size_sol": {
+    "base": 0.1,
+    "observed_on_all_gos": 0.05,
+    "reason": "creator history missing -> size x0.5 on every GO in this dump"
+  },
+  "earlier_bot_report_2026-12-12T23:37Z": {
+    "source": "sources/paper-report-2026-12-12.txt",
+    "coins_checked": 54,
+    "go": 6,
+    "rejected": 44,
+    "infra_failures": 4,
+    "go_rate_pct_of_judged": 12.0,
+    "outcomes_pending": 208,
+    "note": "Not the source of truth for this folder; retained for comparison only."
+  },
+  "design_findings": [
+    "rugcheck_liquidity_account_field_shape_crash",
+    "rugcheck_report_caching_without_timestamp",
+    "decoy_pool_ranking_exploit",
+    "meteora_dlmm_onchain_ownership",
+    "jupiter_no_route_common_on_rugcheck_new",
+    "solana_v1_tx_holder_scan_breakage"
+  ],
+  "alphalab_package_version": "0.15.1",
+  "alphalab_code_changed": false
+}

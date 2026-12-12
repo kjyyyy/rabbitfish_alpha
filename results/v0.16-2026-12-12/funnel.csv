@@ -1,0 +1,34 @@
+snapshot_utc,metric,gate,source,count,note
+2026-12-12T23:44:08Z,coins_checked,,,70,from paper-db-dump.sql checks
+2026-12-12T23:44:08Z,go,,,8,
+2026-12-12T23:44:08Z,rejected,,,56,category=reject
+2026-12-12T23:44:08Z,infra_failures,,,6,category=infra; excluded from gate reject stats
+2026-12-12T23:44:08Z,go_rate_pct_of_judged,,,12.5,100*go/(go+rejected)
+2026-12-12T23:44:08Z,nogo,1_authority,,2,
+2026-12-12T23:44:08Z,nogo,2_sell_sim,,18,
+2026-12-12T23:44:08Z,nogo,3_liquidity,,29,
+2026-12-12T23:44:08Z,nogo,4_holders,,6,
+2026-12-12T23:44:08Z,nogo,5_creator,,0,
+2026-12-12T23:44:08Z,nogo,6_chase_impact,,1,
+2026-12-12T23:44:08Z,nogo,7_freshness,,0,
+2026-12-12T23:44:08Z,infra,4_holders,,5,
+2026-12-12T23:44:08Z,infra,3_liquidity_recheck,,1,
+2026-12-12T23:44:08Z,sell_sim_no_routes,2_sell_sim,rugcheck_new,16,jupiter NO_ROUTES_FOUND
+2026-12-12T23:44:08Z,signals,,dexscreener_profiles,34,
+2026-12-12T23:44:08Z,signals,,rugcheck_new,37,
+2026-12-12T23:44:08Z,checks_go,,dexscreener_profiles,8,
+2026-12-12T23:44:08Z,checks_reject,,dexscreener_profiles,19,
+2026-12-12T23:44:08Z,checks_infra,,dexscreener_profiles,6,
+2026-12-12T23:44:08Z,checks_go,,rugcheck_new,0,
+2026-12-12T23:44:08Z,checks_reject,,rugcheck_new,37,
+2026-12-12T23:44:08Z,checks_infra,,rugcheck_new,0,
+2026-12-12T23:44:08Z,outcomes_pending,,,268,
+2026-12-12T23:44:08Z,outcomes_no_position,,,12,
+2026-12-12T23:44:08Z,outcomes_priced,,,0,
+2026-12-12T23:44:08Z,positions_with_outcome,,,0,
+2026-12-12T23:44:08Z,paper_pnl_sol,,,,null; no priced outcomes
+2026-12-12T23:44:08Z,win_rate_pct,,,,null
+2026-12-12T23:44:08Z,median_pct,,,,null
+2026-12-12T23:44:08Z,worst_pct,,,,null
+2026-12-12T23:44:08Z,rejected_then_ran_2x,,,,null; horizons not elapsed
+2026-12-12T23:44:08Z,go_then_fell_90pct,,,,null; horizons not elapsed
