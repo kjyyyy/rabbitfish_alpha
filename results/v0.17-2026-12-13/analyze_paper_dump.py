@@ -875,7 +875,7 @@ def main() -> None:
                 "total_pnl_sol_6h",
             ]
         )
-        for v, c in zip(variants, comparisons):
+        for v, c in zip(variants, comparisons, strict=False):
             m6 = v["by_horizon"]["6"]
             w.writerow(
                 [
