@@ -1,0 +1,3949 @@
+{
+  "version": "v0.17-2026-12-13",
+  "title": "grok-preflight paper trading \u2014 first outcomes (~10h)",
+  "claim_tier": null,
+  "evidence_of_alpha": false,
+  "market": "solana_memecoin",
+  "mode": "paper",
+  "strategy": "grok-preflight_7_gate_go_nogo",
+  "snapshot": {
+    "source_of_truth": "sources/paper-db-dump.sql",
+    "sha256": "73792b5632f665758d05394c05bf1c096f1102ed2cc857b5409294ffe5cca638",
+    "max_check_ts_utc": "2026-12-13T09:17:19.585275+00:00",
+    "min_check_ts_utc": "2026-12-12T23:11:52.230193+00:00",
+    "note": "Dump taken ~09:39 UK on 2026-12-13; later and slightly larger than the bot 09:00/09:15 GMT status report. Dump counts are authoritative for this folder."
+  },
+  "handling_rules": {
+    "ok": "Included in primary return cells: ret_pct=100*(value_sol-size_sol)/size_sol.",
+    "pending": "Excluded from n and from return stats (horizon not elapsed / not priced).",
+    "dead": "Counted in dead_count. Excluded from primary stats; sensitivity table treats dead as -100% / -size_sol.",
+    "no_position": "Excluded (no paper position for that mint/horizon).",
+    "reject_size_sol": "Reject rows carry size_sol=0.1 counterfactual notional in this dump; GO rows are 0.05 SOL (creator-history half). Multiples use each row's own size_sol."
+  },
+  "funnel": {
+    "coins_checked": 266,
+    "go": 27,
+    "rejected": 228,
+    "infra_failures": 11,
+    "go_rate_pct_of_judged": 10.6,
+    "nogo_by_gate": {
+      "1_authority": 24,
+      "2_sell_sim": 89,
+      "3_liquidity": 97,
+      "4_holders": 14,
+      "5_creator": 0,
+      "6_chase_impact": 4,
+      "7_freshness": 0
+    },
+    "infra_by_gate": {
+      "4_holders": 7,
+      "3_liquidity_recheck": 1,
+      "3_liquidity": 2,
+      "1_authority": 1
+    }
+  },
+  "signals_by_source": {
+    "dexscreener_profiles": 81,
+    "rugcheck_new": 187
+  },
+  "checks_by_source": {
+    "dexscreener_profiles": {
+      "reject": 44,
+      "infra": 10,
+      "go": 25
+    },
+    "rugcheck_new": {
+      "reject": 184,
+      "go": 2,
+      "infra": 1
+    }
+  },
+  "sell_sim_no_routes": {
+    "count": 82,
+    "from_rugcheck_new": 81
+  },
+  "outcomes": {
+    "rows_total": 1064,
+    "by_status": {
+      "ok": 234,
+      "pending": 545,
+      "dead": 137,
+      "no_position": 148
+    },
+    "dead_rows": 137,
+    "dead_rows_on_go_mints": 0,
+    "dead_rows_on_reject_mints": 137,
+    "horizons_h": [
+      1,
+      6,
+      24,
+      72
+    ]
+  },
+  "go_outcomes": {
+    "by_horizon_ok_only": {
+      "1": {
+        "n": 25,
+        "win_rate_pct": 8.0,
+        "median_pct": -22.9,
+        "mean_pct": -36.3,
+        "worst_pct": -90.3,
+        "best_pct": 38.8,
+        "total_pnl_sol": -0.4537,
+        "handling": {
+          "ok": 25,
+          "pending": 2
+        },
+        "dead_count": 0,
+        "pending_count": 2,
+        "no_position_count": 0
+      },
+      "6": {
+        "n": 12,
+        "win_rate_pct": 0.0,
+        "median_pct": -55.2,
+        "mean_pct": -53.7,
+        "worst_pct": -90.3,
+        "best_pct": -14.8,
+        "total_pnl_sol": -0.32246,
+        "handling": {
+          "ok": 12,
+          "pending": 15
+        },
+        "dead_count": 0,
+        "pending_count": 15,
+        "no_position_count": 0
+      },
+      "24": {
+        "n": 0,
+        "win_rate_pct": null,
+        "median_pct": null,
+        "mean_pct": null,
+        "worst_pct": null,
+        "best_pct": null,
+        "total_pnl_sol": null,
+        "handling": {
+          "pending": 27
+        },
+        "dead_count": 0,
+        "pending_count": 27,
+        "no_position_count": 0
+      },
+      "72": {
+        "n": 0,
+        "win_rate_pct": null,
+        "median_pct": null,
+        "mean_pct": null,
+        "worst_pct": null,
+        "best_pct": null,
+        "total_pnl_sol": null,
+        "handling": {
+          "pending": 27
+        },
+        "dead_count": 0,
+        "pending_count": 27,
+        "no_position_count": 0
+      }
+    },
+    "by_horizon_dead_as_minus_100": {
+      "1": {
+        "n": 25,
+        "win_rate_pct": 8.0,
+        "median_pct": -22.9,
+        "mean_pct": -36.3,
+        "worst_pct": -90.3,
+        "best_pct": 38.8,
+        "total_pnl_sol": -0.4537,
+        "handling": {
+          "ok": 25,
+          "pending": 2
+        },
+        "dead_count": 0,
+        "pending_count": 2,
+        "no_position_count": 0
+      },
+      "6": {
+        "n": 12,
+        "win_rate_pct": 0.0,
+        "median_pct": -55.2,
+        "mean_pct": -53.7,
+        "worst_pct": -90.3,
+        "best_pct": -14.8,
+        "total_pnl_sol": -0.32246,
+        "handling": {
+          "ok": 12,
+          "pending": 15
+        },
+        "dead_count": 0,
+        "pending_count": 15,
+        "no_position_count": 0
+      },
+      "24": {
+        "n": 0,
+        "win_rate_pct": null,
+        "median_pct": null,
+        "mean_pct": null,
+        "worst_pct": null,
+        "best_pct": null,
+        "total_pnl_sol": null,
+        "handling": {
+          "pending": 27
+        },
+        "dead_count": 0,
+        "pending_count": 27,
+        "no_position_count": 0
+      },
+      "72": {
+        "n": 0,
+        "win_rate_pct": null,
+        "median_pct": null,
+        "mean_pct": null,
+        "worst_pct": null,
+        "best_pct": null,
+        "total_pnl_sol": null,
+        "handling": {
+          "pending": 27
+        },
+        "dead_count": 0,
+        "pending_count": 27,
+        "no_position_count": 0
+      }
+    },
+    "longest_elapsed_ok_only": {
+      "n": 25,
+      "win_rate_pct": 8.0,
+      "median_pct": -30.2,
+      "mean_pct": -41.4,
+      "worst_pct": -90.3,
+      "best_pct": 38.8,
+      "total_pnl_sol": -0.517821,
+      "horizons_used": {
+        "1": 13,
+        "6": 12
+      }
+    },
+    "go_then_fell_90pct": [
+      {
+        "mint": "9gpUapKiRq6XLC1mU8MBXH2BDy5Vg2nFaX4N9aHDpump",
+        "horizon_h": 1,
+        "ret_pct": -90.3
+      }
+    ],
+    "go_paper_size_sol_observed": [
+      0.05
+    ]
+  },
+  "reject_outcomes": {
+    "by_failing_gate": {
+      "1_authority": {
+        "n_checks": 24,
+        "by_horizon": {
+          "1": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "no_position": 24
+            },
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 24
+          },
+          "6": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "no_position": 24
+            },
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 24
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "no_position": 24
+            },
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 24
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "no_position": 24
+            },
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 24
+          }
+        },
+        "longest_elapsed": {
+          "n": 0,
+          "win_rate_pct": null,
+          "median_pct": null,
+          "mean_pct": null,
+          "worst_pct": null,
+          "best_pct": null,
+          "total_pnl_sol": null,
+          "horizons_used": {}
+        }
+      },
+      "2_sell_sim": {
+        "n_checks": 89,
+        "by_horizon": {
+          "1": {
+            "n": 2,
+            "win_rate_pct": 0.0,
+            "median_pct": -100.0,
+            "mean_pct": -100.0,
+            "worst_pct": -100.0,
+            "best_pct": -99.9,
+            "total_pnl_sol": -0.199926,
+            "handling": {
+              "dead_excluded": 70,
+              "no_position": 12,
+              "ok": 2,
+              "pending": 5
+            },
+            "dead_count": 70,
+            "pending_count": 5,
+            "no_position_count": 12
+          },
+          "6": {
+            "n": 1,
+            "win_rate_pct": 0.0,
+            "median_pct": -100.0,
+            "mean_pct": -100.0,
+            "worst_pct": -100.0,
+            "best_pct": -100.0,
+            "total_pnl_sol": -0.1,
+            "handling": {
+              "dead_excluded": 57,
+              "no_position": 12,
+              "ok": 1,
+              "pending": 19
+            },
+            "dead_count": 57,
+            "pending_count": 19,
+            "no_position_count": 12
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 77,
+              "no_position": 12
+            },
+            "dead_count": 0,
+            "pending_count": 77,
+            "no_position_count": 12
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 77,
+              "no_position": 12
+            },
+            "dead_count": 0,
+            "pending_count": 77,
+            "no_position_count": 12
+          }
+        },
+        "longest_elapsed": {
+          "n": 2,
+          "win_rate_pct": 0.0,
+          "median_pct": -100.0,
+          "mean_pct": -100.0,
+          "worst_pct": -100.0,
+          "best_pct": -99.9,
+          "total_pnl_sol": -0.199926,
+          "horizons_used": {
+            "1": 1,
+            "6": 1
+          }
+        }
+      },
+      "3_liquidity": {
+        "n_checks": 97,
+        "by_horizon": {
+          "1": {
+            "n": 88,
+            "win_rate_pct": 6.8,
+            "median_pct": -3.6,
+            "mean_pct": -14.9,
+            "worst_pct": -100.0,
+            "best_pct": 278.7,
+            "total_pnl_sol": -1.313105,
+            "handling": {
+              "ok": 88,
+              "dead_excluded": 3,
+              "pending": 6
+            },
+            "dead_count": 3,
+            "pending_count": 6,
+            "no_position_count": 0
+          },
+          "6": {
+            "n": 62,
+            "win_rate_pct": 4.8,
+            "median_pct": -3.7,
+            "mean_pct": -16.7,
+            "worst_pct": -100.0,
+            "best_pct": 320.7,
+            "total_pnl_sol": -1.033686,
+            "handling": {
+              "ok": 62,
+              "dead_excluded": 3,
+              "pending": 32
+            },
+            "dead_count": 3,
+            "pending_count": 32,
+            "no_position_count": 0
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 97
+            },
+            "dead_count": 0,
+            "pending_count": 97,
+            "no_position_count": 0
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 97
+            },
+            "dead_count": 0,
+            "pending_count": 97,
+            "no_position_count": 0
+          }
+        },
+        "longest_elapsed": {
+          "n": 88,
+          "win_rate_pct": 5.7,
+          "median_pct": -3.6,
+          "mean_pct": -16.8,
+          "worst_pct": -100.0,
+          "best_pct": 320.7,
+          "total_pnl_sol": -1.477036,
+          "horizons_used": {
+            "1": 26,
+            "6": 62
+          }
+        }
+      },
+      "4_holders": {
+        "n_checks": 14,
+        "by_horizon": {
+          "1": {
+            "n": 12,
+            "win_rate_pct": 16.7,
+            "median_pct": -42.0,
+            "mean_pct": -41.9,
+            "worst_pct": -99.6,
+            "best_pct": 18.3,
+            "total_pnl_sol": -0.503246,
+            "handling": {
+              "ok": 12,
+              "dead_excluded": 2
+            },
+            "dead_count": 2,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "6": {
+            "n": 9,
+            "win_rate_pct": 11.1,
+            "median_pct": -49.1,
+            "mean_pct": -43.5,
+            "worst_pct": -99.6,
+            "best_pct": 18.3,
+            "total_pnl_sol": -0.391846,
+            "handling": {
+              "ok": 9,
+              "dead_excluded": 2,
+              "pending": 3
+            },
+            "dead_count": 2,
+            "pending_count": 3,
+            "no_position_count": 0
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 14
+            },
+            "dead_count": 0,
+            "pending_count": 14,
+            "no_position_count": 0
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 14
+            },
+            "dead_count": 0,
+            "pending_count": 14,
+            "no_position_count": 0
+          }
+        },
+        "longest_elapsed": {
+          "n": 12,
+          "win_rate_pct": 16.7,
+          "median_pct": -47.7,
+          "mean_pct": -44.1,
+          "worst_pct": -99.6,
+          "best_pct": 18.3,
+          "total_pnl_sol": -0.529724,
+          "horizons_used": {
+            "1": 3,
+            "6": 9
+          }
+        }
+      },
+      "5_creator": {
+        "n_checks": 0,
+        "by_horizon": {
+          "1": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "6": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          }
+        },
+        "longest_elapsed": {
+          "n": 0,
+          "win_rate_pct": null,
+          "median_pct": null,
+          "mean_pct": null,
+          "worst_pct": null,
+          "best_pct": null,
+          "total_pnl_sol": null,
+          "horizons_used": {}
+        }
+      },
+      "6_chase_impact": {
+        "n_checks": 4,
+        "by_horizon": {
+          "1": {
+            "n": 4,
+            "win_rate_pct": 0.0,
+            "median_pct": -52.6,
+            "mean_pct": -48.9,
+            "worst_pct": -77.8,
+            "best_pct": -12.8,
+            "total_pnl_sol": -0.195751,
+            "handling": {
+              "ok": 4
+            },
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "6": {
+            "n": 3,
+            "win_rate_pct": 0.0,
+            "median_pct": -69.2,
+            "mean_pct": -62.1,
+            "worst_pct": -77.8,
+            "best_pct": -39.2,
+            "total_pnl_sol": -0.186212,
+            "handling": {
+              "ok": 3,
+              "pending": 1
+            },
+            "dead_count": 0,
+            "pending_count": 1,
+            "no_position_count": 0
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 4
+            },
+            "dead_count": 0,
+            "pending_count": 4,
+            "no_position_count": 0
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 4
+            },
+            "dead_count": 0,
+            "pending_count": 4,
+            "no_position_count": 0
+          }
+        },
+        "longest_elapsed": {
+          "n": 4,
+          "win_rate_pct": 0.0,
+          "median_pct": -54.2,
+          "mean_pct": -49.8,
+          "worst_pct": -77.8,
+          "best_pct": -12.8,
+          "total_pnl_sol": -0.199034,
+          "horizons_used": {
+            "1": 1,
+            "6": 3
+          }
+        }
+      },
+      "7_freshness": {
+        "n_checks": 0,
+        "by_horizon": {
+          "1": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "6": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {},
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0
+          }
+        },
+        "longest_elapsed": {
+          "n": 0,
+          "win_rate_pct": null,
+          "median_pct": null,
+          "mean_pct": null,
+          "worst_pct": null,
+          "best_pct": null,
+          "total_pnl_sol": null,
+          "horizons_used": {}
+        }
+      }
+    },
+    "rejected_then_ran_2x": [
+      {
+        "mint": "9fHs9QZnRF18q8TGXnmserbGso3zUh6YPcJqErmHv8S2",
+        "failed_gate": "3_liquidity",
+        "horizon_h": 6,
+        "x": 4.21,
+        "size_sol": 0.1,
+        "value_sol": 0.420658543
+      }
+    ],
+    "rejected_then_ran_2x_by_gate": {
+      "3_liquidity": 1
+    }
+  },
+  "bot_report_comparison": {
+    "bot": {
+      "source": "sources/paper-report-2026-12-13.txt",
+      "coins_checked": 261,
+      "go": 25,
+      "rejected": 226,
+      "infra_failures": 10,
+      "go_rate_pct_of_judged": 10.0,
+      "paper_pnl": {
+        "positions_with_outcome": 20,
+        "total_sol": -0.399333,
+        "win_rate_pct": 10.0,
+        "median_pct": -27.7,
+        "worst_pct": -90.3
+      },
+      "rejected_then_ran_2x": 1,
+      "ran_2x_gate": {
+        "3_liquidity": 1
+      },
+      "go_then_fell_90pct": 1,
+      "outcomes_pending": 563,
+      "note": "Earlier cut (~09:00\u201309:15 GMT). Dump max_check_ts is later and is authoritative. Bot headline P&L uses longest elapsed ok horizon per GO; at report time only 20 GOs had a priced horizon (later GOs still pending 1h)."
+    },
+    "dump": {
+      "coins_checked": 266,
+      "go": 27,
+      "rejected": 228,
+      "infra_failures": 11,
+      "go_rate_pct_of_judged": 10.6,
+      "outcomes_pending": 545,
+      "go_longest_elapsed": {
+        "n": 25,
+        "win_rate_pct": 8.0,
+        "median_pct": -30.2,
+        "mean_pct": -41.4,
+        "worst_pct": -90.3,
+        "best_pct": 38.8,
+        "total_pnl_sol": -0.517821,
+        "horizons_used": {
+          "1": 13,
+          "6": 12
+        }
+      },
+      "go_1h_ok_only": {
+        "n": 25,
+        "win_rate_pct": 8.0,
+        "median_pct": -22.9,
+        "mean_pct": -36.3,
+        "worst_pct": -90.3,
+        "best_pct": 38.8,
+        "total_pnl_sol": -0.4537,
+        "handling": {
+          "ok": 25,
+          "pending": 2
+        },
+        "dead_count": 0,
+        "pending_count": 2,
+        "no_position_count": 0
+      }
+    },
+    "bot_headline_reproduced_on_first_20_go_by_ts": {
+      "n": 20,
+      "win_rate_pct": 10.0,
+      "median_pct": -27.7,
+      "mean_pct": -39.9,
+      "worst_pct": -90.3,
+      "best_pct": 38.8,
+      "total_pnl_sol": -0.399333,
+      "horizons_used": {
+        "1": 8,
+        "6": 12
+      }
+    },
+    "differences_explained": [
+      "Dump has 266 checks vs bot 261 (+5); max_check_ts 2026-12-13T09:17:19.585275+00:00 is after the bot last_check ~09:00 GMT.",
+      "Dump GO 27 vs bot 25; reject 228 vs 226; infra 11 vs 10.",
+      "Bot P&L n=20 matches the first 20 GOs by check time that already had a priced ok horizon, using the longest elapsed horizon (not strictly 1h).",
+      "Dump GO longest-elapsed n=25 median=-30.2 total_pnl=-0.517821; 1h ok-only n=25 median=-22.9 total_pnl=-0.4537.",
+      "Rejected-then-ran-2x: dump finds 1 mint(s) (bot reported 1); gate counts={'3_liquidity': 1}.",
+      "GO-then-fell-90%: dump 1 (bot 1)."
+    ]
+  },
+  "variants": {
+    "n_variants_tried": 28,
+    "baseline_name": "baseline_live_limits",
+    "multiple_testing_warning": "28 variants were compared on the same small paper sample. Any 'best' pick is an in-sample winner and is not evidence of a better filter. Ignore-gate variants are partial (later gates unobserved). Prefer pre-registered threshold changes on a later holdout.",
+    "comparisons_1h": [
+      {
+        "name": "baseline_live_limits",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "ignore_gate_1_authority",
+        "n_go": 51,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 24
+      },
+      {
+        "name": "ignore_gate_2_sell_sim",
+        "n_go": 116,
+        "n_1h": 27,
+        "median_pct_1h": -24.6,
+        "mean_pct_1h": -41.0,
+        "win_rate_pct_1h": 7.4,
+        "total_pnl_sol_1h": -0.553663,
+        "delta_median_vs_baseline_1h": -1.7,
+        "delta_pnl_vs_baseline_1h": -0.099963,
+        "partial_promotions": 89
+      },
+      {
+        "name": "ignore_gate_3_liquidity",
+        "n_go": 124,
+        "n_1h": 113,
+        "median_pct_1h": -4.3,
+        "mean_pct_1h": -19.7,
+        "win_rate_pct_1h": 7.1,
+        "total_pnl_sol_1h": -1.110252,
+        "delta_median_vs_baseline_1h": 18.6,
+        "delta_pnl_vs_baseline_1h": -0.656552,
+        "partial_promotions": 97
+      },
+      {
+        "name": "ignore_gate_4_holders",
+        "n_go": 41,
+        "n_1h": 37,
+        "median_pct_1h": -24.6,
+        "mean_pct_1h": -38.1,
+        "win_rate_pct_1h": 10.8,
+        "total_pnl_sol_1h": -0.705323,
+        "delta_median_vs_baseline_1h": -1.7,
+        "delta_pnl_vs_baseline_1h": -0.251623,
+        "partial_promotions": 14
+      },
+      {
+        "name": "ignore_gate_5_creator",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "ignore_gate_6_chase_impact",
+        "n_go": 31,
+        "n_1h": 29,
+        "median_pct_1h": -24.6,
+        "mean_pct_1h": -38.0,
+        "win_rate_pct_1h": 6.9,
+        "total_pnl_sol_1h": -0.551575,
+        "delta_median_vs_baseline_1h": -1.7,
+        "delta_pnl_vs_baseline_1h": -0.097875,
+        "partial_promotions": 4
+      },
+      {
+        "name": "ignore_gate_7_freshness",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "sell_sim_max_loss_5",
+        "n_go": 26,
+        "n_1h": 24,
+        "median_pct_1h": -22.7,
+        "mean_pct_1h": -35.1,
+        "win_rate_pct_1h": 8.3,
+        "total_pnl_sol_1h": -0.420817,
+        "delta_median_vs_baseline_1h": 0.2,
+        "delta_pnl_vs_baseline_1h": 0.032883,
+        "partial_promotions": 0
+      },
+      {
+        "name": "sell_sim_max_loss_10",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "sell_sim_max_loss_15",
+        "n_go": 28,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "sell_sim_max_loss_20",
+        "n_go": 29,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_order_pct_1",
+        "n_go": 20,
+        "n_1h": 18,
+        "median_pct_1h": -45.9,
+        "mean_pct_1h": -44.2,
+        "win_rate_pct_1h": 11.1,
+        "total_pnl_sol_1h": -0.39786,
+        "delta_median_vs_baseline_1h": -23.0,
+        "delta_pnl_vs_baseline_1h": 0.05584,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_order_pct_2",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_order_pct_3",
+        "n_go": 32,
+        "n_1h": 30,
+        "median_pct_1h": -20.8,
+        "mean_pct_1h": -21.7,
+        "win_rate_pct_1h": 10.0,
+        "total_pnl_sol_1h": -0.326144,
+        "delta_median_vs_baseline_1h": 2.1,
+        "delta_pnl_vs_baseline_1h": 0.127556,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_order_pct_5",
+        "n_go": 42,
+        "n_1h": 38,
+        "median_pct_1h": -16.4,
+        "mean_pct_1h": -18.6,
+        "win_rate_pct_1h": 10.5,
+        "total_pnl_sol_1h": -0.354251,
+        "delta_median_vs_baseline_1h": 6.5,
+        "delta_pnl_vs_baseline_1h": 0.099449,
+        "partial_promotions": 0
+      },
+      {
+        "name": "holders_top10_20",
+        "n_go": 8,
+        "n_1h": 7,
+        "median_pct_1h": -20.3,
+        "mean_pct_1h": -23.6,
+        "win_rate_pct_1h": 0.0,
+        "total_pnl_sol_1h": -0.082464,
+        "delta_median_vs_baseline_1h": 2.6,
+        "delta_pnl_vs_baseline_1h": 0.371236,
+        "partial_promotions": 0
+      },
+      {
+        "name": "holders_top10_30",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "holders_top10_40",
+        "n_go": 36,
+        "n_1h": 34,
+        "median_pct_1h": -31.2,
+        "mean_pct_1h": -38.3,
+        "win_rate_pct_1h": 11.8,
+        "total_pnl_sol_1h": -0.650463,
+        "delta_median_vs_baseline_1h": -8.3,
+        "delta_pnl_vs_baseline_1h": -0.196763,
+        "partial_promotions": 0
+      },
+      {
+        "name": "holders_top10_50",
+        "n_go": 36,
+        "n_1h": 34,
+        "median_pct_1h": -31.2,
+        "mean_pct_1h": -38.3,
+        "win_rate_pct_1h": 11.8,
+        "total_pnl_sol_1h": -0.650463,
+        "delta_median_vs_baseline_1h": -8.3,
+        "delta_pnl_vs_baseline_1h": -0.196763,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_impact_pct_1",
+        "n_go": 13,
+        "n_1h": 13,
+        "median_pct_1h": -17.9,
+        "mean_pct_1h": -28.7,
+        "win_rate_pct_1h": 15.4,
+        "total_pnl_sol_1h": -0.186832,
+        "delta_median_vs_baseline_1h": 5.0,
+        "delta_pnl_vs_baseline_1h": 0.266868,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_impact_pct_3",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_impact_pct_5",
+        "n_go": 29,
+        "n_1h": 27,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.5,
+        "win_rate_pct_1h": 7.4,
+        "total_pnl_sol_1h": -0.493094,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": -0.039394,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_impact_pct_8",
+        "n_go": 30,
+        "n_1h": 28,
+        "median_pct_1h": -23.8,
+        "mean_pct_1h": -36.6,
+        "win_rate_pct_1h": 7.1,
+        "total_pnl_sol_1h": -0.512674,
+        "delta_median_vs_baseline_1h": -0.9,
+        "delta_pnl_vs_baseline_1h": -0.058974,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_chase_pct_5",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_chase_pct_10",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_chase_pct_15",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      },
+      {
+        "name": "max_chase_pct_25",
+        "n_go": 27,
+        "n_1h": 25,
+        "median_pct_1h": -22.9,
+        "mean_pct_1h": -36.3,
+        "win_rate_pct_1h": 8.0,
+        "total_pnl_sol_1h": -0.4537,
+        "delta_median_vs_baseline_1h": 0.0,
+        "delta_pnl_vs_baseline_1h": 0.0,
+        "partial_promotions": 0
+      }
+    ],
+    "best_threshold_or_replay_partial0": {
+      "name": "max_order_pct_5",
+      "n_go": 42,
+      "n_1h": 38,
+      "median_pct_1h": -16.4,
+      "mean_pct_1h": -18.6,
+      "win_rate_pct_1h": 10.5,
+      "total_pnl_sol_1h": -0.354251,
+      "delta_median_vs_baseline_1h": 6.5,
+      "delta_pnl_vs_baseline_1h": 0.099449,
+      "partial_promotions": 0
+    },
+    "best_including_partial_ignore_gates": {
+      "name": "ignore_gate_3_liquidity",
+      "n_go": 124,
+      "n_1h": 113,
+      "median_pct_1h": -4.3,
+      "mean_pct_1h": -19.7,
+      "win_rate_pct_1h": 7.1,
+      "total_pnl_sol_1h": -1.110252,
+      "delta_median_vs_baseline_1h": 18.6,
+      "delta_pnl_vs_baseline_1h": -0.656552,
+      "partial_promotions": 97
+    },
+    "details": [
+      {
+        "name": "baseline_live_limits",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Recorded GO set under live Limits (sell_sim 10%, order 2%, top10 30%, chase 15%, impact 3%).",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "ignore_gate_1_authority",
+        "n_go": 51,
+        "n_promoted_reject_partial": 24,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [
+          "1_authority"
+        ],
+        "notes": "Treat recorded failures of 1_authority as passes. Later gates often did not run \u2014 partial.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "no_position": 24,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 24,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "no_position": 24,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 24,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27,
+              "no_position": 24
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 24,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27,
+              "no_position": 24
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 24,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "ignore_gate_2_sell_sim",
+        "n_go": 116,
+        "n_promoted_reject_partial": 89,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [
+          "2_sell_sim"
+        ],
+        "notes": "Treat recorded failures of 2_sell_sim as passes. Later gates often did not run \u2014 partial.",
+        "by_horizon": {
+          "1": {
+            "n": 27,
+            "win_rate_pct": 7.4,
+            "median_pct": -24.6,
+            "mean_pct": -41.0,
+            "worst_pct": -100.0,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.553663,
+            "handling": {
+              "ok": 27,
+              "dead_excluded": 70,
+              "no_position": 12,
+              "pending": 7
+            },
+            "dead_count": 70,
+            "pending_count": 7,
+            "no_position_count": 12,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 13,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.4,
+            "mean_pct": -57.3,
+            "worst_pct": -100.0,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.37246,
+            "handling": {
+              "ok": 13,
+              "dead_excluded": 57,
+              "no_position": 12,
+              "pending": 34
+            },
+            "dead_count": 57,
+            "pending_count": 34,
+            "no_position_count": 12,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 104,
+              "no_position": 12
+            },
+            "dead_count": 0,
+            "pending_count": 104,
+            "no_position_count": 12,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 104,
+              "no_position": 12
+            },
+            "dead_count": 0,
+            "pending_count": 104,
+            "no_position_count": 12,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 27,
+          "win_rate_pct": 7.4,
+          "median_pct": -45.8,
+          "mean_pct": -45.8,
+          "worst_pct": -100.0,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.717747,
+          "horizons_used": {
+            "1": 14,
+            "6": 13
+          }
+        }
+      },
+      {
+        "name": "ignore_gate_3_liquidity",
+        "n_go": 124,
+        "n_promoted_reject_partial": 97,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [
+          "3_liquidity"
+        ],
+        "notes": "Treat recorded failures of 3_liquidity as passes. Later gates often did not run \u2014 partial.",
+        "by_horizon": {
+          "1": {
+            "n": 113,
+            "win_rate_pct": 7.1,
+            "median_pct": -4.3,
+            "mean_pct": -19.7,
+            "worst_pct": -100.0,
+            "best_pct": 278.7,
+            "total_pnl_sol": -1.110252,
+            "handling": {
+              "ok": 113,
+              "dead_excluded": 3,
+              "pending": 8
+            },
+            "dead_count": 3,
+            "pending_count": 8,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 74,
+            "win_rate_pct": 4.1,
+            "median_pct": -4.4,
+            "mean_pct": -22.7,
+            "worst_pct": -100.0,
+            "best_pct": 320.7,
+            "total_pnl_sol": -0.839302,
+            "handling": {
+              "ok": 74,
+              "dead_excluded": 3,
+              "pending": 47
+            },
+            "dead_count": 3,
+            "pending_count": 47,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 124
+            },
+            "dead_count": 0,
+            "pending_count": 124,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 124
+            },
+            "dead_count": 0,
+            "pending_count": 124,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 113,
+          "win_rate_pct": 6.2,
+          "median_pct": -4.7,
+          "mean_pct": -22.2,
+          "worst_pct": -100.0,
+          "best_pct": 320.7,
+          "total_pnl_sol": -1.994857,
+          "horizons_used": {
+            "1": 39,
+            "6": 74
+          }
+        }
+      },
+      {
+        "name": "ignore_gate_4_holders",
+        "n_go": 41,
+        "n_promoted_reject_partial": 14,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [
+          "4_holders"
+        ],
+        "notes": "Treat recorded failures of 4_holders as passes. Later gates often did not run \u2014 partial.",
+        "by_horizon": {
+          "1": {
+            "n": 37,
+            "win_rate_pct": 10.8,
+            "median_pct": -24.6,
+            "mean_pct": -38.1,
+            "worst_pct": -99.6,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.705323,
+            "handling": {
+              "ok": 37,
+              "dead_excluded": 2,
+              "pending": 2
+            },
+            "dead_count": 2,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 21,
+            "win_rate_pct": 4.8,
+            "median_pct": -54.9,
+            "mean_pct": -49.4,
+            "worst_pct": -99.6,
+            "best_pct": 18.3,
+            "total_pnl_sol": -0.518383,
+            "handling": {
+              "ok": 21,
+              "dead_excluded": 2,
+              "pending": 18
+            },
+            "dead_count": 2,
+            "pending_count": 18,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 41
+            },
+            "dead_count": 0,
+            "pending_count": 41,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 41
+            },
+            "dead_count": 0,
+            "pending_count": 41,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 37,
+          "win_rate_pct": 10.8,
+          "median_pct": -45.8,
+          "mean_pct": -42.3,
+          "worst_pct": -99.6,
+          "best_pct": 38.8,
+          "total_pnl_sol": -1.047545,
+          "horizons_used": {
+            "1": 16,
+            "6": 21
+          }
+        }
+      },
+      {
+        "name": "ignore_gate_5_creator",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [
+          "5_creator"
+        ],
+        "notes": "Treat recorded failures of 5_creator as passes. Later gates often did not run \u2014 partial.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "ignore_gate_6_chase_impact",
+        "n_go": 31,
+        "n_promoted_reject_partial": 4,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [
+          "6_chase_impact"
+        ],
+        "notes": "Treat recorded failures of 6_chase_impact as passes. Later gates often did not run \u2014 partial.",
+        "by_horizon": {
+          "1": {
+            "n": 29,
+            "win_rate_pct": 6.9,
+            "median_pct": -24.6,
+            "mean_pct": -38.0,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.551575,
+            "handling": {
+              "ok": 29,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 15,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.4,
+            "mean_pct": -55.4,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.415565,
+            "handling": {
+              "ok": 15,
+              "pending": 16
+            },
+            "dead_count": 0,
+            "pending_count": 16,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 31
+            },
+            "dead_count": 0,
+            "pending_count": 31,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 31
+            },
+            "dead_count": 0,
+            "pending_count": 31,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 29,
+          "win_rate_pct": 6.9,
+          "median_pct": -39.2,
+          "mean_pct": -42.6,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.716855,
+          "horizons_used": {
+            "1": 14,
+            "6": 15
+          }
+        }
+      },
+      {
+        "name": "ignore_gate_7_freshness",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [
+          "7_freshness"
+        ],
+        "notes": "Treat recorded failures of 7_freshness as passes. Later gates often did not run \u2014 partial.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "sell_sim_max_loss_5",
+        "n_go": 26,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 5.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay round_trip_loss_pct vs alternate cap; hard no-route rejects stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 24,
+            "win_rate_pct": 8.3,
+            "median_pct": -22.7,
+            "mean_pct": -35.1,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.420817,
+            "handling": {
+              "ok": 24,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 14
+            },
+            "dead_count": 0,
+            "pending_count": 14,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 26
+            },
+            "dead_count": 0,
+            "pending_count": 26,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 26
+            },
+            "dead_count": 0,
+            "pending_count": 26,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 24,
+          "win_rate_pct": 8.3,
+          "median_pct": -27.7,
+          "mean_pct": -40.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.484939,
+          "horizons_used": {
+            "1": 12,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "sell_sim_max_loss_10",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay round_trip_loss_pct vs alternate cap; hard no-route rejects stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "sell_sim_max_loss_15",
+        "n_go": 28,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 15.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay round_trip_loss_pct vs alternate cap; hard no-route rejects stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "dead_excluded": 1,
+              "pending": 2
+            },
+            "dead_count": 1,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "dead_excluded": 1,
+              "pending": 15
+            },
+            "dead_count": 1,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 28
+            },
+            "dead_count": 0,
+            "pending_count": 28,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 28
+            },
+            "dead_count": 0,
+            "pending_count": 28,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "sell_sim_max_loss_20",
+        "n_go": 29,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 20.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay round_trip_loss_pct vs alternate cap; hard no-route rejects stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "dead_excluded": 2,
+              "pending": 2
+            },
+            "dead_count": 2,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "dead_excluded": 2,
+              "pending": 15
+            },
+            "dead_count": 2,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 29
+            },
+            "dead_count": 0,
+            "pending_count": 29,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 29
+            },
+            "dead_count": 0,
+            "pending_count": 29,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "max_order_pct_1",
+        "n_go": 20,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 1.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay order_pct_of_pool vs alternate cap; LP/no-pool hard fails stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 18,
+            "win_rate_pct": 11.1,
+            "median_pct": -45.9,
+            "mean_pct": -44.2,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.39786,
+            "handling": {
+              "ok": 18,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 8,
+            "win_rate_pct": 0.0,
+            "median_pct": -80.9,
+            "mean_pct": -69.2,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.276716,
+            "handling": {
+              "ok": 8,
+              "pending": 12
+            },
+            "dead_count": 0,
+            "pending_count": 12,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 20
+            },
+            "dead_count": 0,
+            "pending_count": 20,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 20
+            },
+            "dead_count": 0,
+            "pending_count": 20,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 18,
+          "win_rate_pct": 11.1,
+          "median_pct": -60.3,
+          "mean_pct": -50.1,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.451124,
+          "horizons_used": {
+            "1": 10,
+            "6": 8
+          }
+        }
+      },
+      {
+        "name": "max_order_pct_2",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay order_pct_of_pool vs alternate cap; LP/no-pool hard fails stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "max_order_pct_3",
+        "n_go": 32,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 3.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay order_pct_of_pool vs alternate cap; LP/no-pool hard fails stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 30,
+            "win_rate_pct": 10.0,
+            "median_pct": -20.8,
+            "mean_pct": -21.7,
+            "worst_pct": -90.3,
+            "best_pct": 278.7,
+            "total_pnl_sol": -0.326144,
+            "handling": {
+              "ok": 30,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 16,
+            "win_rate_pct": 6.2,
+            "median_pct": -27.7,
+            "mean_pct": -21.8,
+            "worst_pct": -90.3,
+            "best_pct": 320.7,
+            "total_pnl_sol": -0.174287,
+            "handling": {
+              "ok": 16,
+              "pending": 16
+            },
+            "dead_count": 0,
+            "pending_count": 16,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 32
+            },
+            "dead_count": 0,
+            "pending_count": 32,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 32
+            },
+            "dead_count": 0,
+            "pending_count": 32,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 30,
+          "win_rate_pct": 10.0,
+          "median_pct": -22.7,
+          "mean_pct": -24.8,
+          "worst_pct": -90.3,
+          "best_pct": 320.7,
+          "total_pnl_sol": -0.226924,
+          "horizons_used": {
+            "1": 14,
+            "6": 16
+          }
+        }
+      },
+      {
+        "name": "max_order_pct_5",
+        "n_go": 42,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 5.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay order_pct_of_pool vs alternate cap; LP/no-pool hard fails stay out.",
+        "by_horizon": {
+          "1": {
+            "n": 38,
+            "win_rate_pct": 10.5,
+            "median_pct": -16.4,
+            "mean_pct": -18.6,
+            "worst_pct": -90.3,
+            "best_pct": 278.7,
+            "total_pnl_sol": -0.354251,
+            "handling": {
+              "ok": 38,
+              "dead_excluded": 1,
+              "pending": 3
+            },
+            "dead_count": 1,
+            "pending_count": 3,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 19,
+            "win_rate_pct": 10.5,
+            "median_pct": -20.3,
+            "mean_pct": -20.0,
+            "worst_pct": -90.3,
+            "best_pct": 320.7,
+            "total_pnl_sol": -0.189666,
+            "handling": {
+              "ok": 19,
+              "dead_excluded": 1,
+              "pending": 22
+            },
+            "dead_count": 1,
+            "pending_count": 22,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 42
+            },
+            "dead_count": 0,
+            "pending_count": 42,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 42
+            },
+            "dead_count": 0,
+            "pending_count": 42,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 38,
+          "win_rate_pct": 10.5,
+          "median_pct": -19.3,
+          "mean_pct": -21.3,
+          "worst_pct": -90.3,
+          "best_pct": 320.7,
+          "total_pnl_sol": -0.290149,
+          "horizons_used": {
+            "1": 19,
+            "6": 19
+          }
+        }
+      },
+      {
+        "name": "holders_top10_20",
+        "n_go": 8,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 20.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay real_top10_pct vs alternate concentration cap.",
+        "by_horizon": {
+          "1": {
+            "n": 7,
+            "win_rate_pct": 0.0,
+            "median_pct": -20.3,
+            "mean_pct": -23.6,
+            "worst_pct": -65.8,
+            "best_pct": -8.5,
+            "total_pnl_sol": -0.082464,
+            "handling": {
+              "ok": 7,
+              "pending": 1
+            },
+            "dead_count": 0,
+            "pending_count": 1,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 3,
+            "win_rate_pct": 0.0,
+            "median_pct": -25.1,
+            "mean_pct": -25.2,
+            "worst_pct": -30.2,
+            "best_pct": -20.3,
+            "total_pnl_sol": -0.037813,
+            "handling": {
+              "ok": 3,
+              "pending": 5
+            },
+            "dead_count": 0,
+            "pending_count": 5,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 8
+            },
+            "dead_count": 0,
+            "pending_count": 8,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 8
+            },
+            "dead_count": 0,
+            "pending_count": 8,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 7,
+          "win_rate_pct": 0.0,
+          "median_pct": -22.9,
+          "mean_pct": -26.4,
+          "worst_pct": -65.8,
+          "best_pct": -8.5,
+          "total_pnl_sol": -0.092498,
+          "horizons_used": {
+            "1": 4,
+            "6": 3
+          }
+        }
+      },
+      {
+        "name": "holders_top10_30",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay real_top10_pct vs alternate concentration cap.",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "holders_top10_40",
+        "n_go": 36,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 40.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay real_top10_pct vs alternate concentration cap.",
+        "by_horizon": {
+          "1": {
+            "n": 34,
+            "win_rate_pct": 11.8,
+            "median_pct": -31.2,
+            "mean_pct": -38.3,
+            "worst_pct": -99.6,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.650463,
+            "handling": {
+              "ok": 34,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 19,
+            "win_rate_pct": 5.3,
+            "median_pct": -55.4,
+            "mean_pct": -53.9,
+            "worst_pct": -99.6,
+            "best_pct": 18.3,
+            "total_pnl_sol": -0.512433,
+            "handling": {
+              "ok": 19,
+              "pending": 17
+            },
+            "dead_count": 0,
+            "pending_count": 17,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 36
+            },
+            "dead_count": 0,
+            "pending_count": 36,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 36
+            },
+            "dead_count": 0,
+            "pending_count": 36,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 34,
+          "win_rate_pct": 11.8,
+          "median_pct": -46.0,
+          "mean_pct": -42.9,
+          "worst_pct": -99.6,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.939154,
+          "horizons_used": {
+            "1": 15,
+            "6": 19
+          }
+        }
+      },
+      {
+        "name": "holders_top10_50",
+        "n_go": 36,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 50.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay real_top10_pct vs alternate concentration cap.",
+        "by_horizon": {
+          "1": {
+            "n": 34,
+            "win_rate_pct": 11.8,
+            "median_pct": -31.2,
+            "mean_pct": -38.3,
+            "worst_pct": -99.6,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.650463,
+            "handling": {
+              "ok": 34,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 19,
+            "win_rate_pct": 5.3,
+            "median_pct": -55.4,
+            "mean_pct": -53.9,
+            "worst_pct": -99.6,
+            "best_pct": 18.3,
+            "total_pnl_sol": -0.512433,
+            "handling": {
+              "ok": 19,
+              "pending": 17
+            },
+            "dead_count": 0,
+            "pending_count": 17,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 36
+            },
+            "dead_count": 0,
+            "pending_count": 36,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 36
+            },
+            "dead_count": 0,
+            "pending_count": 36,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 34,
+          "win_rate_pct": 11.8,
+          "median_pct": -46.0,
+          "mean_pct": -42.9,
+          "worst_pct": -99.6,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.939154,
+          "horizons_used": {
+            "1": 15,
+            "6": 19
+          }
+        }
+      },
+      {
+        "name": "max_impact_pct_1",
+        "n_go": 13,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 1.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay impact_pct vs alternate cap (chase cap held at 15%).",
+        "by_horizon": {
+          "1": {
+            "n": 13,
+            "win_rate_pct": 15.4,
+            "median_pct": -17.9,
+            "mean_pct": -28.7,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.186832,
+            "handling": {
+              "ok": 13
+            },
+            "dead_count": 0,
+            "pending_count": 0,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 6,
+            "win_rate_pct": 0.0,
+            "median_pct": -40.0,
+            "mean_pct": -46.9,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.140823,
+            "handling": {
+              "ok": 6,
+              "pending": 7
+            },
+            "dead_count": 0,
+            "pending_count": 7,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 13
+            },
+            "dead_count": 0,
+            "pending_count": 13,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 13
+            },
+            "dead_count": 0,
+            "pending_count": 13,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 13,
+          "win_rate_pct": 15.4,
+          "median_pct": -25.1,
+          "mean_pct": -34.1,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.221388,
+          "horizons_used": {
+            "1": 7,
+            "6": 6
+          }
+        }
+      },
+      {
+        "name": "max_impact_pct_3",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay impact_pct vs alternate cap (chase cap held at 15%).",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "max_impact_pct_5",
+        "n_go": 29,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 5.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay impact_pct vs alternate cap (chase cap held at 15%).",
+        "by_horizon": {
+          "1": {
+            "n": 27,
+            "win_rate_pct": 7.4,
+            "median_pct": -22.9,
+            "mean_pct": -36.5,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.493094,
+            "handling": {
+              "ok": 27,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 13,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.4,
+            "mean_pct": -54.9,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.357084,
+            "handling": {
+              "ok": 13,
+              "pending": 16
+            },
+            "dead_count": 0,
+            "pending_count": 16,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 29
+            },
+            "dead_count": 0,
+            "pending_count": 29,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 29
+            },
+            "dead_count": 0,
+            "pending_count": 29,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 27,
+          "win_rate_pct": 7.4,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.599892,
+          "horizons_used": {
+            "1": 14,
+            "6": 13
+          }
+        }
+      },
+      {
+        "name": "max_impact_pct_8",
+        "n_go": 30,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 8.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay impact_pct vs alternate cap (chase cap held at 15%).",
+        "by_horizon": {
+          "1": {
+            "n": 28,
+            "win_rate_pct": 7.1,
+            "median_pct": -23.8,
+            "mean_pct": -36.6,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.512674,
+            "handling": {
+              "ok": 28,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 14,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.8,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.376664,
+            "handling": {
+              "ok": 14,
+              "pending": 16
+            },
+            "dead_count": 0,
+            "pending_count": 16,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 30
+            },
+            "dead_count": 0,
+            "pending_count": 30,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 30
+            },
+            "dead_count": 0,
+            "pending_count": 30,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 28,
+          "win_rate_pct": 7.1,
+          "median_pct": -34.7,
+          "mean_pct": -41.3,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.639052,
+          "horizons_used": {
+            "1": 14,
+            "6": 14
+          }
+        }
+      },
+      {
+        "name": "max_chase_pct_5",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 5.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay chase_pct vs alternate cap (impact cap held at 3%).",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "max_chase_pct_10",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 10.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay chase_pct vs alternate cap (impact cap held at 3%).",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "max_chase_pct_15",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 15.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay chase_pct vs alternate cap (impact cap held at 3%).",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      },
+      {
+        "name": "max_chase_pct_25",
+        "n_go": 27,
+        "n_promoted_reject_partial": 0,
+        "limits": {
+          "sell_sim_max_loss_pct": 10.0,
+          "max_order_pct_of_pool": 2.0,
+          "holders_top10_pct": 30.0,
+          "max_chase_pct": 25.0,
+          "max_impact_pct": 3.0
+        },
+        "ignore_gates": [],
+        "notes": "Replay chase_pct vs alternate cap (impact cap held at 3%).",
+        "by_horizon": {
+          "1": {
+            "n": 25,
+            "win_rate_pct": 8.0,
+            "median_pct": -22.9,
+            "mean_pct": -36.3,
+            "worst_pct": -90.3,
+            "best_pct": 38.8,
+            "total_pnl_sol": -0.4537,
+            "handling": {
+              "ok": 25,
+              "pending": 2
+            },
+            "dead_count": 0,
+            "pending_count": 2,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "6": {
+            "n": 12,
+            "win_rate_pct": 0.0,
+            "median_pct": -55.2,
+            "mean_pct": -53.7,
+            "worst_pct": -90.3,
+            "best_pct": -14.8,
+            "total_pnl_sol": -0.32246,
+            "handling": {
+              "ok": 12,
+              "pending": 15
+            },
+            "dead_count": 0,
+            "pending_count": 15,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "24": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          },
+          "72": {
+            "n": 0,
+            "win_rate_pct": null,
+            "median_pct": null,
+            "mean_pct": null,
+            "worst_pct": null,
+            "best_pct": null,
+            "total_pnl_sol": null,
+            "handling": {
+              "pending": 27
+            },
+            "dead_count": 0,
+            "pending_count": 27,
+            "no_position_count": 0,
+            "pnl_notional_sol": 0.05
+          }
+        },
+        "longest_elapsed": {
+          "n": 25,
+          "win_rate_pct": 8.0,
+          "median_pct": -30.2,
+          "mean_pct": -41.4,
+          "worst_pct": -90.3,
+          "best_pct": 38.8,
+          "total_pnl_sol": -0.517821,
+          "horizons_used": {
+            "1": 13,
+            "6": 12
+          }
+        }
+      }
+    ]
+  },
+  "external_backtest_summary": {
+    "source_md": "sources/backtest-2026-12-13-RESULTS.md",
+    "source_json": "sources/backtest-2026-12-13-results.json",
+    "relation": "Point-in-time pumpfun_graduates historical backtest (not this paper.db). Sell-sim and holders unavailable PIT (assumed pass), so GO set is looser than live. Useful as a prior that GO medians are deeply negative at 24h; not a substitute for paper outcomes in this snapshot.",
+    "headline_24h": {
+      "run": "pumpfun_graduates__last7d",
+      "go_n": 20,
+      "go_median_pct": -95.0,
+      "all_median_pct": -95.0,
+      "go_fell_90_pct": 70.0,
+      "dsr_24h_go": 0.0
+    }
+  },
+  "alphalab_package_version": "0.15.1",
+  "alphalab_code_changed": false,
+  "repro": {
+    "script": "analyze_paper_dump.py",
+    "command": "python3 analyze_paper_dump.py"
+  }
+}

@@ -1,39 +1,59 @@
 snapshot_utc,metric,gate,source,count,note
-2026-12-13T09:17:19.585275Z,coins_checked,,,266,from paper-db-dump.sql checks
-2026-12-13T09:17:19.585275Z,go,,,27,
-2026-12-13T09:17:19.585275Z,rejected,,,228,category=reject
-2026-12-13T09:17:19.585275Z,infra_failures,,,11,category=infra; excluded from gate reject stats
-2026-12-13T09:17:19.585275Z,go_rate_pct_of_judged,,,10.6,100*go/(go+rejected)
-2026-12-13T09:17:19.585275Z,nogo,1_authority,,24,
-2026-12-13T09:17:19.585275Z,nogo,2_sell_sim,,89,
-2026-12-13T09:17:19.585275Z,nogo,3_liquidity,,97,
-2026-12-13T09:17:19.585275Z,nogo,4_holders,,14,
-2026-12-13T09:17:19.585275Z,nogo,5_creator,,0,
-2026-12-13T09:17:19.585275Z,nogo,6_chase_impact,,4,
-2026-12-13T09:17:19.585275Z,nogo,7_freshness,,0,
-2026-12-13T09:17:19.585275Z,infra,4_holders,,7,
-2026-12-13T09:17:19.585275Z,infra,3_liquidity,,2,
-2026-12-13T09:17:19.585275Z,infra,1_authority,,1,
-2026-12-13T09:17:19.585275Z,infra,3_liquidity_recheck,,1,
-2026-12-13T09:17:19.585275Z,sell_sim_no_routes,2_sell_sim,rugcheck_new,81,jupiter NO_ROUTES_FOUND
-2026-12-13T09:17:19.585275Z,signals,,dexscreener_profiles,81,
-2026-12-13T09:17:19.585275Z,signals,,rugcheck_new,187,
-2026-12-13T09:17:19.585275Z,checks_go,,dexscreener_profiles,25,
-2026-12-13T09:17:19.585275Z,checks_infra,,dexscreener_profiles,10,
-2026-12-13T09:17:19.585275Z,checks_reject,,dexscreener_profiles,44,
-2026-12-13T09:17:19.585275Z,checks_go,,rugcheck_new,2,
-2026-12-13T09:17:19.585275Z,checks_infra,,rugcheck_new,1,
-2026-12-13T09:17:19.585275Z,checks_reject,,rugcheck_new,184,
-2026-12-13T09:17:19.585275Z,outcomes_dead,,,137,
-2026-12-13T09:17:19.585275Z,outcomes_no_position,,,148,
-2026-12-13T09:17:19.585275Z,outcomes_ok,,,234,
-2026-12-13T09:17:19.585275Z,outcomes_pending,,,545,
-2026-12-13T09:17:19.585275Z,go_1h_ok_n,,,25,primary cell
-2026-12-13T09:17:19.585275Z,go_1h_ok_median_pct,,,-22.9,
-2026-12-13T09:17:19.585275Z,go_1h_ok_win_rate_pct,,,8.0,
-2026-12-13T09:17:19.585275Z,go_1h_ok_total_pnl_sol,,,-0.4537,
-2026-12-13T09:17:19.585275Z,go_longest_n,,,25,bot-style longest elapsed ok
-2026-12-13T09:17:19.585275Z,go_longest_median_pct,,,-30.2,
-2026-12-13T09:17:19.585275Z,go_longest_total_pnl_sol,,,-0.517821,
-2026-12-13T09:17:19.585275Z,rejected_then_ran_2x,,,1,
-2026-12-13T09:17:19.585275Z,go_then_fell_90pct,,,1,
+2026-12-13T21:45:04.926669Z,coins_checked,,,929,from paper-db-dump.sql checks
+2026-12-13T21:45:04.926669Z,go,,,68,
+2026-12-13T21:45:04.926669Z,rejected,,,810,category=reject
+2026-12-13T21:45:04.926669Z,infra_failures,,,51,category=infra; excluded from gate reject stats
+2026-12-13T21:45:04.926669Z,go_rate_pct_of_judged,,,7.7,100*go/(go+rejected)
+2026-12-13T21:45:04.926669Z,am_coins_checked,,,266,ts <= AM max_check_ts
+2026-12-13T21:45:04.926669Z,new_coins_checked,,,663,ts > AM max_check_ts
+2026-12-13T21:45:04.926669Z,am_go,,,27,
+2026-12-13T21:45:04.926669Z,new_go,,,41,
+2026-12-13T21:45:04.926669Z,nogo,2_sell_sim,,351,
+2026-12-13T21:45:04.926669Z,nogo,3_liquidity,,318,
+2026-12-13T21:45:04.926669Z,nogo,1_authority,,98,
+2026-12-13T21:45:04.926669Z,nogo,4_holders,,22,
+2026-12-13T21:45:04.926669Z,nogo,6_chase_impact,,20,
+2026-12-13T21:45:04.926669Z,nogo,3_liquidity_recheck,,1,
+2026-12-13T21:45:04.926669Z,infra,3_liquidity,,28,
+2026-12-13T21:45:04.926669Z,infra,1_authority,,12,
+2026-12-13T21:45:04.926669Z,infra,4_holders,,10,
+2026-12-13T21:45:04.926669Z,infra,3_liquidity_recheck,,1,
+2026-12-13T21:45:04.926669Z,sell_sim_no_routes,2_sell_sim,rugcheck_new,314,jupiter NO_ROUTES_FOUND
+2026-12-13T21:45:04.926669Z,signals,,dexscreener_profiles,161,
+2026-12-13T21:45:04.926669Z,signals,,rugcheck_new,769,
+2026-12-13T21:45:04.926669Z,checks_go,,dexscreener_profiles,59,
+2026-12-13T21:45:04.926669Z,checks_infra,,dexscreener_profiles,20,
+2026-12-13T21:45:04.926669Z,checks_reject,,dexscreener_profiles,81,
+2026-12-13T21:45:04.926669Z,checks_go,,rugcheck_new,9,
+2026-12-13T21:45:04.926669Z,checks_infra,,rugcheck_new,31,
+2026-12-13T21:45:04.926669Z,checks_reject,,rugcheck_new,729,
+2026-12-13T21:45:04.926669Z,outcomes_dead,,,426,
+2026-12-13T21:45:04.926669Z,outcomes_no_position,,,536,
+2026-12-13T21:45:04.926669Z,outcomes_ok,,,654,
+2026-12-13T21:45:04.926669Z,outcomes_pending,,,2100,
+2026-12-13T21:45:04.926669Z,outcomes_1h_dead,,,269,
+2026-12-13T21:45:04.926669Z,outcomes_1h_no_position,,,134,
+2026-12-13T21:45:04.926669Z,outcomes_1h_ok,,,395,
+2026-12-13T21:45:04.926669Z,outcomes_1h_pending,,,131,
+2026-12-13T21:45:04.926669Z,outcomes_6h_dead,,,157,
+2026-12-13T21:45:04.926669Z,outcomes_6h_no_position,,,134,
+2026-12-13T21:45:04.926669Z,outcomes_6h_ok,,,259,
+2026-12-13T21:45:04.926669Z,outcomes_6h_pending,,,379,
+2026-12-13T21:45:04.926669Z,outcomes_24h_no_position,,,134,
+2026-12-13T21:45:04.926669Z,outcomes_24h_pending,,,795,
+2026-12-13T21:45:04.926669Z,outcomes_72h_no_position,,,134,
+2026-12-13T21:45:04.926669Z,outcomes_72h_pending,,,795,
+2026-12-13T21:45:04.926669Z,go_1h_ok_n,,,59,primary cell
+2026-12-13T21:45:04.926669Z,go_1h_ok_median_pct,,,-37.5,
+2026-12-13T21:45:04.926669Z,go_1h_ok_win_rate_pct,,,10.2,
+2026-12-13T21:45:04.926669Z,go_1h_ok_total_pnl_sol,,,-1.052512,
+2026-12-13T21:45:04.926669Z,go_6h_ok_n,,,45,
+2026-12-13T21:45:04.926669Z,go_6h_ok_median_pct,,,-51.7,
+2026-12-13T21:45:04.926669Z,go_6h_ok_total_pnl_sol,,,-1.148357,
+2026-12-13T21:45:04.926669Z,go_longest_n,,,60,bot-style longest elapsed ok
+2026-12-13T21:45:04.926669Z,go_longest_median_pct,,,-51.5,
+2026-12-13T21:45:04.926669Z,go_longest_total_pnl_sol,,,-1.385454,
+2026-12-13T21:45:04.926669Z,rejected_then_ran_2x,,,4,
+2026-12-13T21:45:04.926669Z,go_then_fell_90pct,,,4,
+2026-12-13T21:45:04.926669Z,passed_then_rugged,,,5,dead or ok<=-90
+2026-12-13T21:45:04.926669Z,cumulative_tweak_trials,,,42,
