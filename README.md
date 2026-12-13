@@ -273,12 +273,17 @@ See `results/`. No discovered factor has ever passed a Deflated-Sharpe test that
 every trial; the strongest in-sample factors lose about two-thirds of their IC after discovery;
 and no strategy has earned more than the "research-aid" tier.
 
-**v0.16** (`results/v0.16-2026-12-12/`) is the first crypto research snapshot in this repo: the
-opening night of an external `grok-preflight` Solana memecoin **paper** run (7-gate GO/NO-GO
-safety filter on Helius). Dump at 23:44 UTC on 2026-12-12: **70** checked, **8** GO, **56**
-rejected, **6** infra; liquidity and sell-sim lead. **No P&L yet**, sample is tiny, and
-**nothing here is evidence of alpha** — design findings about RugCheck caching, decoy pools and
-DLMM ownership are checker hygiene, not a return claim.
+**v0.17** (`results/v0.17-2026-12-13/`) continues the external `grok-preflight` Solana memecoin
+**paper** run (~10h in). Dump max check **09:17 UTC** on 2026-12-13: **266** checked, **27** GO,
+**228** rejected, **11** infra. First priced outcomes exist: GO 1h `ok` **n=25**, median
+**−22.9%**, total **−0.4537 SOL**, win **8%**; one rejected-then-ran **4.21×** (liquidity); one
+GO fell **≥90%**. **28** in-sample gate/threshold variants were tried — the best honest tweak
+(`max_order_pct_5`) is still negative and is an overfitting risk, not a promotion.
+**Nothing here is evidence of alpha.**
+
+**v0.16** (`results/v0.16-2026-12-12/`) is the opening-night snapshot of the same paper run
+(dump 23:44 UTC 2026-12-12: **70** checked, **8** GO, **no P&L yet**). Design findings about
+RugCheck caching, decoy pools and DLMM ownership are checker hygiene, not a return claim.
 
 The v0.3 portfolio layer produced the two most useful findings so far:
 

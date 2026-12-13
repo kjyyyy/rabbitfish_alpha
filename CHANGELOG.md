@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.17 - grok-preflight paper snapshot with first outcomes
+
+Research artefacts only — **no `alphalab` package code change** (package remains 0.15.1).
+
+- **`results/v0.17-2026-12-13/`** — ~10h into the external `grok-preflight` Solana memecoin
+  paper run. Seven-gate GO/NO-GO filter; Helius paper trading; first +1h/+6h Jupiter outcomes.
+- **Source of truth:** committed SQLite dump (max check **2026-12-13 09:17:19 UTC**) —
+  **266** checked, **27** GO, **228** rejects, **11** infra, GO rate of judged **10.6%**.
+  Recomputed by `analyze_paper_dump.py` (not copied from the bot report).
+- **Outcomes:** GO 1h `ok` n=25, median **−22.9%**, total **−0.4537 SOL**, win 8%; 6h n=12
+  median **−55.2%**; 24h/72h still pending. Rejected-then-ran 2×: **1** (liquidity, 4.21×).
+  GO-then-fell 90%: **1**. Bot 09:15 headline (n=20, −0.399 SOL, med −27.7%) reproduced as
+  longest-elapsed on the first 20 GOs; dump is slightly later/larger.
+- **Variants:** 28 gate off / threshold replays; best partial=0 in-sample is `max_order_pct_5`
+  (still negative). Multiple-testing risk flagged; **not evidence of alpha**.
+
 ## v0.16 - first crypto paper-trading research snapshot (grok-preflight)
 
 Research artefacts only — **no `alphalab` package code change** (package remains 0.15.1).
