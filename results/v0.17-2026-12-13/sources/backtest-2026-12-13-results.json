@@ -1,0 +1,406 @@
+{
+  "runs": [
+    {
+      "label": "pumpfun_graduates__last7d",
+      "universe": "pumpfun_graduates",
+      "start": "2026-12-06",
+      "end": "2026-12-14",
+      "sample": {
+        "signatures_in_window": 9546,
+        "transactions_parsed": 50,
+        "sampled": 30
+      },
+      "config": {
+        "signal_delay_min": 1.0,
+        "decision_delay_min": 5.0,
+        "paper_size_sol": 0.1,
+        "pool_fee_pct": 0.3,
+        "dead_after_h": 2.0,
+        "seed": 7
+      },
+      "pit_status": {
+        "1_authority": "point-in-time (exact by irreversibility): a mint/freeze authority set to None can never be re-enabled, and pump.fun mints are created with both None; so 'None today' => 'None at T', 'set today' => 'set at T'. Token-2022 extensions are fixed at mint creation; their state is read today (same as live).",
+        "2_sell_sim": "UNAVAILABLE (assumed pass): a Jupiter quote can't be replayed. Pump.fun graduates carry no transfer fee or hook (checked by gate 1), so a sell revert is not expected, but this gate does not discriminate in the backtest.",
+        "3_liquidity": "point-in-time approximation: LP is burned at migration (protocol rule, pass). Depth at T is the PumpSwap pool's SOL reserve, reconstructed as sqrt(k * price_T) from the reserves in the migration transaction (ignores fees and later LP adds). Rule: order <= Limits.max_order_pct_of_pool.",
+        "4_holders": "UNAVAILABLE (assumed pass): rebuilding holders at T needs every transfer before T (thousands of calls per coin on the free tier). Not filled with today's holders.",
+        "5_creator": "same as live: no creator-history source, so size x Limits.no_history_size_multiplier.",
+        "6_chase_impact": "point-in-time approximation: chase = executed price at T vs signal price; impact from the constant-product pool at T for the order size. Rule: Limits.max_chase_pct / max_impact_pct.",
+        "7_freshness": "not applicable (no live fetches)."
+      },
+      "universe_method": {
+        "implemented": true,
+        "how": "Every successful transaction touching the pump.fun migration account in the window (Helius getSignaturesForAddress, paged), shuffled with a fixed seed, parsed until N distinct coins whose post balances show a new PumpSwap pool (one owner holding the coin + >= 10 WSOL). Includes coins that died later.",
+        "biases": "Graduates only (survived the bonding curve: already a strong filter). Prices from GeckoTerminal: a pool it never indexed has no candles and is scored -100% (counted under no_price_data), which can overstate losses. Random sample of N per cohort, not the full population."
+      },
+      "by_horizon": {
+        "1": {
+          "horizon_h": 1,
+          "n_coins": 30,
+          "all": {
+            "n": 30,
+            "hit_rate": 0.367,
+            "mean": -0.2313,
+            "median": -0.5804,
+            "worst": -0.9981,
+            "fell_90": 0.333,
+            "ran_2x": 0.133,
+            "mean_ci95": [
+              -0.5355,
+              0.0774
+            ],
+            "median_ci95": [
+              -0.8972,
+              0.0066
+            ],
+            "sharpe_per_trade": -0.26298916880527
+          },
+          "go": {
+            "n": 24,
+            "hit_rate": 0.417,
+            "mean": -0.1624,
+            "median": -0.2984,
+            "worst": -0.9981,
+            "fell_90": 0.292,
+            "ran_2x": 0.125,
+            "mean_ci95": [
+              -0.4986,
+              0.204
+            ],
+            "median_ci95": [
+              -0.8891,
+              0.0098
+            ],
+            "sharpe_per_trade": -0.18007360998533758
+          },
+          "nogo_by_first_gate": {
+            "6_chase_impact": {
+              "n": 6,
+              "hit_rate": 0.167,
+              "mean": -0.5071,
+              "median": -0.9059,
+              "worst": -0.9896,
+              "fell_90": 0.5,
+              "ran_2x": 0.167
+            }
+          },
+          "failed_gate_any": {
+            "6_chase_impact": {
+              "n": 6,
+              "hit_rate": 0.167,
+              "mean": -0.5071,
+              "median": -0.9059,
+              "worst": -0.9896,
+              "fell_90": 0.5,
+              "ran_2x": 0.167
+            }
+          },
+          "remove_gate_effect": {
+            "6_chase_impact": {
+              "coins_added_if_removed": 6,
+              "added": {
+                "n": 6,
+                "hit_rate": 0.167,
+                "mean": -0.5071,
+                "median": -0.9059,
+                "worst": -0.9896,
+                "fell_90": 0.5,
+                "ran_2x": 0.167
+              },
+              "go_mean_without_gate": -0.2313,
+              "go_median_without_gate": -0.5804,
+              "winners_2x_blocked_only_by_this_gate": 1
+            }
+          }
+        },
+        "6": {
+          "horizon_h": 6,
+          "n_coins": 30,
+          "all": {
+            "n": 29,
+            "hit_rate": 0.034,
+            "mean": -0.5442,
+            "median": -0.9607,
+            "worst": -1.0,
+            "fell_90": 0.655,
+            "ran_2x": 0.034,
+            "mean_ci95": [
+              -0.8865,
+              0.0258
+            ],
+            "median_ci95": [
+              -0.9718,
+              -0.8968
+            ],
+            "sharpe_per_trade": -0.3735141705607329
+          },
+          "go": {
+            "n": 23,
+            "hit_rate": 0.043,
+            "mean": -0.4502,
+            "median": -0.9577,
+            "worst": -1.0,
+            "fell_90": 0.652,
+            "ran_2x": 0.043,
+            "mean_ci95": [
+              -0.8894,
+              0.2516
+            ],
+            "median_ci95": [
+              -0.9671,
+              -0.8968
+            ],
+            "sharpe_per_trade": -0.2763354544811479
+          },
+          "nogo_by_first_gate": {
+            "6_chase_impact": {
+              "n": 6,
+              "hit_rate": 0.0,
+              "mean": -0.9045,
+              "median": -0.9665,
+              "worst": -0.9902,
+              "fell_90": 0.667,
+              "ran_2x": 0.0
+            }
+          },
+          "failed_gate_any": {
+            "6_chase_impact": {
+              "n": 6,
+              "hit_rate": 0.0,
+              "mean": -0.9045,
+              "median": -0.9665,
+              "worst": -0.9902,
+              "fell_90": 0.667,
+              "ran_2x": 0.0
+            }
+          },
+          "remove_gate_effect": {
+            "6_chase_impact": {
+              "coins_added_if_removed": 6,
+              "added": {
+                "n": 6,
+                "hit_rate": 0.0,
+                "mean": -0.9045,
+                "median": -0.9665,
+                "worst": -0.9902,
+                "fell_90": 0.667,
+                "ran_2x": 0.0
+              },
+              "go_mean_without_gate": -0.5442,
+              "go_median_without_gate": -0.9607,
+              "winners_2x_blocked_only_by_this_gate": 0
+            }
+          }
+        },
+        "24": {
+          "horizon_h": 24,
+          "n_coins": 30,
+          "all": {
+            "n": 24,
+            "hit_rate": 0.125,
+            "mean": -0.58,
+            "median": -0.9499,
+            "worst": -1.0,
+            "fell_90": 0.667,
+            "ran_2x": 0.042,
+            "mean_ci95": [
+              -0.9139,
+              -0.0418
+            ],
+            "median_ci95": [
+              -1.0,
+              -0.8342
+            ],
+            "sharpe_per_trade": -0.47335503928917905
+          },
+          "go": {
+            "n": 20,
+            "hit_rate": 0.15,
+            "mean": -0.5146,
+            "median": -0.9499,
+            "worst": -1.0,
+            "fell_90": 0.7,
+            "ran_2x": 0.05,
+            "mean_ci95": [
+              -0.9136,
+              0.1443
+            ],
+            "median_ci95": [
+              -1.0,
+              -0.8473
+            ],
+            "sharpe_per_trade": -0.384742856784915
+          },
+          "nogo_by_first_gate": {
+            "6_chase_impact": {
+              "n": 4,
+              "hit_rate": 0.0,
+              "mean": -0.9072,
+              "median": -0.9129,
+              "worst": -1.0,
+              "fell_90": 0.5,
+              "ran_2x": 0.0
+            }
+          },
+          "failed_gate_any": {
+            "6_chase_impact": {
+              "n": 4,
+              "hit_rate": 0.0,
+              "mean": -0.9072,
+              "median": -0.9129,
+              "worst": -1.0,
+              "fell_90": 0.5,
+              "ran_2x": 0.0
+            }
+          },
+          "remove_gate_effect": {
+            "6_chase_impact": {
+              "coins_added_if_removed": 4,
+              "added": {
+                "n": 4,
+                "hit_rate": 0.0,
+                "mean": -0.9072,
+                "median": -0.9129,
+                "worst": -1.0,
+                "fell_90": 0.5,
+                "ran_2x": 0.0
+              },
+              "go_mean_without_gate": -0.58,
+              "go_median_without_gate": -0.9499,
+              "winners_2x_blocked_only_by_this_gate": 0
+            }
+          }
+        },
+        "72": {
+          "horizon_h": 72,
+          "n_coins": 30,
+          "all": {
+            "n": 14,
+            "hit_rate": 0.0,
+            "mean": -0.8378,
+            "median": -0.9331,
+            "worst": -0.9999,
+            "fell_90": 0.714,
+            "ran_2x": 0.0,
+            "mean_ci95": [
+              -0.9484,
+              -0.6871
+            ],
+            "median_ci95": [
+              -0.9748,
+              -0.8832
+            ],
+            "sharpe_per_trade": -3.1488102157067503
+          },
+          "go": {
+            "n": 12,
+            "hit_rate": 0.0,
+            "mean": -0.8226,
+            "median": -0.9331,
+            "worst": -0.9999,
+            "fell_90": 0.667,
+            "ran_2x": 0.0,
+            "mean_ci95": [
+              -0.9558,
+              -0.6474
+            ],
+            "median_ci95": [
+              -0.9965,
+              -0.8484
+            ],
+            "sharpe_per_trade": -2.875787740624947
+          },
+          "nogo_by_first_gate": {
+            "6_chase_impact": {
+              "n": 2,
+              "hit_rate": 0.0,
+              "mean": -0.929,
+              "median": -0.929,
+              "worst": -0.9498,
+              "fell_90": 1.0,
+              "ran_2x": 0.0
+            }
+          },
+          "failed_gate_any": {
+            "6_chase_impact": {
+              "n": 2,
+              "hit_rate": 0.0,
+              "mean": -0.929,
+              "median": -0.929,
+              "worst": -0.9498,
+              "fell_90": 1.0,
+              "ran_2x": 0.0
+            }
+          },
+          "remove_gate_effect": {
+            "6_chase_impact": {
+              "coins_added_if_removed": 2,
+              "added": {
+                "n": 2,
+                "hit_rate": 0.0,
+                "mean": -0.929,
+                "median": -0.929,
+                "worst": -0.9498,
+                "fell_90": 1.0,
+                "ran_2x": 0.0
+              },
+              "go_mean_without_gate": -0.8378,
+              "go_median_without_gate": -0.9331,
+              "winners_2x_blocked_only_by_this_gate": 0
+            }
+          }
+        },
+        "168": {
+          "horizon_h": 168,
+          "n_coins": 30,
+          "all": {
+            "n": 0,
+            "mean_ci95": null,
+            "median_ci95": null,
+            "sharpe_per_trade": null
+          },
+          "go": {
+            "n": 0,
+            "mean_ci95": null,
+            "median_ci95": null,
+            "sharpe_per_trade": null
+          },
+          "nogo_by_first_gate": {
+            "6_chase_impact": {
+              "n": 0
+            }
+          },
+          "failed_gate_any": {
+            "6_chase_impact": {
+              "n": 0
+            }
+          },
+          "remove_gate_effect": {
+            "6_chase_impact": {
+              "coins_added_if_removed": 0,
+              "added": {
+                "n": 0
+              },
+              "go_mean_without_gate": null,
+              "go_median_without_gate": null,
+              "winners_2x_blocked_only_by_this_gate": 0
+            }
+          }
+        }
+      },
+      "no_price_data": 0
+    }
+  ],
+  "deflated_sharpe_24h_go": {
+    "n_trials": 8,
+    "sr_variance_across_trials": 1.36543,
+    "per_run": {
+      "pumpfun_graduates__last7d": {
+        "n": 20,
+        "sr_per_trade": -0.385,
+        "dsr": 0.0
+      }
+    }
+  },
+  "runtime_s": 155.3962047100067,
+  "command": "python -m preflight backtest-grid --last-days 7 --max-coins 30"
+}

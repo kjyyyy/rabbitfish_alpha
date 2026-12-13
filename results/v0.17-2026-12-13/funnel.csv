@@ -1,0 +1,39 @@
+snapshot_utc,metric,gate,source,count,note
+2026-12-13T09:17:19.585275Z,coins_checked,,,266,from paper-db-dump.sql checks
+2026-12-13T09:17:19.585275Z,go,,,27,
+2026-12-13T09:17:19.585275Z,rejected,,,228,category=reject
+2026-12-13T09:17:19.585275Z,infra_failures,,,11,category=infra; excluded from gate reject stats
+2026-12-13T09:17:19.585275Z,go_rate_pct_of_judged,,,10.6,100*go/(go+rejected)
+2026-12-13T09:17:19.585275Z,nogo,1_authority,,24,
+2026-12-13T09:17:19.585275Z,nogo,2_sell_sim,,89,
+2026-12-13T09:17:19.585275Z,nogo,3_liquidity,,97,
+2026-12-13T09:17:19.585275Z,nogo,4_holders,,14,
+2026-12-13T09:17:19.585275Z,nogo,5_creator,,0,
+2026-12-13T09:17:19.585275Z,nogo,6_chase_impact,,4,
+2026-12-13T09:17:19.585275Z,nogo,7_freshness,,0,
+2026-12-13T09:17:19.585275Z,infra,4_holders,,7,
+2026-12-13T09:17:19.585275Z,infra,3_liquidity,,2,
+2026-12-13T09:17:19.585275Z,infra,1_authority,,1,
+2026-12-13T09:17:19.585275Z,infra,3_liquidity_recheck,,1,
+2026-12-13T09:17:19.585275Z,sell_sim_no_routes,2_sell_sim,rugcheck_new,81,jupiter NO_ROUTES_FOUND
+2026-12-13T09:17:19.585275Z,signals,,dexscreener_profiles,81,
+2026-12-13T09:17:19.585275Z,signals,,rugcheck_new,187,
+2026-12-13T09:17:19.585275Z,checks_go,,dexscreener_profiles,25,
+2026-12-13T09:17:19.585275Z,checks_infra,,dexscreener_profiles,10,
+2026-12-13T09:17:19.585275Z,checks_reject,,dexscreener_profiles,44,
+2026-12-13T09:17:19.585275Z,checks_go,,rugcheck_new,2,
+2026-12-13T09:17:19.585275Z,checks_infra,,rugcheck_new,1,
+2026-12-13T09:17:19.585275Z,checks_reject,,rugcheck_new,184,
+2026-12-13T09:17:19.585275Z,outcomes_dead,,,137,
+2026-12-13T09:17:19.585275Z,outcomes_no_position,,,148,
+2026-12-13T09:17:19.585275Z,outcomes_ok,,,234,
+2026-12-13T09:17:19.585275Z,outcomes_pending,,,545,
+2026-12-13T09:17:19.585275Z,go_1h_ok_n,,,25,primary cell
+2026-12-13T09:17:19.585275Z,go_1h_ok_median_pct,,,-22.9,
+2026-12-13T09:17:19.585275Z,go_1h_ok_win_rate_pct,,,8.0,
+2026-12-13T09:17:19.585275Z,go_1h_ok_total_pnl_sol,,,-0.4537,
+2026-12-13T09:17:19.585275Z,go_longest_n,,,25,bot-style longest elapsed ok
+2026-12-13T09:17:19.585275Z,go_longest_median_pct,,,-30.2,
+2026-12-13T09:17:19.585275Z,go_longest_total_pnl_sol,,,-0.517821,
+2026-12-13T09:17:19.585275Z,rejected_then_ran_2x,,,1,
+2026-12-13T09:17:19.585275Z,go_then_fell_90pct,,,1,

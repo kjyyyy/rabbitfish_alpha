@@ -1,0 +1,58 @@
+{
+  "coins_checked": 261,
+  "go": 25,
+  "rejected": 226,
+  "infra_failures": 10,
+  "go_rate_pct_of_judged": 10.0,
+  "nogo_by_gate": {
+    "3_liquidity": 96,
+    "2_sell_sim": 89,
+    "1_authority": 23,
+    "4_holders": 14,
+    "6_chase_impact": 4
+  },
+  "infra_by_gate": {
+    "4_holders": 6,
+    "3_liquidity": 2,
+    "3_liquidity_recheck": 1,
+    "1_authority": 1
+  },
+  "paper_pnl": {
+    "positions_with_outcome": 20,
+    "total_sol": -0.399333,
+    "win_rate_pct": 10.0,
+    "median_pct": -27.7,
+    "worst_pct": -90.3
+  },
+  "rejected_then_ran_2x": [
+    {
+      "mint": "9fHs9QZnRF18q8TGXnmserbGso3zUh6YPcJqErmHv8S2",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 4.21
+    }
+  ],
+  "ran_2x_by_gate": {
+    "3_liquidity": 1
+  },
+  "go_then_fell_90pct": [
+    "9gpUapKiRq6XLC1mU8MBXH2BDy5Vg2nFaX4N9aHDpump"
+  ],
+  "outcomes_pending": 563,
+  "signals_by_source": {
+    "dexscreener_profiles": 75,
+    "rugcheck_new": 187
+  },
+  "last_check": 1797152419.0679789
+}
+
+Coins checked: 261 (GO 25, rejected by a gate 226, infra failures 10)
+GO rate (of coins a gate actually judged): 10.0%
+NO-GO by gate: 3_liquidity 96, 2_sell_sim 89, 1_authority 23, 4_holders 14, 6_chase_impact 4
+Infra failures (timeouts/RPC errors, kept out of gate stats): 4_holders 6, 3_liquidity 2, 3_liquidity_recheck 1, 1_authority 1
+Paper P&L on GO buys (20 with an outcome so far): total -0.399333 SOL, win rate 10.0%, median -27.7%, worst -90.3%
+Rejected then ran 2x+: 1 by gate {"3_liquidity": 1}
+GO then fell 90%+: 1
+Outcome quotes still pending: 563
+Signals by source: {'dexscreener_profiles': 75, 'rugcheck_new': 187}
+Last check: 2026-12-13 09:00 GMT
