@@ -1,11 +1,12 @@
-# v0.17 — grok-preflight paper trading, first outcomes (~10h)
+# v0.17 — grok-preflight paper trading (AM + PM, 13 Dec 2026)
 
 *Research output, not advice. This repo is an alpha research lab, not a trading system.
 Nothing here places orders.*
 
-**Claim tier: none.** Early paper P&L on GO buys is negative. The sample is still tiny
-(tens of GO positions, one night + morning). **Nothing here is evidence of alpha**, and
-the best in-sample gate tweak is an overfitting risk, not a promotion.
+**Claim tier: none.** Paper P&L on GO buys remains negative at every priced horizon.
+The sample is still small (tens of GO positions with quotes). **Nothing here is evidence
+of alpha.** Folder updated **in place** for the PM dump; AM figures are kept for
+comparison. Cumulative tweak trials: **42** (28 AM + 14 new PM).
 
 ## What was tested, and how
 
@@ -28,12 +29,12 @@ Paper size 0.1 SOL, halved for DLMM pools and again when creator history is miss
 (every GO in this dump is **0.05 SOL**). Outcomes are Jupiter sell quotes at
 +1h / +6h / +24h / +72h; no route counts as **dead**.
 
-**This snapshot.** Source of truth is the SQLite dump in
-`sources/paper-db-dump.sql` (SHA-256
-`73792b5632f665758d05394c05bf1c096f1102ed2cc857b5409294ffe5cca638`),
-taken with max `checks.ts` **2026-12-13 09:17:19 UTC**. Tables: **266** `checks`,
-**268** `signals`, **1064** `outcomes`. Figures below were recomputed by
-`analyze_paper_dump.py`; they are not copied from the bot status report.
+**This snapshot (PM).** Source of truth is `sources/paper-db-dump.sql` (SHA-256
+`ac63d5ce0baf2eef729ac132b0982b2eb20a7ca5ad9bfff5ac6804f94bba93a1`),
+max `checks.ts` **2026-12-13 21:45:04 UTC**. Tables: **929** `checks`, **930**
+`signals`, **3716** `outcomes`. AM dump preserved as `sources/paper-db-dump-am.sql`
+(SHA-256 `73792b5632f665758d05394c05bf1c096f1102ed2cc857b5409294ffe5cca638`,
+max check **09:17:19 UTC**). Figures recomputed by `analyze_paper_dump.py`.
 
 ### How pending / dead / no_position are handled
 
@@ -41,179 +42,195 @@ taken with max `checks.ts` **2026-12-13 09:17:19 UTC**. Tables: **266** `checks`
 |---|---|---|---|
 | `ok` | Jupiter sell quote returned a value | **Included**: `ret_pct = 100*(value_sol − size_sol)/size_sol` | — |
 | `pending` | Horizon not yet priced | **Excluded** from n and returns | counted separately |
-| `dead` | No sell route at the horizon | **Excluded** from primary cells; counted in `dead_count` | optional cell treats as **−100%** / `−size_sol` |
+| `dead` | No sell route at the horizon | **Excluded** from primary cells; counted in `dead_count`; GO dead also counts as **passed-then-rugged** | optional cell treats as **−100%** / `−size_sol` |
 | `no_position` | No paper position for that mint | **Excluded** | common on authority rejects |
 
 Reject rows store a **0.1 SOL** counterfactual `size_sol`; GO rows are **0.05 SOL**.
-Return **percentages** are comparable; raw SOL sums are not mixed in variant PnL
-(variants standardise to 0.05 SOL notional).
+Return **percentages** are comparable; variant PnL is standardised to 0.05 SOL notional.
 
-## Funnel (recomputed from the dump)
+## AM vs PM funnel (recomputed)
 
-| | count |
-|---|---|
-| Coins checked | **266** |
-| GO | **27** |
-| Rejected by a gate | **228** |
-| Infra failures (timeouts / RPC errors; kept out of gate stats) | **11** |
-| GO rate of coins a gate actually judged (`go / (go + reject)`) | **10.6%** |
+| | AM dump (09:17 UTC) | PM dump (21:45 UTC) |
+|---|---|---|
+| Coins checked | **266** | **929** |
+| GO | **27** | **68** |
+| Rejected by a gate | **228** | **810** |
+| Infra failures | **11** | **51** |
+| GO rate of judged (`go/(go+reject)`) | **10.6%** | **7.7%** |
+| New checks since AM | — | **663** (41 GO) |
 
-### NO-GO by failing gate (rejects only)
+### NO-GO by failing gate (PM rejects)
 
 | Gate | Rejects |
 |---|---|
-| 3_liquidity | 97 |
-| 2_sell_sim | 89 |
-| 1_authority | 24 |
-| 4_holders | 14 |
-| 6_chase_impact | 4 |
+| 2_sell_sim | 351 |
+| 3_liquidity | 318 |
+| 1_authority | 98 |
+| 4_holders | 22 |
+| 6_chase_impact | 20 |
+| 3_liquidity_recheck | 1 |
 | 5_creator | 0 |
 | 7_freshness | 0 |
 
-### Infra failures by gate
+### Infra failures by gate (PM)
 
 | Gate | Infra |
 |---|---|
-| 4_holders | 7 |
-| 3_liquidity | 2 |
+| 3_liquidity | 28 |
+| 1_authority | 12 |
+| 4_holders | 10 |
 | 3_liquidity_recheck | 1 |
-| 1_authority | 1 |
 
-Liquidity and sell-sim still dominate. Of the 89 sell-sim rejects, **82** are
-`jupiter: NO_ROUTES_FOUND` (nearly all RugCheck-new). DexScreener among checked:
-25 GO / 44 reject / 10 infra; RugCheck: 2 GO / 184 reject / 1 infra.
+Sell-sim now leads liquidity. Of 351 sell-sim rejects, **316** are
+`jupiter: NO_ROUTES_FOUND` (**314** RugCheck-new). DexScreener among checked:
+59 GO / 81 reject / 20 infra; RugCheck: 9 GO / 729 reject / 31 infra.
 
-## Outcome metrics (recomputed)
+## Outcome metrics (recomputed, PM dump)
+
+### Outcome row statuses by horizon (all mints)
+
+| Horizon | ok | dead | no_position | pending |
+|---|---|---|---|---|
+| 1h | **395** | **269** | **134** | **131** |
+| 6h | **259** | **157** | **134** | **379** |
+| 24h | 0 | 0 | 134 | 795 |
+| 72h | 0 | 0 | 134 | 795 |
+
+Overall: `ok` 654, `dead` 426, `no_position` 536, `pending` 2100.
 
 ### GO — primary cells (`ok` only)
 
 | Horizon | n | win rate | median % | mean % | worst % | best % | total PnL (SOL) | pending | dead |
 |---|---|---|---|---|---|---|---|---|---|
-| 1h | **25** | 8.0% | **−22.9** | −36.3 | −90.3 | +38.8 | **−0.4537** | 2 | 0 |
-| 6h | **12** | 0.0% | **−55.2** | −53.7 | −90.3 | −14.8 | **−0.3225** | 15 | 0 |
-| 24h | 0 | — | — | — | — | — | — | 27 | 0 |
-| 72h | 0 | — | — | — | — | — | — | 27 | 0 |
+| 1h | **59** | 10.2% | **−37.5** | −35.7 | −97.1 | +135.8 | **−1.0525** | 8 | **1** |
+| 6h | **45** | 8.9% | **−51.7** | −51.0 | −97.3 | +18.2 | **−1.1484** | 23 | 0 |
+| 24h | 0 | — | — | — | — | — | — | 68 | 0 |
+| 72h | 0 | — | — | — | — | — | — | 68 | 0 |
 
-Bot-style **longest elapsed `ok` horizon** per GO (mix of 1h and 6h): **n=25**,
-win 8.0%, median **−30.2%**, mean −41.4%, worst −90.3%, best +38.8%,
-total **−0.5178 SOL**.
+Bot-style **longest elapsed `ok` horizon** per GO (1h/6h mix): **n=60**,
+win 10.0%, median **−51.5%**, mean −46.2%, worst −97.3%, best +135.8%,
+total **−1.3855 SOL**.
 
-**GO then fell ≥90%:** **1** mint (`9gpUapKi…pump`) at 1h (−90.3%). Safety-filter leak
-candidate, but n=1.
+#### AM vs PM GO 1h (and remeasured AM cohort)
 
-Outcome row statuses overall: `pending` 545, `ok` 234, `no_position` 148, `dead` 137.
-No GO mint has a `dead` row yet; dead rows are concentrated on sell-sim rejects
-(still no Jupiter route at the horizon).
+| Slice | n (1h ok) | win % | median % | total PnL (SOL) |
+|---|---|---|---|---|
+| AM harvest (at AM dump time) | **25** | 8.0 | **−22.9** | **−0.4537** |
+| AM GO cohort, quotes remeasured on PM dump | **27** | 7.4 | **−24.6** | **−0.5210** |
+| NEW since AM only | **32** | 12.5 | **−40.1** | **−0.5315** |
+| Full PM | **59** | 10.2 | **−37.5** | **−1.0525** |
+
+6h NEW: n=18, win 11.1%, median **−50.3%**, PnL **−0.4769 SOL**.
+6h full: n=45, median **−51.7%**, PnL **−1.1484 SOL**.
+**24h / 72h still all pending** on GO mints.
+
+### Passed-then-rugged (GO then dead or ≤ −90% on an `ok` quote)
+
+**5** mints:
+
+| Mint (prefix) | Horizon | Kind | ret % |
+|---|---|---|---|
+| `9gpUapKi…pump` | 1h | ok ≤ −90 | −90.3 |
+| `79sQTKMA…pump` | 1h | ok ≤ −90 | −97.1 |
+| `5By9EQgN…pump` | 6h | ok ≤ −90 | −94.7 |
+| `3nTy3NxP…pump` | 1h | **dead** (no route) | (−100 sens.) |
+| `6axQz4Rw…1tUo` | 6h | ok ≤ −90 | −90.1 |
+
+Primary 1h cell still **excludes** the one GO `dead` row; it is counted here and in
+`dead_count=1`. Treating GO 1h dead as −100% moves the 1h cell to n=60,
+median −38.4% (`exit_dead_1h_as_m100` / sensitivity).
 
 ### Rejected coins — returns by failing gate (1h, `ok` only)
 
 | Failing gate | checks | n (1h ok) | median % | win % | dead (1h) | no_position (1h) | pending (1h) |
 |---|---|---|---|---|---|---|---|
-| 1_authority | 24 | 0 | — | — | 0 | 24 | 0 |
-| 2_sell_sim | 89 | 2 | −100.0 | 0.0 | **70** | 12 | 5 |
-| 3_liquidity | 97 | 88 | −3.6 | 6.8 | 3 | 0 | 6 |
-| 4_holders | 14 | 12 | −42.0 | 16.7 | 2 | 0 | 0 |
-| 6_chase_impact | 4 | 4 | −52.6 | 0.0 | 0 | 0 | 0 |
+| 1_authority | 98 | 0 | — | — | 0 | 97 | 1 |
+| 2_sell_sim | 351 | 23 | −99.9 | 0.0 | **241** | 25 | 62 |
+| 3_liquidity | 318 | 251 | −3.4 | 4.8 | 23 | 0 | 44 |
+| 4_holders | 22 | 19 | −46.2 | 10.5 | 2 | 0 | 1 |
+| 6_chase_impact | 20 | 17 | −66.0 | 0.0 | 0 | 0 | 3 |
 
-**Rejected-then-ran ≥2×** (any `ok` horizon, `value_sol / size_sol ≥ 2`): **1** mint,
-failed gate **3_liquidity**, max **4.21×** at 6h
-(`9fHs9QZn…Hv8S2`). No sign yet that a gate is systematically blocking runners
-(n=1).
+**Rejected-then-ran ≥2×** (any `ok` horizon): **4** mints, all failed **3_liquidity**
+(max multiples 6.69×, 4.21×, 3.21×, 2.03×). Still thin evidence a gate is systematically
+blocking runners, but the count rose from 1 (AM) to 4 (PM), all liquidity.
 
-Machine-readable copy: `summary.json`, `funnel.csv`, `outcomes.csv`, `variants.csv`.
+Machine-readable: `summary.json`, `funnel.csv`, `outcomes.csv`, `variants.csv`,
+`variants_oos.csv`. Cumulative ledger: [`../TWEAKS.md`](../TWEAKS.md).
 
-## Difference from the bot's 09:15 GMT status report
+## Bot status report vs dump
 
-`sources/paper-report-2026-12-13.txt` / `sources/INSIGHTS.md` are an earlier cut
-(~09:00–09:15 GMT). The dump is ~17 minutes later on `max_check_ts` and is larger on
-every funnel count. **Directionally the same story** (liquidity + sell-sim lead;
-negative early GO P&L; one 2× reject; one ≥90% GO fall).
+Attached `sources/paper-report-2026-12-13.txt` is still the **AM** cut (~09:00 GMT,
+261/25/226/10). No refreshed PM bot report was provided; the **PM dump is
+authoritative**. AM dump vs that bot report was reconciled in the morning harvest
+(bot headline n=20 reproduced exactly).
 
-| | Bot report (~09:00–09:15) | Dump (max check 09:17:19 UTC) |
-|---|---|---|
-| Checked | 261 | **266** |
-| GO | 25 | **27** |
-| Rejected | 226 | **228** |
-| Infra | 10 | **11** |
-| GO rate (judged) | 10.0% | **10.6%** |
-| Outcomes pending | 563 | **545** |
-| GO P&L headline | n=20, −0.399 SOL, win 10%, med −27.7%, worst −90.3% | see below |
+## Gate / threshold / exit variants
 
-**Bot headline reproduced.** Using the first **20** GOs by check time that already had a
-priced `ok` horizon, and taking each mint's **longest elapsed** `ok` horizon (8×1h +
-12×6h), the dump yields: **n=20, total −0.399333 SOL, win 10.0%, median −27.7%,
-worst −90.3%, best +38.8%** — matches the bot report. At dump time five more GOs have
-a 1h quote, so dump primary 1h cell is **n=25, median −22.9%, total −0.4537 SOL,
-win 8.0%**. Do not mix the two headlines without saying which set.
+### (a) AM cohort — true OOS on NEW checks (`ts` after 09:17:19 UTC)
 
-## Gate / threshold variants (same coins & horizons)
+28 AM variants re-run on the **663** post-AM checks (41 recorded GOs). Baseline NEW
+1h: n=32, median **−40.1%**, PnL **−0.5315 SOL**.
 
-`analyze_paper_dump.py` replayed **28** variants against recorded `gates_json` metrics
-and outcomes:
+AM tweaks that had Δ median &gt; 0 in the morning:
 
-- **7** ignore-gate (treat that failing gate as pass — **partial**: later gates often
-  never ran)
-- **20** one-lever threshold grids: sell-sim loss cap {5,10,15,20}, max order % of pool
-  {1,2,3,5}, holders top-10 {20,30,40,50}, max impact % {1,3,5,8}, max chase %
-  {5,10,15,25}
-- **1** baseline (recorded live Limits)
+| Variant | AM Δmed (1h) | OOS NEW Δmed (1h) | Held OOS? | Note |
+|---|---|---|---|---|
+| `max_order_pct_5` | +6.5 | **+17.5** (med −22.6, n=46) | **yes** | Still deeply negative abs. median |
+| `max_order_pct_3` | +2.1 | **+13.3** (med −26.8, n=40) | **yes** | Same story, milder |
+| `holders_top10_20` | +2.6 | **+9.9** (med −30.2, n=9) | **yes** | Tiny n |
+| `max_impact_pct_1` | +5.0 | **−19.0** (med −59.1, n=15) | **no** | Failed OOS |
+| `sell_sim_max_loss_5` | +0.2 | **0.0** | borderline | Identical to NEW baseline |
+| `ignore_gate_3_liquidity` | +18.6 | +36.1 | yes* | *Partial* (later gates unrun); PnL much worse — not usable |
 
-Hard fails (no Jupiter route, no pool, LP unlocked, live mint authority, missing
-metrics) are **not** flipped by threshold relaxation.
+**Confidence on `max_order_pct_5`:** low. It beat NEW baseline on median and held the
+AM direction, but absolute median is still ~−23%, n is tens, fees/slippage incomplete,
+and it is one of **42** cumulative trials (expected max noise Sharpe ~√(2 log 42) ≈ 2.73).
+**Not promoted** — labelled **weak OOS-consistent curiosity** only.
 
-### Baseline vs best honest (no partial promotions) on 1h `ok`
+### (b) New PM ideas (14) — same-day exploration, not a discovery holdout
 
-| | baseline | best partial=0 |
-|---|---|---|
-| Variant | live Limits | `max_order_pct_5` (order cap 2% → 5%) |
-| n GO (replay) | 27 | 42 |
-| n with 1h `ok` | 25 | 38 |
-| median % | **−22.9** | **−16.4** |
-| mean % | −36.3 | −18.6 |
-| win rate | 8.0% | 10.5% |
-| total PnL @ 0.05 SOL notional | −0.4537 | −0.3543 |
-| Δ median / Δ PnL | — | +6.5 pp / +0.099 SOL |
+Invented at PM time with the full dump visible; the NEW split for these is a **same-day
+cohort split**, not true out-of-sample. Sources: exit scaffolding, sizing, DexScreener
+feed finding (INSIGHTS), and combos of AM-leading levers.
 
-**Confidence: very low.** Still deeply negative; n is tiny; this is the winner among
-**28** in-sample tries on the same morning. Multiple-testing / overfitting risk is the
-point — López de Prado's warning that ~20 iterations can manufacture a false edge
-applies directly. **Do not promote a looser order cap from this.**
+| Idea | Full 1h med / Δ | NEW 1h med / Δ | Read |
+|---|---|---|---|
+| `max_order_pct_5_holders_20` | −10.6 / +26.9 | −15.9 / +24.2 | Best in-sample combo; **not** OOS-validated |
+| `max_order_pct_5_impact_1` | −13.7 / +23.8 | −19.7 / +20.4 | Combo of AM leaders; impact alone failed true OOS |
+| `dexscreener_source_only` | −30.2 / +7.3 | −34.7 / +5.4 | Mild; still negative |
+| Exit rules (TP/SL / hold 6h) | all ≤ baseline | all ≤ baseline | **Holding longer or TP/SL on 1h prints did not help** |
+| `tight_order1_impact1_holders20` | −73.9 / −36.4 | −73.9 / −33.8 | Too few GOs (n=2) |
 
-The raw median leader is `ignore_gate_3_liquidity` (median −4.3% on n=113) but it
-promotes **97** rejects whose later gates were never evaluated and **worsens**
-standardised total PnL to **−1.11 SOL**. That is not a usable policy result.
-
-Full table: `variants.csv`.
+Full tables: `variants.csv`, `variants_oos.csv`, [`../TWEAKS.md`](../TWEAKS.md).
 
 ## External historical backtest (attached, not this paper.db)
 
-`sources/backtest-2026-12-13-RESULTS.md` / `results.json` is a **point-in-time**
-`pumpfun_graduates` grid (`python -m preflight backtest-grid --last-days 7`), T =
-graduation + 5 min, 24h net after fee/slippage at 0.1 SOL. Headline:
-`pumpfun_graduates__last7d` GO median **−95.0%** (n=20) vs all **−95.0%** (n=24);
-GO fell 90%+ **70%**; DSR of 24h GO Sharpe **0.0**. Sell-sim and holders are
-**unavailable** PIT (assumed pass), so that GO set is looser than live paper.
-It is a prior that memecoin graduates are brutal at 24h — **not** a substitute for the
-paper outcomes above, and not evidence the live filter has edge.
+`sources/backtest-2026-12-13-RESULTS.md` / `results.json` /
+`pumpfun_graduates__last7d.coins.csv`: point-in-time `pumpfun_graduates` grid,
+T = graduation + 5 min, 24h net after fee/slippage at 0.1 SOL. Headline:
+GO median **−95.0%** (n=20) vs all **−95.0%** (n=24); GO fell 90%+ **70%**;
+DSR of 24h GO Sharpe **0.0**. Sell-sim and holders unavailable PIT. Prior that
+graduates are brutal at 24h — not a substitute for paper outcomes.
 
 ## Status (honest)
 
-- **Early paper P&L is negative** on every primary GO cell that has data.
-- **n is tiny**; 24h/72h are still all pending.
-- **28 variants on one sample** — any “best” tweak is an in-sample curiosity.
-- Fees beyond the sell-sim loss cap, priority fees, and slippage are not a full
-  execution model; memecoin quotes are unreliable (wash trading, decoy pools, stale
-  aggregator reports — see `sources/INSIGHTS.md`).
-- Survivorship: paper tracks what the feeds emitted; the attached graduates backtest
-  already conditions on bonding-curve survival.
-- Package code is unchanged at **alphalab 0.15.1**. This folder is a research snapshot
-  only. Reproduce with `python3 analyze_paper_dump.py` in this directory.
+- Early paper P&L is **more negative** than the AM harvest on the growing book
+  (1h median −22.9% → −37.5%; PnL −0.45 → −1.05 SOL).
+- NEW-since-AM GO 1h median (−40.1%) is worse than the AM cohort remeasured (−24.6%).
+- **24h/72h still pending**; do not read 1h/6h as the strategy’s terminal P&L.
+- `max_order_pct_5` held a true OOS median edge vs baseline but remains a losing book —
+  **confidence low; not a recommendation**.
+- New combos look better in-sample; they have **not** cleared a future holdout.
+- Dead rows are reported (269 at 1h overall; 1 on a GO mint). Primary cells exclude them;
+  rugged counts include GO-dead.
+- Fees beyond sell-sim, priority fees, slippage, and unreliable memecoin / Jupiter quotes
+  remain open. Package code unchanged at **alphalab 0.15.1**.
+- Reproduce: `python3 analyze_paper_dump.py` in this directory.
 
 ## Caveats (open)
 
-- Gate 5 still has no creator-history source — every GO is size-halved by construction.
-- Reject counterfactuals use 0.1 SOL notional in the dump; compare **percent** returns
-  across GO vs reject, or the script’s standardised 0.05 SOL variant PnL.
-- Infra noise (holder RPC) is tracked separately and must stay out of gate stats.
-- Open harvest questions: after +24h/+72h, do GO vs reject distributions separate;
-  does any gate concentrate ≥2× runners beyond n=1; does the ≥90% GO leak recur.
+- Gate 5 still has no creator-history source — every GO is size-halved.
+- Infra (51, 5.5% of checks) must stay out of gate reject stats.
+- Four liquidity rejects later ran ≥2× — watch whether that rate grows.
+- Next harvest: 24h/72h separation of GO vs reject; replicate `max_order_pct_5` on a
+  **later** window before any claim stronger than “weak curiosity”.
