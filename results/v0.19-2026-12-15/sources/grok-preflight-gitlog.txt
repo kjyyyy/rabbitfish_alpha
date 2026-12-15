@@ -1,0 +1,9 @@
+2eea60a 2026-12-13 00:22:14 +0000 Backtest report: CI as percentages
+bebfdec 2026-12-12 23:56:54 +0000 Backtest: point-in-time pumpfun_graduates backtest + grid runner, metrics, DSR, tests
+1f539fc 2026-12-12 23:24:23 +0000 paper: Jupiter no-route is a rejection, not infra
+cb920fa 2026-12-12 23:19:59 +0000 first_funder: accept v1 transactions (RPC -32015 made holder scans NO-GO)
+a1b37c7 2026-12-12 23:13:15 +0000 Part B: paper-trading harness (paper, paper-report, paper-status), start.sh
+6236972 2026-12-12 23:09:37 +0000 Part A: Meteora DLMM pools judged by on-chain position ownership; half size + stricter depth/impact
+21ecd06 2026-12-12 23:02:27 +0000 untrack caches
+890e07f 2026-12-12 23:02:23 +0000 Fixes: unlockDate units, vault cross-check for stale report, CEX funders, bonding curve exclusion, audit unknown/dedupe, fail-open fixes; README
+36d4736 2026-12-12 22:51:03 +0000 original

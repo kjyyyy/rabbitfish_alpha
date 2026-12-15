@@ -1,0 +1,327 @@
+{
+  "coins_checked": 3231,
+  "go": 207,
+  "rejected": 2831,
+  "infra_failures": 193,
+  "go_rate_pct_of_judged": 6.8,
+  "nogo_by_gate": {
+    "2_sell_sim": 1253,
+    "3_liquidity": 1043,
+    "1_authority": 396,
+    "4_holders": 74,
+    "6_chase_impact": 55,
+    "5_creator": 7,
+    "3_liquidity_recheck": 2,
+    "2_sell_sim_recheck": 1
+  },
+  "infra_by_gate": {
+    "3_liquidity": 98,
+    "1_authority": 62,
+    "4_holders": 31,
+    "3_liquidity_recheck": 1,
+    "1_authority_recheck": 1
+  },
+  "paper_pnl": {
+    "positions_with_outcome": 204,
+    "total_sol": -4.607001,
+    "win_rate_pct": 8.3,
+    "median_pct": -62.6,
+    "worst_pct": -100.0
+  },
+  "rejected_then_ran_2x": [
+    {
+      "mint": "DZfGSNrEgLyrreUMMF7uYvLPosPVtY7xbEimBwc8pump",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 2.34
+    },
+    {
+      "mint": "9fHs9QZnRF18q8TGXnmserbGso3zUh6YPcJqErmHv8S2",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 5.02
+    },
+    {
+      "mint": "7VRQ65PJMXwv7AVhyjKhSxQKHZm12unTBxAU3NYAETCH",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 6.69
+    },
+    {
+      "mint": "6dULNa8LGuqRSbK4A3Vjn97ei47hTrM67nKb5UrMhkHS",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 3.21
+    },
+    {
+      "mint": "3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 2.03
+    },
+    {
+      "mint": "4vLATMF9YxCrrcGqhV3s43NHjC25zCEt9cyCXEeMpump",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 2.54
+    },
+    {
+      "mint": "7hCjQdPdMjqK8oNsJ9WkwVcVddx2LdXCd1JzH4DWpump",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 2.07
+    },
+    {
+      "mint": "BvP3pSw2qoVw3gCss3zUUsccxUV46n8zMmNDNpgppump",
+      "failed_gate": "2_sell_sim",
+      "category": "reject",
+      "x": 3.95
+    },
+    {
+      "mint": "Cc9E8bPRPm8ALYkjfAmDzSjbXUVP53FmzR4uoWpmWm3J",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 4.19
+    },
+    {
+      "mint": "FiNJUBiyTe6RH93rV582zQgRr4QQASVk9KssDq2wETCH",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 4.7
+    },
+    {
+      "mint": "2whDPyGNRYZqKfoieSbZyzpRQ3mfWUyePZTDUYoAX6em",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 4.16
+    },
+    {
+      "mint": "7ZyYXGe5UNdzbGoTb6w1o4YDwYeQEEq7fgswpqG9Rc39",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 2.48
+    },
+    {
+      "mint": "wS74KapwKzgAJKR3uTA4dCDAVAbK5u4VTTiecDppump",
+      "failed_gate": "4_holders",
+      "category": "reject",
+      "x": 2.75
+    },
+    {
+      "mint": "6exBe7DWtZrpJvwELS6tHFkp42LXY5qisxVeCZBipump",
+      "failed_gate": "4_holders",
+      "category": "infra",
+      "x": 7.81
+    },
+    {
+      "mint": "BMx4GkhZ1j7Md6in3KWjDp6gC1sA2FVEszb1t5DrETCH",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 9.81
+    },
+    {
+      "mint": "8KftY1wZES9pLCCWgf7tFvQdQG4SAsqKEFaJ7U13QW5T",
+      "failed_gate": "2_sell_sim",
+      "category": "reject",
+      "x": 12.25
+    },
+    {
+      "mint": "5cAgwjn6udZRfWTQxz2yKbvrGVhs1AYHN8AqVVy9A2Qv",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 6.65
+    },
+    {
+      "mint": "6XgHAUDNb16rmNnNzzjz56BpvJD78LWQ6bxXXUJ5Lm65",
+      "failed_gate": "1_authority",
+      "category": "reject",
+      "x": 15.99
+    },
+    {
+      "mint": "8M8o86wSg5Gsx3VjhmMcBBeWF8cfTKj6b3gD2kDspump",
+      "failed_gate": "4_holders",
+      "category": "reject",
+      "x": 17.73
+    },
+    {
+      "mint": "E4h6B6miEHgvXFU5uRAHk5V8hzhDZ47mGJEZUHHspump",
+      "failed_gate": "6_chase_impact",
+      "category": "reject",
+      "x": 2.99
+    },
+    {
+      "mint": "BviYtfn4ZEvqvuPf5DVsyzDuEU8mFNipLAfasFStpump",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 5.14
+    },
+    {
+      "mint": "B4mZYEhe19Q3BsFB8ukG7sf8f3AKcA6CoRp7pPDBUray",
+      "failed_gate": "4_holders",
+      "category": "reject",
+      "x": 2.09
+    },
+    {
+      "mint": "3THY8rpuBpG4Skabwhes48TGEdozJRF25BsxYwWe2oe5",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 8.0
+    },
+    {
+      "mint": "4di4YUpe8Fn3SFbN1hXw1ZipgscDh61WLbbYixegpump",
+      "failed_gate": "4_holders",
+      "category": "reject",
+      "x": 27.95
+    },
+    {
+      "mint": "5XrSLvTyTwPvbNFxivEXNyJvUwaoui8XHgxHtsRfL89H",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 4.29
+    },
+    {
+      "mint": "qTjewfCqLnZvS67HMiYQD2x7M7URUxrMz38UJBApump",
+      "failed_gate": "4_holders",
+      "category": "infra",
+      "x": 2.52
+    },
+    {
+      "mint": "7HaEjhEbuwvtFmXMQCPAFzUDztnGkRkA3GLpapTYf2Ti",
+      "failed_gate": "4_holders",
+      "category": "reject",
+      "x": 2.67
+    },
+    {
+      "mint": "66M967ahtgbFCZwZBd6sVg3Mw38VFow1tetxWpVQPqnK",
+      "failed_gate": "1_authority",
+      "category": "reject",
+      "x": 15.87
+    },
+    {
+      "mint": "BTMoS9bQfNitPpZQkBrLW4Njd4G3GW7ESZyA7cxnETCH",
+      "failed_gate": "5_creator",
+      "category": "reject",
+      "x": 6.79
+    },
+    {
+      "mint": "3RLcWm7D7MwQUT9JvgUJYHQpUXNv77RhMiTgWVbZNg2W",
+      "failed_gate": "3_liquidity",
+      "category": "infra",
+      "x": 3.77
+    },
+    {
+      "mint": "Ft6GmRyPbmxEY5hmsGzXdrm4iB2AQXTmEMDoDD7QETCH",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 2.09
+    },
+    {
+      "mint": "fuUcaf3dc71iFg9JL64UR3LcDP1yvS891wLozmGSq6B",
+      "failed_gate": "1_authority",
+      "category": "reject",
+      "x": 2.39
+    },
+    {
+      "mint": "Dy5zssdLYWWj5g4eLMJs315UzfbE3eCR1skg5ecj9DDR",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 3.33
+    },
+    {
+      "mint": "jnBQ9iMRbJDWWTTXQYGy6tsDMb3pqkrvtnC8xMjSRAY",
+      "failed_gate": "6_chase_impact",
+      "category": "reject",
+      "x": 2.06
+    },
+    {
+      "mint": "cZePeD8PRQ7Cw4KstBxjqmuogfdxJUpaRM3gfZ38nH4",
+      "failed_gate": "1_authority",
+      "category": "reject",
+      "x": 3.02
+    },
+    {
+      "mint": "CggcHtuXYwMpHywaQLb5HMfedX3Ww7nEe5yntgBfU1Mc",
+      "failed_gate": "4_holders",
+      "category": "reject",
+      "x": 5.44
+    },
+    {
+      "mint": "2L8rTh9rcEJihwWwx68GuvUEFjrLr1AajCHP4GnPpump",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 2.03
+    },
+    {
+      "mint": "5JDGjjeDmWvch8cvNU1Nb4Lgac1nV3TupokxY9nLiM3c",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 3.93
+    },
+    {
+      "mint": "9oAwQDg6uFwRNqipFxuvN9rdWMoxwkn66DxtEbrkjTtv",
+      "failed_gate": "3_liquidity",
+      "category": "reject",
+      "x": 4.39
+    },
+    {
+      "mint": "HLSZxBtsx4hhLv2xACtS2wySNMzVHr5r2Yf3ZwPPMihQ",
+      "failed_gate": "6_chase_impact",
+      "category": "reject",
+      "x": 3.09
+    }
+  ],
+  "ran_2x_by_gate": {
+    "3_liquidity": 21,
+    "2_sell_sim": 2,
+    "4_holders": 6,
+    "1_authority": 4,
+    "6_chase_impact": 3,
+    "5_creator": 1
+  },
+  "go_then_fell_90pct": [
+    "6WbVkm2pWN8AtMikthuRaY3APf6Rin8N5am6jX8pump",
+    "7ZtH2pmPhD6dPP3VuAevVYqSTiBpapP1Jhucf19pump",
+    "9gpUapKiRq6XLC1mU8MBXH2BDy5Vg2nFaX4N9aHDpump",
+    "4tALW2CiZQ8TbgSfc7ZcfbyHsyMXgimpGvXXwwEcpump",
+    "79sQTKMAW5VwP2RuvrBzzQspmE3cvtNSf5UjR5fJpump",
+    "A9a1VrFTCKHeU2savexH1ywHaS4NSTtGbZ5PMNkCpump",
+    "Do19B14zpQW1QNXwbHc7rBcAA7kCorzTazSgrapZpump",
+    "5By9EQgNte1A5LHUZMHU6pbL1qavMArzFgYqXLjTpump",
+    "3nTy3NxPKwsup6jL86sUdSXfxUYBt9ji7vbUS4fupump",
+    "6axQz4Rw23HR3qwqiS4a9a5VV4zrXYfj7AW6aE2N1tUo",
+    "6WLvAcdtSW2yixsJ96tWB3DGHbgQXL2zHrVMFZsmpump",
+    "EeQ4wJEXooXp9tjU9vifMEQkmnkjTeUmSN321M7cpump",
+    "FxZNcLJfs8Phs5zGegbTdomHpSm4shP6jsfKHixZpump",
+    "DXA1nJYYEgwD3DuHPuNsPtPx2kTZprEPQB25263Uig3U",
+    "4gwZpCh8bdUvE4uAqXcuTGEYkgcX4BEiNsuW6qsspump",
+    "yPKdGNBD41vWouG1Dp6cMF1oLtAc9eN4TeUEmz3pump",
+    "2e1Rmgnx5u6xAzQMUQxdXP6ce2KLB4PRmzd4dWUgpump",
+    "56TqELz3iQeV31Ka9gdpHuwTdbMFkM3L5vQUnnvypump",
+    "4QyhbX5xgY58VD9ZcXVJxbuiBTjLJeZsWDgmgg3mpump",
+    "4F3GzggqKquHDUkVXCqv6L1Mp9RjpyrdK4tsmp9Ypump",
+    "28qmEAvRVbuw33ZEv963vhZ6dyedM8TX1BnkE31Dpump",
+    "3uKPTCRLJP1QaTscxJ7oLu31A1XVnp3PVA7KbsYxpump",
+    "7NNUpN8wDcnmytPJq5ZBeqCWufiL5kNCh9ZBTLVwpump",
+    "HdHckU4MptBnCKcNrWoU8iMaXjg8h8RLWBeF2iDStide",
+    "6Z3U9t4uKxmCEGgtdfCwq4WUMYGXC2Mc9nBZUa6jpump",
+    "3sU4JXz62GUgrFD42qwdCZdYAWTxPc3xWedp99btpump",
+    "6HwpemtFrhdLXzrPtFLY9w4FkjbQCTvrkv4gDpUVpump"
+  ],
+  "outcomes_pending": 3850,
+  "signals_by_source": {
+    "dexscreener_profiles": 423,
+    "rugcheck_new": 2809
+  },
+  "last_check": 1797326102.7301254
+}
+
+Coins checked: 3231 (GO 207, rejected by a gate 2831, infra failures 193)
+GO rate (of coins a gate actually judged): 6.8%
+NO-GO by gate: 2_sell_sim 1253, 3_liquidity 1043, 1_authority 396, 4_holders 74, 6_chase_impact 55, 5_creator 7, 3_liquidity_recheck 2, 2_sell_sim_recheck 1
+Infra failures (timeouts/RPC errors, kept out of gate stats): 3_liquidity 98, 1_authority 62, 4_holders 31, 3_liquidity_recheck 1, 1_authority_recheck 1
+Paper P&L on GO buys (204 with an outcome so far): total -4.607001 SOL, win rate 8.3%, median -62.6%, worst -100.0%
+Rejected then ran 2x+: 40 by gate {"3_liquidity": 21, "2_sell_sim": 2, "4_holders": 6, "1_authority": 4, "6_chase_impact": 3, "5_creator": 1}
+GO then fell 90%+: 27
+Outcome quotes still pending: 3850
+Signals by source: {'dexscreener_profiles': 423, 'rugcheck_new': 2809}
+Last check: 2026-12-15 09:15 GMT
