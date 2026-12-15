@@ -158,8 +158,7 @@ def main() -> None:
     if len(series) < 6:
         raise SystemExit(f"too few symbols loaded: {list(series)} skipped={skipped}")
 
-    # Align on union of dates; build equal-weight TSMOM book daily P&L in percent.
-    all_dates = sorted({r["date"] for rows in series.values() for r in rows})
+    # Build equal-weight TSMOM book daily P&L in percent.
     close: dict[str, dict[date, float]] = {
         s: {r["date"]: r["close"] for r in rows} for s, rows in series.items()
     }
@@ -168,7 +167,7 @@ def main() -> None:
     rets: dict[str, dict[date, float]] = {s: {} for s in series}
     for s, rows in series.items():
         for i in range(1, len(rows)):
-            d0, d1 = rows[i - 1]["date"], rows[i]["date"]
+            d1 = rows[i]["date"]
             c0, c1 = rows[i - 1]["close"], rows[i]["close"]
             if c0 > 0:
                 rets[s][d1] = 100.0 * (c1 - c0) / c0
@@ -180,7 +179,6 @@ def main() -> None:
 
     for s, rows in series.items():
         dates_s = [r["date"] for r in rows]
-        idx = {d: i for i, d in enumerate(dates_s)}
         for i in range(LOOKBACK + 1, len(dates_s)):
             d_sig = dates_s[i - 1]  # signal known at prior close
             d_trade = dates_s[i]
