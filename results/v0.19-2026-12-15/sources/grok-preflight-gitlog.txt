@@ -1,9 +1,123 @@
-2eea60a 2026-12-13 00:22:14 +0000 Backtest report: CI as percentages
-bebfdec 2026-12-12 23:56:54 +0000 Backtest: point-in-time pumpfun_graduates backtest + grid runner, metrics, DSR, tests
-1f539fc 2026-12-12 23:24:23 +0000 paper: Jupiter no-route is a rejection, not infra
-cb920fa 2026-12-12 23:19:59 +0000 first_funder: accept v1 transactions (RPC -32015 made holder scans NO-GO)
-a1b37c7 2026-12-12 23:13:15 +0000 Part B: paper-trading harness (paper, paper-report, paper-status), start.sh
-6236972 2026-12-12 23:09:37 +0000 Part A: Meteora DLMM pools judged by on-chain position ownership; half size + stricter depth/impact
-21ecd06 2026-12-12 23:02:27 +0000 untrack caches
-890e07f 2026-12-12 23:02:23 +0000 Fixes: unlockDate units, vault cross-check for stale report, CEX funders, bonding curve exclusion, audit unknown/dedupe, fail-open fixes; README
-36d4736 2026-12-12 22:51:03 +0000 original
+commit 2eea60ac5f9bc6aab0984a697166a9853919fc8e
+Author: bot <bot@x>
+Date:   2026-12-13 00:22:14 +0000
+
+    Backtest report: CI as percentages
+
+ preflight/backtest.py | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+commit bebfdec84d2200ac33936e1ef90227d540bc6650
+Author: bot <bot@x>
+Date:   2026-12-12 23:56:54 +0000
+
+    Backtest: point-in-time pumpfun_graduates backtest + grid runner, metrics, DSR, tests
+
+ preflight/__main__.py  |  28 +++
+ preflight/backtest.py  | 627 +++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_backtest.py | 136 +++++++++++
+ 3 files changed, 791 insertions(+)
+
+commit 1f539fc53bd6c4fe5904a317c07f3020ef7fd2b2
+Author: bot <bot@x>
+Date:   2026-12-12 23:24:23 +0000
+
+    paper: Jupiter no-route is a rejection, not infra
+
+ preflight/papertrade.py | 2 ++
+ tests/test_paper.py     | 1 +
+ 2 files changed, 3 insertions(+)
+
+commit cb920fad092412137b342b2c0479ca29332c059c
+Author: bot <bot@x>
+Date:   2026-12-12 23:19:59 +0000
+
+    first_funder: accept v1 transactions (RPC -32015 made holder scans NO-GO)
+
+ preflight/sources.py   |  4 +++-
+ start-paper.sh.example | 19 +++++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+
+commit a1b37c7405c0672fd3fa71b46eef87c2b5eeee33
+Author: bot <bot@x>
+Date:   2026-12-12 23:13:15 +0000
+
+    Part B: paper-trading harness (paper, paper-report, paper-status), start.sh
+
+ README.md               |  12 ++-
+ preflight/__main__.py   |  16 +++
+ preflight/papertrade.py | 280 ++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_paper.py     |  46 ++++++++
+ 4 files changed, 353 insertions(+), 1 deletion(-)
+
+commit 6236972bef6e31a8acf59ee536c4c3b4d966352e
+Author: bot <bot@x>
+Date:   2026-12-12 23:09:37 +0000
+
+    Part A: Meteora DLMM pools judged by on-chain position ownership; half size + stricter depth/impact
+
+ README.md            |   6 +--
+ preflight/config.py  |  15 ++++++++
+ preflight/gates.py   |  77 +++++++++++++++++++++++++++++++++++---
+ preflight/sources.py |  72 ++++++++++++++++++++++++++++++++++-
+ tests/test_gates.py  | 103 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 263 insertions(+), 10 deletions(-)
+
+commit 21ecd06015073ca2c68d12e6216406b9cb4897d7
+Author: bot <bot@x>
+Date:   2026-12-12 23:02:27 +0000
+
+    untrack caches
+
+ preflight/__pycache__/__init__.cpython-313.pyc         | Bin 289 -> 0 bytes
+ preflight/__pycache__/checklist.cpython-313.pyc        | Bin 5643 -> 0 bytes
+ preflight/__pycache__/config.cpython-313.pyc           | Bin 2564 -> 0 bytes
+ preflight/__pycache__/gates.cpython-313.pyc            | Bin 29517 -> 0 bytes
+ preflight/__pycache__/sources.cpython-313.pyc          | Bin 13913 -> 0 bytes
+ .../test_gates.cpython-313-pytest-9.2.0.pyc            | Bin 127382 -> 0 bytes
+ 6 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 890e07fd5b89e01157d6ecf766e22967bbe060f6
+Author: bot <bot@x>
+Date:   2026-12-12 23:02:23 +0000
+
+    Fixes: unlockDate units, vault cross-check for stale report, CEX funders, bonding curve exclusion, audit unknown/dedupe, fail-open fixes; README
+
+ .gitignore                                         |   3 +
+ README.md                                          |  34 ++-
+ preflight/__pycache__/__init__.cpython-313.pyc     | Bin 296 -> 289 bytes
+ preflight/__pycache__/checklist.cpython-313.pyc    | Bin 5650 -> 5643 bytes
+ preflight/__pycache__/config.cpython-313.pyc       | Bin 1788 -> 2564 bytes
+ preflight/__pycache__/gates.cpython-313.pyc        | Bin 22095 -> 29517 bytes
+ preflight/__pycache__/sources.cpython-313.pyc      | Bin 11333 -> 13913 bytes
+ preflight/audit.py                                 |  41 ++-
+ preflight/config.py                                |  41 +++
+ preflight/gates.py                                 | 156 ++++++++--
+ preflight/sources.py                               |  45 ++-
+ .../test_gates.cpython-313-pytest-9.2.0.pyc        | Bin 41295 -> 127382 bytes
+ tests/test_gates.py                                | 318 ++++++++++++++++++++-
+ 13 files changed, 592 insertions(+), 46 deletions(-)
+
+commit 36d47362ca244cfa8629016822e0cdd5c54e8612
+Author: bot <a@b>
+Date:   2026-12-12 22:51:03 +0000
+
+    original
+
+ README.md                                          |  84 ++++++
+ preflight/__init__.py                              |   4 +
+ preflight/__main__.py                              |  56 ++++
+ preflight/__pycache__/__init__.cpython-313.pyc     | Bin 0 -> 296 bytes
+ preflight/__pycache__/checklist.cpython-313.pyc    | Bin 0 -> 5650 bytes
+ preflight/__pycache__/config.cpython-313.pyc       | Bin 0 -> 1788 bytes
+ preflight/__pycache__/gates.cpython-313.pyc        | Bin 0 -> 22095 bytes
+ preflight/__pycache__/sources.cpython-313.pyc      | Bin 0 -> 11333 bytes
+ preflight/audit.py                                 |  49 ++++
+ preflight/checklist.py                             |  88 +++++++
+ preflight/config.py                                |  36 +++
+ preflight/gates.py                                 | 284 +++++++++++++++++++++
+ preflight/sources.py                               | 142 +++++++++++
+ pytest.ini                                         |   2 +
+ .../test_gates.cpython-313-pytest-9.2.0.pyc        | Bin 0 -> 41295 bytes
+ tests/test_gates.py                                | 191 ++++++++++++++
+ 16 files changed, 936 insertions(+)

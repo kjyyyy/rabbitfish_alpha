@@ -1,0 +1,134 @@
+{
+  "id": "H13",
+  "title": "MOM-TOM: commodity TSMOM P&L on turn-of-month days",
+  "status": "tested",
+  "claim_tier": null,
+  "confidence": "low",
+  "data": {
+    "prices": "Yahoo Finance chart API continuous futures (pre-specified panel)",
+    "symbols_requested": [
+      "CL=F",
+      "NG=F",
+      "GC=F",
+      "SI=F",
+      "HG=F",
+      "ZC=F",
+      "ZW=F",
+      "ZS=F",
+      "KC=F",
+      "SB=F",
+      "CT=F"
+    ],
+    "symbols_loaded": [
+      "CL=F",
+      "CT=F",
+      "GC=F",
+      "HG=F",
+      "KC=F",
+      "NG=F",
+      "SB=F",
+      "SI=F",
+      "ZC=F",
+      "ZS=F",
+      "ZW=F"
+    ],
+    "symbols_skipped": [],
+    "n_book_days": 6537,
+    "first_book_day": "2001-01-05",
+    "last_book_day": "2026-12-15",
+    "lookback_trading_days": 252,
+    "fee_assumption": "10 bps round-trip on days where any name flips sign (stated; not a fill model)"
+  },
+  "limitation": "Yahoo continuous futures splice on roll days; commodity rolls often cluster near month-end, which is exactly the TOM window \u2014 the dominant look-alike risk. Equal-weight cross-section is not the Newedge Trend Index. No contract-level roll calendar. UK retail access not verified.",
+  "design": {
+    "signal": "per-name sign of prior-252-day return; long if positive, short if negative; equal-weight across names with a signal",
+    "tom_definition": "last 2 trading days of month + first trading day of next",
+    "benchmark": "same TSMOM book on non-TOM days",
+    "is_end": "2014-03-31",
+    "oos_start": "2014-04-01",
+    "source": "ideas-2026-12-14-b.md H13 / Van Hemert SSRN 2515900 (MOM-TOM; CXO Advisory summary)"
+  },
+  "full_sample": {
+    "tom_days": {
+      "label": "tom",
+      "n": 935,
+      "mean_pct": -0.0193,
+      "median_pct": 0.0382,
+      "win_rate_pct": 51.4,
+      "nw_t_lag5": -0.563
+    },
+    "other_days": {
+      "label": "other",
+      "n": 5602,
+      "mean_pct": 0.0199,
+      "median_pct": 0.0156,
+      "win_rate_pct": 50.9,
+      "nw_t_lag5": 1.674
+    },
+    "mean_spread_tom_minus_other_pp": -0.0392,
+    "share_of_cumulative_return_on_tom_days": -0.1926
+  },
+  "in_sample_through_2014_03": {
+    "tom_days": {
+      "label": "tom_is",
+      "n": 476,
+      "mean_pct": 0.0255,
+      "median_pct": 0.0835,
+      "win_rate_pct": 54.0,
+      "nw_t_lag5": 0.524
+    },
+    "other_days": {
+      "label": "other_is",
+      "n": 2863,
+      "mean_pct": 0.0137,
+      "median_pct": 0.0161,
+      "win_rate_pct": 50.8,
+      "nw_t_lag5": 0.801
+    },
+    "mean_spread_pp": 0.0118
+  },
+  "oos_2014_04_onward": {
+    "tom_days": {
+      "label": "tom_oos",
+      "n": 459,
+      "mean_pct": -0.0657,
+      "median_pct": -0.0069,
+      "win_rate_pct": 48.8,
+      "nw_t_lag5": -1.376
+    },
+    "other_days": {
+      "label": "other_oos",
+      "n": 2739,
+      "mean_pct": 0.0264,
+      "median_pct": 0.0149,
+      "win_rate_pct": 51.0,
+      "nw_t_lag5": 1.598
+    },
+    "mean_spread_pp": -0.0921,
+    "tom_days_net_stated_fee": {
+      "label": "tom_oos_net",
+      "n": 459,
+      "mean_pct": -0.0905,
+      "median_pct": -0.0302,
+      "win_rate_pct": 47.3,
+      "nw_t_lag5": -1.878
+    },
+    "always_hold_cum_pct": 42.2746,
+    "tom_only_cum_pct": -30.1336,
+    "tom_only_share_of_always_cum": -0.7128
+  },
+  "headline": {
+    "oos_tom_n": 459,
+    "oos_tom_mean_pct": -0.0657,
+    "oos_tom_median_pct": -0.0069,
+    "oos_tom_nw_t": -1.376,
+    "oos_other_mean_pct": 0.0264,
+    "oos_spread_pp": -0.0921,
+    "oos_tom_net_mean_pct": -0.0905,
+    "full_share_cumret_on_tom": -0.1926,
+    "oos_tom_only_share_of_always_cum": -0.7128,
+    "n_symbols": 11
+  },
+  "verdict": "OOS (2014-04+): TOM-day mean -0.0657% vs other-day 0.0264% (spread -0.0921 pp, n_TOM=459, NW t=-1.376). TOM-only share of OOS cumulative book return: -0.7128. Yahoo continuous-roll contamination of the TOM window remains open. Claim tier: none. Not counted in the memecoin tweak trial ledger.",
+  "not_a_memecoin_tweak": true
+}
