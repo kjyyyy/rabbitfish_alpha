@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased - Betfair greyhounds market module
+
+- **`alphalab.markets.betfair`**: research half of the Rabbitfish Betfair system. It covers
+  turning stream files into point-in-time rows (features imported from `rabbitfish_quant`), a
+  Benter conditional-logit fit, a hash-stamped pre-registration, train/validate variants logged
+  to the Ledger, a one-shot test with Deflated Sharpe and a validity card, artifact export
+  (`tradeable: false`), and the D10 timestamp check.
+- **Cost:** the new optional dependency `[betfair]` needs access to the private `rabbitfish_quant`;
+  without it, 10 new tests skip. Synthetic-data checks only: **no real-market result yet**.
+- On synthetic races the fit finds a noise weight even on a fair market. The validate split
+  keeps it at a ~0.002/race log-loss gain (ROI about −4%), against ~0.026 (ROI about +28%) for a planted edge.
+- `docs/betfair.md`, `docs/research/07-betfair-exchange-alpha.md`.
+
 ## v0.17 - grok-preflight paper snapshot with first outcomes
 
 Research artefacts only — **no `alphalab` package code change** (package remains 0.15.1).
