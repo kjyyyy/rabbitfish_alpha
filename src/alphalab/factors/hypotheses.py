@@ -31,3 +31,9 @@ HYPOTHESES = [
     dict(name="hl_range_20d", sign=-1, expr="Mean(($high-$low)/$close,20)",
          rationale="Intraday range as a volatility/uncertainty proxy (low-risk anomaly)."),
 ]
+
+# Pre-registered 2026-12-16 from *151 Trading Strategies* (Kakushadze & Serur 2018),
+# written down with sign and rationale BEFORE being evaluated on any data.
+from ..paper151 import EQUITY_HYPOTHESES as _PAPER151  # noqa: E402
+
+HYPOTHESES += [dict(h) for h in _PAPER151]

@@ -39,3 +39,16 @@ BASIC_FEATURES: tuple[str, ...] = (
 )
 LADDER_FEATURES: tuple[str, ...] = BASIC_FEATURES + ("wom", "spread_ticks_rel")
 STAGE = "betfair_model"
+
+
+def paper151_features(data: str = "basic") -> tuple[str, ...]:
+    """Signals from *151 Trading Strategies* registered in rabbitfish_quant.
+
+    ``data="basic"`` keeps only signals that work on free 1-minute Basic data;
+    ``"ladder"`` adds the ones that need full-ladder recordings.
+    """
+    from rabbitfish_quant.features.signals import SIGNALS
+
+    keep = ("basic",) if data == "basic" else ("basic", "ladder")
+    base = BASIC_FEATURES if data == "basic" else LADDER_FEATURES
+    return base + tuple(s.name for s in SIGNALS if s.data in keep)
