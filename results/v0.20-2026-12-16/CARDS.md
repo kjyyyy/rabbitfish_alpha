@@ -1,109 +1,112 @@
-# Validity cards — grok-preflight paper (v0.20 AM) + hypothesis log
+# Validity cards — grok-preflight paper (v0.20 PM) + hypothesis log
 
 *Claim tiers follow `docs/validity-card.md` / The Alpha Illusion. This is paper
-trading research, not an equity-factor library entry. An evening run today will
-update this folder in place.*
+trading research, not an equity-factor library entry. Same-day AM figures are in
+`JOURNAL.md` and `sources/*-am*`.*
 
 ### grok_preflight_live_limits  —  tier: **none**
 
 > A 7-gate Solana memecoin safety filter under paper trading. Priced outcomes
-> are negative at 1h, 6h, 24h and the first 72h GO cell (win 0%). Allowed wording:
+> are negative at 1h, 6h, 24h and 72h (GO 72h win 0%, n=61). Allowed wording:
 > descriptive funnel and P&L only — **not** “an edge”.
 
 | Check | OK | Detail |
 |---|---|---|
 | paper_only | yes | No execution code in this repo; outcomes from a separate paper harness |
-| source_dump_hashed | yes | SHA-256 `97b0d31d…a5cdb` (`sources/paper-db-dump.sql.gz`, uncompressed) |
+| source_dump_hashed | yes | SHA-256 `6d002650…9ee10` (`sources/paper-db-dump.sql.gz`, uncompressed); AM dump at `paper-db-dump-am.sql.gz` |
 | primary_cell_ok_only | yes | pending/dead/no_position excluded from n; dead counted separately |
 | costs_modelled | partial | Sell-sim loss cap only; priority fees / full slippage not a full execution model |
-| multiple_testing_DSR | NO | Cumulative **67** distinct tweaks; no Deflated Sharpe ≥ 0.95 on the GO book |
-| holdout_clean | partial | Prior tweaks retested on post-v0.19-PM checks; GO 72h still tiny (n=27) |
+| multiple_testing_DSR | NO | Cumulative **71** distinct tweaks; no Deflated Sharpe ≥ 0.95 on the GO book |
+| holdout_clean | partial | Prior tweaks retested on post-v0.20-AM checks; GO 72h n=61 still small/censored |
 | forward_evidence | NO | Not an alphalab forward-week preregistration |
 
-Paper GO 1h (AM): n=301, win 14.6%, median **−38.2%**, mean −25.2%, worst −99.3%,
-best +728.2%, total **−3.7901 SOL**. GO 6h: n=283, median **−49.0%**,
-total **−5.6322 SOL**. GO 24h: n=207, win **7.7%**, median **−65.5%**,
-total **−5.2771 SOL**. GO 72h: n=27, win **0%**, median **−67.6%**,
-total **−0.8629 SOL**. Longest-elapsed: n=302, median −59.1%, total −6.6780 SOL.
+Paper GO 1h (PM): n=336, win 17.0%, median **-37.7%**,
+mean -24.4%, worst -99.3%, best +728.2%,
+total **-4.103568 SOL**. GO 6h: n=312, median **-49.6%**,
+total **-5.188025 SOL**. GO 24h: n=255, win **6.7%**,
+median **-67.0%**, total **-6.764905 SOL**.
+GO 72h: n=61, win **0%**, median **-76.4%**,
+total **-2.028323 SOL**. Longest-elapsed: n=337,
+median -61.9%, total -6.517025 SOL.
 
-### tweak_max_order_pct_5  —  tier: **none** (Δ median held; book still loses)
+### tweak_max_order_pct_5  —  tier: **none** (Δ barely held; book still loses)
 
-> Loosen live order-cap 2% → 5%. Post-PM 1h median −8.7% vs baseline −19.5%
-> (n=64, Δ **+10.8**). Standardised PnL on this window **−0.0864 SOL**, worse than
-> baseline **−0.0580**. Absolute median still negative. Soft post-PM baseline.
-> **Not promoted.**
+> Loosen live order-cap 2% → 5%. Post-AM 1h median -16.1%
+> vs baseline -16.5%
+> (n=44, Δ **+0.4**).
+> Absolute median still negative. Soft post-AM baseline. **Not promoted.**
 
 | Check | OK | Detail |
 |---|---|---|
 | mechanism | weak | More depth tolerance; hard LP/no-pool fails unchanged |
 | prior_oos | yes | Several earlier windows had Δ median > 0 |
-| v020_post_pm_oos | partial | Δ median +10.8; absolute median negative; PnL worse than baseline |
-| multiple_testing | NO | One of 67 cumulative trials; √(2 log 67) ≈ 2.90 |
+| v020_post_am_oos | partial | Δ median +0.4; absolute median negative |
+| multiple_testing | NO | One of 71 cumulative trials; √(2 log 71) ≈ 2.92 |
 | promotion | NO | Confidence **low** |
 
-### tweak_max_order_pct_5_holders_20 / sell_sim_5_order_5  —  tier: **none**
+### sell_sim_5_order_5 / sell_sim_5_order_5_holders_20  —  tier: **none**
 
-> Post-PM: holders_20 combo −3.4% vs −19.5% (n=31, Δ +16.1). sell_sim_5_order_5
-> −7.5% (n=62, Δ +12.0). Absolute medians still negative. **Not promoted.**
+> Post-AM: sell_sim_5_order_5 Δ +4.3
+> (n=40); holders_20 combo Δ
+> +1.7
+> (n=21). Absolute medians still
+> negative. **Not promoted.**
 
-### v019_pm_ideas_first_oos  —  tier: **none**
+### max_order_pct_4 / max_order_pct_5_holders_25  —  tier: **none** (OOS failed this window)
 
-> First calendar holdout after v0.19 PM invention:
-> `max_order_pct_4` Δ +9.8 (n=60); `max_order_pct_5_holders_25` Δ +15.1 (n=44,
-> PnL +0.283); `sell_sim_5_order_5_holders_20` Δ +16.1 (n=31);
-> `exit_sl40_else_24h` Δ −2.1 (failed). Soft baseline; **not promoted.**
+> First held on AM's post-PM cut; on this post-AM cut Δ
+> -2.0 /
+> -0.8.
+> Flip-flop under I=71. **Not promoted.**
 
-### am_new_72h_exits  —  tier: **none** (new this morning; not adopted)
+### holders_near_miss_30_to_31  —  tier: **none** (partial; flat OOS)
 
-> `exit_always_72h` / `exit_prefer_longest_1h6h24h72h`: full −59.1 / −20.9;
-> post-PM −21.6 / −2.1 (no 72h GO quotes yet on the holdout — fallback marks).
-> `exit_sl40_else_72h`: full −52.8 / −14.6; post-PM −21.6 / −2.1.
-> None clear the promotion rule.
+> Post-AM Δ 0.0
+> (partial promotions). Excluded by the lab rule.
 
-### holders_near_miss_30_to_31  —  tier: **none** (partial; not promotable)
+### pm_new_ideas  —  tier: **none** (new this evening; not adopted)
 
-> INSIGHTS 2026-12-16 near misses at 30.8%/30.9%. Full Δ +0.1 (partial=11);
-> post-PM Δ +3.3 (partial=4). Partial promotions excluded by the lab rule.
+> `max_order_pct_6`: full Δ +16.2;
+> post-AM Δ +2.6.
+> `max_order_pct_5_impact_1_holders_25`: post-AM Δ
+> -2.5 (failed first look).
+> `exit_tp10_sl40_else_72h`: post-AM Δ
+> -10.8.
+> `dex_only_order_5_holders_25`: post-AM Δ
+> +10.3 (best Δ;
+> absolute still negative). None clear the promotion rule.
 
 ### H1_liquidity_gate_inversion_audit  —  tier: **none** (remeasured)
 
-> Priced liquidity median −3.6% (n=1191) vs GO −38.2% (n=301). lp_lock −99.9%
-> (n=151); order_cap −3.2% (n=832); pool_pair −5.3% (n=204). Not inversion
-> evidence. Confidence **low**.
+> Priced liquidity median -3.6%
+> (n=1318) vs GO -37.7%
+> (n=336). lp_lock -99.9%.
+> Not inversion evidence. Confidence **low**.
 
 ### H2_random_entry_null  —  tier: **none** (remeasured)
 
-> Full: GO −38.5% vs null −5.4%; beat rate 30.7%; p(GO better)=1.0 (n=300).
-> Post-PM: −21.2% vs −4.0%; beat rate 33.3%; p=0.997 (n=45).
+> Full: GO -38.0% vs null -5.2%;
+> beat rate 31.7%; p(GO better)=1.0.
 
-### H5_ng_eia_announcement_day  —  tier: **none** (tested; prior record)
+### H5 / H10 / H12 / H13  —  tier: **none** (prior tests; records unchanged)
 
-> Yahoo NG=F + EIA calendar. OOS failed. Not counted in the 67 paper-gate trials.
+> See prior `h*_results.json`. Not counted in the 71 paper-gate trials.
 
 ### H8_pump_suffix  —  tier: **none** (remeasured)
 
-> Mint suffix `pump` vs not. 1h medians −40.0% (n=231) and −28.6% (n=70).
+> Mint suffix `pump` vs not. 1h medians -39.0%
+> (n=261) and -28.7%
+> (n=75).
 
-### H10_btc_funding_decile  —  tier: **none** (prior test; record unchanged)
+### H9_cftc_hedging_pressure  —  tier: **none** (tested this evening)
 
-> See v0.18 / `h10_results.json`. Low-decile net of 20 bp is not an edge.
+> CFTC COT + Yahoo panel. OOS mean daily L/S **-0.0137%**
+> (ann -3.45%; NW t -0.32).
+> Fails vs flat. Yahoo roll + carry overlap unresolved. **Not a claim.**
+> Not a memecoin tweak; not counted in the 71 paper-gate trials.
+> Script: `h9_hedging_pressure.py`. Results: `h9_results.json`.
 
-### H13_mom_tom_commodity_tsmom  —  tier: **none** (prior test; record unchanged)
-
-> See v0.19 / `h13_results.json`. TOM underperformed other days OOS. Not counted
-> in the 67 paper-gate trials.
-
-### H12_token_unlock_avoidance  —  tier: **none** (tested this morning)
-
-> DefiLlama emissions + Yahoo `*-USD` panel (5 of 8 requested names loaded).
-> Pre-registered >1% unlock, ±7d; OOS from 2024-10-01. OOS CAR[−7,+7] mean
-> **−2.07%** (n=54). Overlay gross OOS mean **+0.0015%**/day vs baseline
-> **−0.0503%** (lift +0.052 pp); net of stated 10 bp RT ≈ flat. IS overlay
-> **hurt** (−0.039 pp/day). Material schedule look-ahead (file as-of today).
-> **Not a claim.** Not a memecoin tweak; not counted in the 67 paper-gate trials.
-> Script: `h12_token_unlock.py`. Results: `h12_results.json`.
-
-### H3–H4, H6–H7, H9, H11, H14  —  status: **queued**
+### H3–H4, H6–H7, H11, H14  —  status: **queued**
 
 | ID | Title | Why still queued |
 |---|---|---|
@@ -111,7 +114,6 @@ total **−0.8629 SOL**. Longest-elapsed: n=302, median −59.1%, total −6.678
 | H4 | Coordinated-holder / bundle gate | Needs an early-tx graph beyond merged top-10 |
 | H6 | Commodity futures skewness | Yahoo continuous roll artefacts contaminate skew |
 | H7 | EUA COT fund positioning | Same free-price constraint as H3 |
-| H9 | CFTC hedging pressure | Free COT+futures possible; Yahoo roll problem (next free commodity candidate) |
 | H11 | SolRPDS offline rug-label validation | Needs the dataset plus PIT gate reconstruction |
 | H14 | EUA auction surprise → futures | Binding: no free futures series |
 

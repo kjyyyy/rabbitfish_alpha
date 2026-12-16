@@ -2236,6 +2236,116 @@
       "verdict": "OOS overlay gross mean 0.0015% vs baseline -0.0503% (lift 0.0518 pp); cum 1.2164% vs -40.6281% (lift 41.8445 pp). Mechanism direction partly supported, but schedule look-ahead and small panel block any claim. Not counted in the memecoin tweak trial ledger. Schedule look-ahead (current DefiLlama file) is a material bias.",
       "not_a_memecoin_tweak": true,
       "events_file": "h12_events.csv"
+    },
+    {
+      "id": "H9",
+      "title": "CFTC hedging-pressure long-short",
+      "status": "tested",
+      "claim_tier": null,
+      "pre_registered": {
+        "signal": "(prod_merc_short - prod_merc_long) / open_interest_all",
+        "portfolio": "long top HP tercile / short bottom, equal weight",
+        "hold": "until next weekly COT signal",
+        "cot_lag_calendar_days": 3,
+        "oos_start": "2015-01-01",
+        "fee_bps_rt": 10.0,
+        "panel": [
+          {
+            "cftc_market": "CRUDE OIL, LIGHT SWEET - NEW YORK MERCANTILE EXCHANGE",
+            "yahoo": "CL=F"
+          },
+          {
+            "cftc_market": "NATURAL GAS - NEW YORK MERCANTILE EXCHANGE",
+            "yahoo": "NG=F"
+          },
+          {
+            "cftc_market": "GOLD - COMMODITY EXCHANGE INC.",
+            "yahoo": "GC=F"
+          },
+          {
+            "cftc_market": "SILVER - COMMODITY EXCHANGE INC.",
+            "yahoo": "SI=F"
+          },
+          {
+            "cftc_market": "COPPER-GRADE #1 - COMMODITY EXCHANGE INC.",
+            "yahoo": "HG=F"
+          },
+          {
+            "cftc_market": "CORN - CHICAGO BOARD OF TRADE",
+            "yahoo": "ZC=F"
+          },
+          {
+            "cftc_market": "WHEAT-SRW - CHICAGO BOARD OF TRADE",
+            "yahoo": "ZW=F"
+          },
+          {
+            "cftc_market": "SOYBEANS - CHICAGO BOARD OF TRADE",
+            "yahoo": "ZS=F"
+          },
+          {
+            "cftc_market": "COFFEE C - ICE FUTURES U.S.",
+            "yahoo": "KC=F"
+          },
+          {
+            "cftc_market": "SUGAR NO. 11 - ICE FUTURES U.S.",
+            "yahoo": "SB=F"
+          },
+          {
+            "cftc_market": "COTTON NO. 2 - ICE FUTURES U.S.",
+            "yahoo": "CT=F"
+          }
+        ]
+      },
+      "data": {
+        "cot": "CFTC SODA 72hh-3qpy (disaggregated futures-only)",
+        "prices": "Yahoo continuous futures",
+        "n_markets_with_cot": 11,
+        "n_markets_with_prices": 11,
+        "n_signal_weeks_total": 1070
+      },
+      "is": {
+        "n_days": 2150,
+        "n_signal_weeks": 446,
+        "mean_daily_pct": 0.0532,
+        "ann_mean_pct_gross": 13.39,
+        "mean_daily_pct_net_fee": 0.0117,
+        "ann_mean_pct_net_fee": 2.94,
+        "newey_west_t_gross": 1.323,
+        "fee_bps_rt_assumed": 10.0,
+        "approx_fee_drag_pp_per_day": 0.04149
+      },
+      "oos": {
+        "n_days": 3006,
+        "n_signal_weeks": 624,
+        "mean_daily_pct": -0.0137,
+        "ann_mean_pct_gross": -3.45,
+        "mean_daily_pct_net_fee": -0.0552,
+        "ann_mean_pct_net_fee": -13.92,
+        "newey_west_t_gross": -0.32,
+        "fee_bps_rt_assumed": 10.0,
+        "approx_fee_drag_pp_per_day": 0.04152
+      },
+      "benchmark_ew_long_only": {
+        "is": {
+          "n_days": 2263,
+          "mean_daily_pct": 0.0342,
+          "ann_mean_pct": 8.62
+        },
+        "oos": {
+          "n_days": 3008,
+          "mean_daily_pct": 0.0308,
+          "ann_mean_pct": 7.76
+        }
+      },
+      "verdict": "OOS mean daily L/S -0.0137% \u2264 0 \u2014 fails vs flat. EW long-only OOS mean 0.0308%/day. Confidence low.",
+      "caveats": [
+        "Yahoo continuous roll artefacts (same class of risk as H6/H13).",
+        "COT category / market-name mapping may misalign vs academic sample.",
+        "No term-structure / carry control \u2014 published factor likely overlaps carry.",
+        "Report-lag handling is conservative (+3 calendar days) but not exchange-clock exact.",
+        "Fee model is a flip-count approximation, not fills or margin.",
+        "Not a memecoin tweak; not counted in the paper-gate trial ledger."
+      ]
     }
   ],
   "queued": [
@@ -2258,11 +2368,6 @@
       "id": "H7",
       "status": "queued",
       "why": "EUA COT + futures prices; same free-price constraint as H3."
-    },
-    {
-      "id": "H9",
-      "status": "queued",
-      "why": "CFTC hedging pressure needs COT + futures panel; free but out of scope for this PM paper harvest."
     },
     {
       "id": "H11",

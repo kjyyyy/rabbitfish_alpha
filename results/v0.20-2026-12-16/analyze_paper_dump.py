@@ -3348,19 +3348,9 @@ def main() -> None:
                 "EUA COT + futures prices; same free-price constraint as H3.",
             ),
             (
-                "H9",
-                "CFTC hedging pressure needs COT + futures panel; free but out of "
-                "scope for this PM paper harvest.",
-            ),
-            (
                 "H11",
                 "SolRPDS offline rug labels need GitHub dataset + PIT gate-input "
                 "reconstruction via RPC; larger offline project.",
-            ),
-            (
-                "H12",
-                "Token-unlock overlay needs DefiLlama emissions files + Binance "
-                "klines across many alts; not memecoin paper.db.",
             ),
             (
                 "H14",
@@ -3438,14 +3428,20 @@ def main() -> None:
         ),
     }
 
-    # Drop H5 / H13 / H12 from queued if tested (H12 only if results file exists)
+    # Drop H5 / H13 / H12 / H9 from queued if tested (results files).
     h12_path = HERE / "h12_results.json"
     h12 = None
     if h12_path.exists():
         h12 = json.loads(h12_path.read_text())
+    h9_path = HERE / "h9_results.json"
+    h9 = None
+    if h9_path.exists():
+        h9 = json.loads(h9_path.read_text())
     drop_queued = {"H5", "H13"}
     if h12 is not None and h12.get("status") != "queued":
         drop_queued.add("H12")
+    if h9 is not None and h9.get("status") != "queued":
+        drop_queued.add("H9")
     queued = [q for q in queued if q["id"] not in drop_queued]
     tested = [h1, h2, h8, h10]
     if h5.get("status") != "queued":
@@ -3458,6 +3454,21 @@ def main() -> None:
         queued.append(h13)
     if h12 is not None and h12.get("status") != "queued":
         tested.append(h12)
+    if h9 is not None and h9.get("status") != "queued":
+        tested.append(h9)
+    elif h9 is not None:
+        queued.append(h9)
+    else:
+        queued.append(
+            {
+                "id": "H9",
+                "status": "queued",
+                "why": (
+                    "CFTC hedging pressure (Basu & Miffre); free COT + Yahoo "
+                    "futures — run h9_hedging_pressure.py."
+                ),
+            }
+        )
     hypotheses = {
         "tested": tested,
         "queued": queued,
@@ -4071,6 +4082,10 @@ def main() -> None:
     print("H10", h10.get("status"), h10.get("headline"))
     print("H5", h5.get("status"), h5.get("headline"))
     print("H13", h13.get("status"), h13.get("headline"))
+    if h12 is not None:
+        print("H12", h12.get("status"), h12.get("verdict") or h12.get("headline"))
+    if h9 is not None:
+        print("H9", h9.get("status"), h9.get("verdict") or h9.get("headline"))
     print("H1 headline", h1["headline"])
     print(
         "H2",
