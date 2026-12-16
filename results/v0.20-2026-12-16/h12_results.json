@@ -1,0 +1,376 @@
+{
+  "id": "H12",
+  "title": "Token-unlock avoidance overlay (>1% unlock, \u00b17d window)",
+  "status": "tested",
+  "claim_tier": null,
+  "confidence": "low",
+  "data": {
+    "emissions": "DefiLlama emissions JSON documentedData delta(unlocked)",
+    "emissions_url_template": "https://defillama-datasets.llama.fi/emissions/{protocol}",
+    "emissions_as_of_utc": "2026-12-16T09:46:17.737723+00:00",
+    "prices": "Yahoo Finance chart API *-USD daily",
+    "panel_requested": [
+      {
+        "protocol": "aave",
+        "yahoo": "AAVE-USD"
+      },
+      {
+        "protocol": "pendle",
+        "yahoo": "PENDLE-USD"
+      },
+      {
+        "protocol": "ethena",
+        "yahoo": "ENA-USD"
+      },
+      {
+        "protocol": "pyth",
+        "yahoo": "PYTH-USD"
+      },
+      {
+        "protocol": "arbitrum",
+        "yahoo": "ARB-USD"
+      },
+      {
+        "protocol": "aptos",
+        "yahoo": "APT-USD"
+      },
+      {
+        "protocol": "sui",
+        "yahoo": "SUI-USD"
+      },
+      {
+        "protocol": "sei",
+        "yahoo": "SEI-USD"
+      }
+    ],
+    "panel_loaded": [
+      {
+        "protocol": "aave",
+        "yahoo": "AAVE-USD",
+        "yahoo_shortName": "Aave USD",
+        "gecko_id": "aave",
+        "n_price_days": 2267,
+        "n_clean_return_days": 2265,
+        "n_dropped_yahoo_artefact_days": 1,
+        "first_price": "2020-10-02",
+        "last_price": "2026-12-16",
+        "n_big_unlock_events": 0,
+        "final_cum_unlocked": 15375234.6296,
+        "adjustedSupply": 15375234.62959838
+      },
+      {
+        "protocol": "ethena",
+        "yahoo": "ENA-USD",
+        "yahoo_shortName": "Ethena USD",
+        "gecko_id": "ethena",
+        "n_price_days": 989,
+        "n_clean_return_days": 988,
+        "n_dropped_yahoo_artefact_days": 0,
+        "first_price": "2024-04-02",
+        "last_price": "2026-12-16",
+        "n_big_unlock_events": 31,
+        "final_cum_unlocked": 15000000000.0,
+        "adjustedSupply": 15000000000
+      },
+      {
+        "protocol": "pendle",
+        "yahoo": "PENDLE-USD",
+        "yahoo_shortName": "Pendle USD",
+        "gecko_id": "pendle",
+        "n_price_days": 2058,
+        "n_clean_return_days": 2057,
+        "n_dropped_yahoo_artefact_days": 0,
+        "first_price": "2021-04-29",
+        "last_price": "2026-12-16",
+        "n_big_unlock_events": 14,
+        "final_cum_unlocked": 281544195.8307,
+        "adjustedSupply": 281527448.4585312
+      },
+      {
+        "protocol": "pyth",
+        "yahoo": "PYTH-USD",
+        "yahoo_shortName": "Pyth Network USD",
+        "gecko_id": "pyth-network",
+        "n_price_days": 1123,
+        "n_clean_return_days": 1122,
+        "n_dropped_yahoo_artefact_days": 0,
+        "first_price": "2023-11-20",
+        "last_price": "2026-12-16",
+        "n_big_unlock_events": 4,
+        "final_cum_unlocked": 10000000000.0,
+        "adjustedSupply": 8337500000
+      },
+      {
+        "protocol": "sei",
+        "yahoo": "SEI-USD",
+        "yahoo_shortName": "Sei USD",
+        "gecko_id": "sei-network",
+        "n_price_days": 1217,
+        "n_clean_return_days": 1216,
+        "n_dropped_yahoo_artefact_days": 0,
+        "first_price": "2023-08-15",
+        "last_price": "2026-12-16",
+        "n_big_unlock_events": 41,
+        "final_cum_unlocked": 9999999960.0,
+        "adjustedSupply": 9999999960
+      }
+    ],
+    "panel_skipped": [
+      {
+        "protocol": "arbitrum",
+        "yahoo": "ARB-USD",
+        "reason": "yahoo_wrong_asset_shortName='ARbit USD' (expected to contain 'arbitrum')"
+      },
+      {
+        "protocol": "aptos",
+        "yahoo": "APT-USD",
+        "reason": "yahoo_empty_or_short_n=0"
+      },
+      {
+        "protocol": "sui",
+        "yahoo": "SUI-USD",
+        "reason": "yahoo_empty_or_short_n=0"
+      }
+    ],
+    "n_big_unlock_events": 90,
+    "n_book_days": 2265,
+    "first_book_day": "2020-10-04",
+    "last_book_day": "2026-12-16",
+    "fee_assumption": "10 bps round-trip on days a name's inclusion flips (stated spot taker; not a fill model)",
+    "sharpe_convention": "mean/std * sqrt(365) on daily % returns",
+    "yahoo_artefact_filter": "drop days with |daily return| > 100%; skip series whose Yahoo shortName lacks the protocol key (do not substitute alternate Yahoo coin-id tickers after the fact)"
+  },
+  "limitation": "MATERIAL LOOK-AHEAD: DefiLlama emissions files are current as-of today, not historically snapshotted \u2014 revised schedules contaminate past events. Yahoo continuous/spot USD pairs can have gaps and corporate-action artefacts; days with |r|>100% are dropped. Small fixed panel (not the Animoca 89-token universe); several suggested Yahoo tickers 404 or resolve to the wrong asset and are skipped without replacement. Multiple-testing: this is one hypothesis trial, not counted in the 67 memecoin gate trials. Fees/slippage beyond the stated 10 bps RT are ignored.",
+  "design": {
+    "threshold_unlock_pct_of_circulating": 0.01,
+    "window_calendar_days": 7,
+    "circulating_proxy": "cumulative unlocked to date (pre-day)",
+    "daily_unlock": "sum across sections of max(delta unlocked, 0)",
+    "overlay": "equal-weight long-only panel; skip names inside a >1% unlock [-7,+7] window and redistribute across remaining names; cash if none",
+    "is_end": "2024-09-30",
+    "oos_start": "2024-10-01",
+    "source": "ideas-2026-12-14-b.md H12 / Animoca Brands Research 2025",
+    "pre_registered": true,
+    "not_optimised": true
+  },
+  "event_study": {
+    "full_sample": {
+      "n_events": 90,
+      "car_m7_p7": {
+        "label": "car_m7_p7",
+        "n": 86,
+        "mean_pct": -0.8014,
+        "median_pct": -4.2853,
+        "std_pct": 25.0224,
+        "cum_pct": -68.9233,
+        "win_rate_pct": 44.2,
+        "sharpe_like_sqrt365": -0.612,
+        "nw_t_lag5": -0.355
+      },
+      "car_m7_m1": {
+        "label": "car_m7_m1",
+        "n": 86,
+        "mean_pct": 1.1332,
+        "median_pct": -0.3092,
+        "std_pct": 18.4896,
+        "cum_pct": 97.4518,
+        "win_rate_pct": 50.0,
+        "sharpe_like_sqrt365": 1.171,
+        "nw_t_lag5": 0.636
+      },
+      "car_0_p7": {
+        "label": "car_0_p7",
+        "n": 88,
+        "mean_pct": 1.0532,
+        "median_pct": -3.2371,
+        "std_pct": 18.2168,
+        "cum_pct": 92.6853,
+        "win_rate_pct": 42.0,
+        "sharpe_like_sqrt365": 1.105,
+        "nw_t_lag5": 0.533
+      },
+      "unlock_window_name_day_rets": {
+        "label": "unlock_window_days",
+        "n": 1273,
+        "mean_pct": 0.0539,
+        "median_pct": -0.4269,
+        "std_pct": 7.1158,
+        "cum_pct": 68.5734,
+        "win_rate_pct": 45.7,
+        "sharpe_like_sqrt365": 0.145,
+        "nw_t_lag5": 0.27
+      },
+      "other_name_day_rets": {
+        "label": "other_days",
+        "n": 6375,
+        "mean_pct": 0.1468,
+        "median_pct": -0.2742,
+        "std_pct": 6.4634,
+        "cum_pct": 936.138,
+        "win_rate_pct": 47.6,
+        "sharpe_like_sqrt365": 0.434,
+        "nw_t_lag5": 1.855
+      },
+      "mean_spread_window_minus_other_pp": -0.093
+    },
+    "in_sample_before_2024_10": {
+      "n_events": 36,
+      "car_m7_p7": {
+        "label": "car_m7_p7_is",
+        "n": 32,
+        "mean_pct": 1.3399,
+        "median_pct": -2.7697,
+        "std_pct": 30.4995,
+        "cum_pct": 42.8755,
+        "win_rate_pct": 46.9,
+        "sharpe_like_sqrt365": 0.839,
+        "nw_t_lag5": 0.296
+      },
+      "car_m7_m1": {
+        "label": "car_m7_m1_is",
+        "n": 32,
+        "mean_pct": 3.0327,
+        "median_pct": -1.7455,
+        "std_pct": 25.5701,
+        "cum_pct": 97.0458,
+        "win_rate_pct": 46.9,
+        "sharpe_like_sqrt365": 2.266,
+        "nw_t_lag5": 0.809
+      },
+      "car_0_p7": {
+        "label": "car_0_p7_is",
+        "n": 34,
+        "mean_pct": 2.9868,
+        "median_pct": -1.2791,
+        "std_pct": 19.9274,
+        "cum_pct": 101.5508,
+        "win_rate_pct": 47.1,
+        "sharpe_like_sqrt365": 2.864,
+        "nw_t_lag5": 0.999
+      }
+    },
+    "oos_2024_10_onward": {
+      "n_events": 54,
+      "car_m7_p7": {
+        "label": "car_m7_p7_oos",
+        "n": 54,
+        "mean_pct": -2.0704,
+        "median_pct": -5.5715,
+        "std_pct": 21.346,
+        "cum_pct": -111.799,
+        "win_rate_pct": 42.6,
+        "sharpe_like_sqrt365": -1.853,
+        "nw_t_lag5": -0.695
+      },
+      "car_m7_m1": {
+        "label": "car_m7_m1_oos",
+        "n": 54,
+        "mean_pct": 0.0075,
+        "median_pct": 0.4566,
+        "std_pct": 12.7427,
+        "cum_pct": 0.406,
+        "win_rate_pct": 51.9,
+        "sharpe_like_sqrt365": 0.011,
+        "nw_t_lag5": 0.004
+      },
+      "car_0_p7": {
+        "label": "car_0_p7_oos",
+        "n": 54,
+        "mean_pct": -0.1642,
+        "median_pct": -4.203,
+        "std_pct": 17.1341,
+        "cum_pct": -8.8656,
+        "win_rate_pct": 38.9,
+        "sharpe_like_sqrt365": -0.183,
+        "nw_t_lag5": -0.057
+      }
+    }
+  },
+  "overlay": {
+    "in_sample_before_2024_10": {
+      "baseline_ew": {
+        "label": "is_baseline_ew",
+        "n": 1458,
+        "mean_pct": 0.4077,
+        "median_pct": 0.109,
+        "std_pct": 6.5273,
+        "cum_pct": 594.3972,
+        "sharpe_like_sqrt365": 1.193
+      },
+      "unlock_avoid_gross": {
+        "label": "is_overlay_gross",
+        "n": 1458,
+        "mean_pct": 0.3686,
+        "median_pct": 0.0976,
+        "std_pct": 6.3824,
+        "cum_pct": 537.3838,
+        "sharpe_like_sqrt365": 1.103
+      },
+      "unlock_avoid_net_10bps_rt": {
+        "label": "is_overlay_net_10bps_rt",
+        "n": 1458,
+        "mean_pct": 0.3667,
+        "median_pct": 0.0967,
+        "std_pct": 6.3824,
+        "cum_pct": 534.6754,
+        "sharpe_like_sqrt365": 1.098
+      },
+      "mean_lift_gross_pp": -0.0391,
+      "cum_lift_gross_pp": -57.0134
+    },
+    "oos_2024_10_onward": {
+      "baseline_ew": {
+        "label": "oos_baseline_ew",
+        "n": 807,
+        "mean_pct": -0.0503,
+        "median_pct": -0.1863,
+        "std_pct": 4.7294,
+        "cum_pct": -40.6281,
+        "sharpe_like_sqrt365": -0.203
+      },
+      "unlock_avoid_gross": {
+        "label": "oos_overlay_gross",
+        "n": 807,
+        "mean_pct": 0.0015,
+        "median_pct": -0.0896,
+        "std_pct": 4.743,
+        "cum_pct": 1.2164,
+        "sharpe_like_sqrt365": 0.006
+      },
+      "unlock_avoid_net_10bps_rt": {
+        "label": "oos_overlay_net_10bps_rt",
+        "n": 807,
+        "mean_pct": -0.002,
+        "median_pct": -0.0896,
+        "std_pct": 4.7423,
+        "cum_pct": -1.5786,
+        "sharpe_like_sqrt365": -0.008
+      },
+      "mean_lift_gross_pp": 0.0518,
+      "mean_lift_net_pp": 0.0483,
+      "cum_lift_gross_pp": 41.8445,
+      "cum_lift_net_pp": 39.0495
+    }
+  },
+  "headline": {
+    "oos_baseline_mean_pct": -0.0503,
+    "oos_overlay_gross_mean_pct": 0.0015,
+    "oos_overlay_net_mean_pct": -0.002,
+    "oos_mean_lift_gross_pp": 0.0518,
+    "oos_mean_lift_net_pp": 0.0483,
+    "oos_baseline_cum_pct": -40.6281,
+    "oos_overlay_gross_cum_pct": 1.2164,
+    "oos_overlay_net_cum_pct": -1.5786,
+    "oos_cum_lift_gross_pp": 41.8445,
+    "oos_baseline_sharpe_sqrt365": -0.203,
+    "oos_overlay_gross_sharpe_sqrt365": 0.006,
+    "oos_overlay_net_sharpe_sqrt365": -0.008,
+    "oos_n_events": 54,
+    "oos_event_car_m7_p7_mean_pct": -2.0704,
+    "n_panel_loaded": 5,
+    "n_panel_skipped": 3
+  },
+  "verdict": "OOS overlay gross mean 0.0015% vs baseline -0.0503% (lift 0.0518 pp); cum 1.2164% vs -40.6281% (lift 41.8445 pp). Mechanism direction partly supported, but schedule look-ahead and small panel block any claim. Not counted in the memecoin tweak trial ledger. Schedule look-ahead (current DefiLlama file) is a material bias.",
+  "not_a_memecoin_tweak": true,
+  "events_file": "h12_events.csv"
+}
