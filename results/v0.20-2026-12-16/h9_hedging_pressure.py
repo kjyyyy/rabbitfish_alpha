@@ -208,7 +208,7 @@ def main() -> None:
     for m, rows in prices.items():
         by_d: dict[date, float] = {}
         for i in range(1, len(rows)):
-            d0, d1 = rows[i - 1]["date"], rows[i]["date"]
+            d1 = rows[i]["date"]
             c0, c1 = rows[i - 1]["close"], rows[i]["close"]
             if c0 and c0 > 0:
                 by_d[d1] = (c1 / c0) - 1.0
