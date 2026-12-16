@@ -114,3 +114,33 @@ def simulate_bets(
         roi=float(returns.mean()) if len(returns) else 0.0,
         mean_clv=float(clv.mean()) if len(clv) else None,
     )
+
+
+def knn_log_prob(train: pd.DataFrame, rows: pd.DataFrame, features: tuple[str, ...],
+                 k: int = 50, max_ref: int = 50_000, seed: int = 0) -> np.ndarray:
+    """151TS 3.17 (KNN): log of the smoothed win rate of the k nearest *training* runners.
+
+    Distances use training-set standardisation. Neighbours from the same race are
+    excluded (no runner learns from its own race's result), and the reference set is
+    capped for speed. The output is a feature, ``log_p_knn``, which the conditional
+    logit then weighs against the market - the paper's 3.20 alpha-combo step.
+    """
+    from sklearn.neighbors import NearestNeighbors
+
+    cols = list(features)
+    ref = train if len(train) <= max_ref else train.sample(max_ref, random_state=seed)
+    mu, sd = ref[cols].mean(), ref[cols].std().replace(0, 1.0)
+    Xr = ((ref[cols] - mu) / sd).to_numpy(dtype=float)
+    Xq = ((rows[cols] - mu) / sd).to_numpy(dtype=float)
+    won = ref["won"].to_numpy(dtype=float)
+    ref_mkt = ref["market_id"].to_numpy()
+    nn = NearestNeighbors(n_neighbors=min(k + 12, len(ref))).fit(Xr)
+    _, idx = nn.kneighbors(Xq)
+    q_mkt = rows["market_id"].to_numpy()
+    base = float(won.mean()) if len(won) else 0.15
+    out = np.empty(len(rows))
+    for i in range(len(rows)):
+        nb = [j for j in idx[i] if ref_mkt[j] != q_mkt[i]][:k]
+        wins = won[nb].sum() if nb else 0.0
+        out[i] = np.log((wins + base * 5) / (len(nb) + 5))  # shrink towards base rate
+    return out

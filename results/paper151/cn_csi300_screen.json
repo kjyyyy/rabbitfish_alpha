@@ -1,0 +1,85 @@
+[
+  {
+    "name": "ma_single_50",
+    "paper": "3.11",
+    "sign": 1,
+    "ic_mean": -0.0343,
+    "ic_t": -3.35,
+    "ls_sharpe_ann": -0.41,
+    "later_ic": -0.0252,
+    "inner_oos_t": -0.67,
+    "zoo_overlap": 3,
+    "wrong_sign": true,
+    "status": "reject"
+  },
+  {
+    "name": "ma_cross_10_50",
+    "paper": "3.12",
+    "sign": 1,
+    "ic_mean": -0.0256,
+    "ic_t": -2.69,
+    "ls_sharpe_ann": -0.38,
+    "later_ic": -0.0292,
+    "inner_oos_t": -0.55,
+    "zoo_overlap": 3,
+    "wrong_sign": true,
+    "status": "reject"
+  },
+  {
+    "name": "pivot_gap",
+    "paper": "3.14",
+    "sign": -1,
+    "ic_mean": 0.0239,
+    "ic_t": 2.48,
+    "ls_sharpe_ann": 0.35,
+    "later_ic": -0.0018,
+    "inner_oos_t": 1.42,
+    "zoo_overlap": 3,
+    "wrong_sign": false,
+    "status": "reject"
+  },
+  {
+    "name": "channel_pos_20",
+    "paper": "3.15",
+    "sign": -1,
+    "ic_mean": 0.0125,
+    "ic_t": 0.87,
+    "ls_sharpe_ann": -0.51,
+    "later_ic": -0.0009,
+    "inner_oos_t": 0.33,
+    "zoo_overlap": 15,
+    "wrong_sign": false,
+    "status": "reject"
+  },
+  {
+    "name": "rsq_trend_60",
+    "paper": "4.3",
+    "sign": 1,
+    "ic_mean": -0.0088,
+    "ic_t": -0.97,
+    "ls_sharpe_ann": 0.03,
+    "later_ic": -0.0264,
+    "inner_oos_t": 0.23,
+    "zoo_overlap": 5,
+    "wrong_sign": true,
+    "status": "reject"
+  },
+  {
+    "name": "ibs",
+    "paper": "4.4",
+    "sign": -1,
+    "ic_mean": 0.0163,
+    "ic_t": 1.07,
+    "ls_sharpe_ann": 0.07,
+    "later_ic": -0.0038,
+    "inner_oos_t": 0.37,
+    "zoo_overlap": 5,
+    "wrong_sign": false,
+    "status": "reject"
+  },
+  {
+    "name": "ma_three_5_20_60",
+    "status": "reject",
+    "reason": "numerical: near-constant cross-sections (median distinct values 3, unique ratio 0.012) - nothing to rank"
+  }
+]

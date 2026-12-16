@@ -17,6 +17,20 @@ Install: `pip install -e ".[betfair]"` (needs access to `rabbitfish_quant`). Tes
 | 5. Promote | PR into `rabbitfish_quant/models/` with the card | only a reviewed PR sets `tradeable: true` |
 | D10 check | `... timestamps --receipts *.recv.csv.bz2 --streams <market files>` | are Delayed-key recordings a faithful timeline? |
 
+## 151 Trading Strategies signals
+
+`--features paper151_basic` (works on free Basic data) or `paper151_ladder` (needs
+recordings) adds the ten signals translated from *151 Trading Strategies*
+(`rabbitfish_quant.features.signals`; verdicts for all 175 entries in
+`docs/research/08-151-trading-strategies-fit.md`). They are mixed in **one** conditional logit
+(the paper's 3.20 alpha combos), never run as separate bets. `--estimator knn` (3.17) adds
+`log_p_knn`, the smoothed win rate of the 50 nearest training runners from other races, which
+the logit then weighs against the market. KNN models cannot be exported to quant yet.
+
+The same contract runs through every universe: a signal scores instruments within a
+cross-section (a race here; a trading day in the equity lab), and one combiner per universe
+mixes them.
+
 ## Data
 
 - **Training (D23):** free Betfair *Basic* historical data: GB greyhound WIN, 12 months

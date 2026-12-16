@@ -29,7 +29,7 @@ from alphalab import stats
 from alphalab.ledger import Ledger
 
 from . import STAGE
-from .model import BetSim, fit, log_loss_per_race, predict, simulate_bets
+from .model import BetSim, fit, knn_log_prob, log_loss_per_race, predict, simulate_bets
 
 DSR_MIN = 0.95
 
@@ -96,11 +96,19 @@ class VariantResult:
     logloss_market: float
     logloss_model: float
     sim: BetSim
+    estimator: str = "logit"
+    model_features: tuple[str, ...] = ()
 
     @property
     def per_bet_sharpe(self) -> float:
         r = self.sim.returns
         return float(r.mean() / r.std(ddof=1)) if len(r) > 2 and r.std(ddof=1) > 0 else 0.0
+
+
+def _replace_feats(res: VariantResult, model_feats, estimator: str) -> VariantResult:
+    from dataclasses import replace
+
+    return replace(res, estimator=estimator, model_features=tuple(model_feats))
 
 
 def _evaluate(name, features, l2, f, df, pr) -> VariantResult:
@@ -116,7 +124,7 @@ def _evaluate(name, features, l2, f, df, pr) -> VariantResult:
 
 
 def _log(ledger: Ledger, res: VariantResult, stage: str, pr: Preregistration, status: str, reason: str):
-    expr = json.dumps({"features": list(res.features), "l2": res.l2,
+    expr = json.dumps({"features": list(res.features), "l2": res.l2, "estimator": res.estimator,
                        "decision_seconds": pr.decision_seconds, "prereg": pr.sha()}, sort_keys=True)
     ledger.log(
         stage=stage, name=res.name, source="betfair", family="betfair_greyhound_win",
@@ -128,13 +136,25 @@ def _log(ledger: Ledger, res: VariantResult, stage: str, pr: Preregistration, st
     )
 
 
+def _with_knn(train: pd.DataFrame, evals: pd.DataFrame, features: tuple[str, ...]):
+    """Add log_p_knn to train (leave-race-out) and to the evaluation rows."""
+    knn_feats = ("log_p_market",) + features
+    train = train.assign(log_p_knn=knn_log_prob(train, train, knn_feats))
+    evals = evals.assign(log_p_knn=knn_log_prob(train, evals, knn_feats))
+    return train, evals, ("log_p_knn",)
+
+
 def run_variant(df: pd.DataFrame, pr: Preregistration, ledger: Ledger, name: str,
-                features: tuple[str, ...], l2: float = 1.0) -> VariantResult:
+                features: tuple[str, ...], l2: float = 1.0, estimator: str = "logit") -> VariantResult:
     s = split(df, pr)
     if s["train"]["market_id"].nunique() < 30 or s["validate"].empty:
         raise ValueError("not enough races in train/validate for this pre-registration")
-    f = fit(s["train"], features, l2)
-    res = _evaluate(name, features, l2, f, s["validate"], pr)
+    train, val, model_feats = s["train"], s["validate"], features
+    if estimator == "knn":
+        train, val, model_feats = _with_knn(train, val, features)
+    f = fit(train, model_feats, l2)
+    res = _evaluate(f"{name}" if estimator == "logit" else f"{name}[knn]", features, l2, f, val, pr)
+    res = _replace_feats(res, model_feats, estimator)
     better = res.logloss_model < res.logloss_market
     _log(ledger, res, STAGE, pr, "validated" if better else "rejected",
          "beats market log-loss on validate" if better else "no log-loss gain over market")
@@ -150,16 +170,19 @@ def _sr_var(ledger: Ledger) -> float:
 
 
 def final_test(df: pd.DataFrame, pr: Preregistration, ledger: Ledger, burn_path: Path,
-               name: str, features: tuple[str, ...], l2: float = 1.0) -> dict:
+               name: str, features: tuple[str, ...], l2: float = 1.0,
+               estimator: str = "logit") -> dict:
     """Fit on TRAIN+VALIDATE, evaluate once on TEST, return the validity card."""
     burn_path = Path(burn_path)
     if burn_path.exists():
         raise RuntimeError(f"test period already used ({burn_path.read_text().strip()}); "
                            "results on it are descriptive only. Pre-register a new test period.")
     s = split(df, pr)
-    trainval = pd.concat([s["train"], s["validate"]])
-    f = fit(trainval, features, l2)
-    res = _evaluate(name, features, l2, f, s["test"], pr)
+    trainval, test, model_feats = pd.concat([s["train"], s["validate"]]), s["test"], features
+    if estimator == "knn":
+        trainval, test, model_feats = _with_knn(trainval, test, features)
+    f = fit(trainval, model_feats, l2)
+    res = _replace_feats(_evaluate(name, features, l2, f, test, pr), model_feats, estimator)
     burn_path.parent.mkdir(parents=True, exist_ok=True)
     burn_path.write_text(f"{dt.datetime.now(dt.timezone.utc).isoformat()} {name} prereg={pr.sha()}\n")
     n_trials = max(ledger.n_trials(STAGE), 1)
@@ -205,7 +228,7 @@ def build_card(res: VariantResult, pr: Preregistration, n_trials: int, dsr: floa
                                    "of live performance.",
         }[tier],
         model=dict(market_weight=res.market_weight, weights=res.weights, features=list(res.features),
-                   l2=res.l2),
+                   l2=res.l2, estimator=res.estimator),
     )
 
 
@@ -219,11 +242,15 @@ def card_markdown(card: dict) -> str:
 
 def export_artifact(card: dict, path: Path, trained_on: str) -> Path:
     """Write a rabbitfish_quant model artifact. Always tradeable=false: promotion is a PR."""
+    from rabbitfish_quant.features.builder import FEATURE_VERSION
     from rabbitfish_quant.model.scorer import ModelArtifact
 
     m = card["model"]
+    if m.get("estimator", "logit") != "logit":
+        raise ValueError("only logit models export to rabbitfish_quant today; KNN needs its "
+                         "reference set shipped with the artifact (not built yet)")
     art = ModelArtifact(
-        name=card["strategy"], feature_version="v1", market_weight=m["market_weight"],
+        name=card["strategy"], feature_version=FEATURE_VERSION, market_weight=m["market_weight"],
         weights=m["weights"], trained_on=trained_on,
         notes=f"tier={card['tier']}; exported by alphalab.markets.betfair; promote by PR",
         tradeable=False,

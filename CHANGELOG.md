@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased - 151 Trading Strategies
+
+- **`alphalab.paper151`**: verdicts for all 175 numbered entries of Kakushadze & Serur (2018):
+  8 Betfair signals, 2 Betfair detectors, 2 Betfair models, 4 Betfair-later, 7 new equity
+  hypotheses, 4 already covered, 4 equity-later, 5 futures-later, 4 concepts, 133 not
+  applicable, and 2 excluded as illegal. Generated table: `docs/research/08-151-trading-strategies-fit.md`.
+- **7 equity hypotheses pre-registered** in `factors/hypotheses.py` (3.11-3.15, 4.3, 4.4).
+  Screened on CN CSI 300 2012-2020 through the discovery gates: **0/7 pass**. The trend family
+  has the wrong sign in A-shares. See `results/paper151/`.
+- **Betfair**: `--features paper151_basic|paper151_ladder` (signals from rabbitfish_quant
+  features v2) and `--estimator knn`.
+- **Cost:** `factors.hypotheses.HYPOTHESES` grows from 12 to 19, so the next `alphalab discover`
+  and Strategy C runs see 7 more candidates and the trial count rises. Synthetic Betfair runs
+  show noise variants reaching a validation log-loss gain of about +0.01 on a fair market.
+  That is exactly what the Deflated Sharpe gate is for.
+
 ## Unreleased - Betfair greyhounds market module
 
 - **`alphalab.markets.betfair`**: research half of the Rabbitfish Betfair system. It covers

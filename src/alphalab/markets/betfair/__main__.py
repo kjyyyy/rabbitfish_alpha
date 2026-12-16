@@ -19,7 +19,7 @@ import pandas as pd
 
 from alphalab.ledger import Ledger
 
-from . import BASIC_FEATURES, LADDER_FEATURES
+from . import BASIC_FEATURES, LADDER_FEATURES, paper151_features
 from .experiment import (
     Preregistration,
     card_markdown,
@@ -30,7 +30,18 @@ from .experiment import (
     run_variant,
 )
 
-FEATURE_SETS = {"basic": BASIC_FEATURES, "ladder": LADDER_FEATURES, "none": ()}
+FEATURE_SETS = {
+    "basic": BASIC_FEATURES,
+    "ladder": LADDER_FEATURES,
+    "none": (),
+    "paper151_basic": "paper151_basic",  # resolved lazily (needs rabbitfish_quant)
+    "paper151_ladder": "paper151_ladder",
+}
+
+
+def _features(name: str) -> tuple[str, ...]:
+    v = FEATURE_SETS[name]
+    return paper151_features(v.split("_")[1]) if isinstance(v, str) else v
 DEFAULT_DIR = Path("runs/betfair")
 
 
@@ -61,6 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         v.add_argument("--name", required=True)
         v.add_argument("--features", choices=sorted(FEATURE_SETS), default="basic")
         v.add_argument("--l2", type=float, default=1.0)
+        v.add_argument("--estimator", choices=["logit", "knn"], default="logit")
     t = sub.choices["test"]
     t.add_argument("--burn", type=Path, default=DEFAULT_DIR / "test_burned.txt")
     t.add_argument("--artifact", type=Path, default=DEFAULT_DIR / "artifact.json")
@@ -86,18 +98,19 @@ def main(argv: list[str] | None = None) -> int:
         pr = load_prereg(a.prereg)
         # CSV ledger (git-diffable). Add --db support once the lab database is set up.
         ledger = Ledger(a.ledger, cfg=SimpleNamespace(storage=SimpleNamespace(use_database=False)))
-        feats = FEATURE_SETS[a.features]
+        feats = _features(a.features)
         if a.cmd == "variant":
-            r = run_variant(df, pr, ledger, a.name, feats, a.l2)
+            r = run_variant(df, pr, ledger, a.name, feats, a.l2, a.estimator)
             print(json.dumps(dict(name=r.name, logloss_market=r.logloss_market,
                                   logloss_model=r.logloss_model, bets=r.sim.n_bets, roi=r.sim.roi,
                                   mean_clv=r.sim.mean_clv, weights=r.weights,
                                   market_weight=r.market_weight), indent=2))
         else:
-            card = final_test(df, pr, ledger, a.burn, a.name, feats, a.l2)
+            card = final_test(df, pr, ledger, a.burn, a.name, feats, a.l2, a.estimator)
             print(card_markdown(card))
-            export_artifact(card, a.artifact, trained_on=f"<{pr.validate_end}")
-            print(f"artifact (tradeable=false) -> {a.artifact}")
+            if a.estimator == "logit":
+                export_artifact(card, a.artifact, trained_on=f"<{pr.validate_end}")
+                print(f"artifact (tradeable=false) -> {a.artifact}")
     elif a.cmd == "timestamps":
         from .timestamps import check
 
