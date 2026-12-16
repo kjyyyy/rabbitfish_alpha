@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.20 - grok-preflight AM harvest (2026-12-16)
+
+Research artefacts only — **no `alphalab` package code change** (package remains 0.15.1).
+
+- **`results/v0.20-2026-12-16/`** — morning harvest of the external `grok-preflight` Solana
+  memecoin paper run. Dump max check **2026-12-16 09:35 UTC**: **4329** checked, **305** GO,
+  **3700** reject, **324** infra. First **72h** GO outcomes: n=27, win **0%**, median **−67.6%**.
+- **Outcomes (ok):** 1h 1992 / 6h 1846 / 24h 1474 / 72h 150. GO 1h median **−38.2%**,
+  total **−3.790 SOL**. Cumulative tweak trials **67** (63 prior + 4 new; 72h exit family +
+  holders near-miss 30–31). Nothing promoted.
+- **H12** token-unlock avoidance tested on free DefiLlama + Yahoo data (claim tier none;
+  schedule look-ahead). Ledger: `results/TWEAKS.md`.
+
 ## Unreleased - Betfair greyhounds market module
 
 - **`alphalab.markets.betfair`**: research half of the Rabbitfish Betfair system. It covers
