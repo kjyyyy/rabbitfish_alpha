@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Recompute grok-preflight paper metrics from the committed SQLite dump (v0.20 AM).
+"""Recompute grok-preflight paper metrics from the committed SQLite dump (v0.20 PM).
 
-Source of truth: sources/paper-db-dump.sql.gz (AM harvest 2026-12-16).
-Frozen ledgers: sources/variants-am.csv, sources/variants_oos-am.csv (v0.18 AM),
+Source of truth: sources/paper-db-dump.sql.gz (PM harvest 2026-12-16).
+AM dump is preserved at sources/paper-db-dump-am.sql.gz. Frozen ledgers:
+sources/variants-am.csv, sources/variants_oos-am.csv (v0.18 AM),
 sources/variants-pm.csv, sources/variants_oos-pm.csv (v0.18 PM),
 sources/variants-v019-am.csv, sources/variants_oos-v019-am.csv (v0.19 AM),
-sources/variants-v019-pm.csv, sources/variants_oos-v019-pm.csv (v0.19 PM full +
-post-v0.19-AM OOS — not rewritten).
+sources/variants-v019-pm.csv, sources/variants_oos-v019-pm.csv (v0.19 PM),
+sources/variants-v020-am.csv, sources/variants_oos-v020-am.csv (v0.20 AM full +
+post-v0.19-PM OOS — not rewritten).
 
-Out-of-sample split for tweaks invented through the v0.19 PM harvest: checks with
-ts after the PM max (2026-12-15T21:40:51.301118+00:00).
+Out-of-sample split for tweaks invented through the v0.20 AM harvest: checks with
+ts after the AM max (2026-12-16T09:35:44.225610+00:00).
 
 Usage (from this folder):
   python3 analyze_paper_dump.py
@@ -40,7 +42,7 @@ DUMP_GZ = HERE / "sources" / "paper-db-dump.sql.gz"
 DUMP_SQL = HERE / "sources" / "paper-db-dump.sql"
 TWEAKS_MD = HERE.parent / "TWEAKS.md"
 VERSION = "v0.20-2026-12-16"
-HARVEST = "AM"
+HARVEST = "PM"
 
 # Previous harvest cutoffs (for true OOS on earlier tweaks).
 PREV_PM_MAX_CHECK_TS = datetime.fromisoformat("2026-12-13T21:45:04+00:00").timestamp()
@@ -58,9 +60,13 @@ V018_PM_MAX_CHECK_TS = datetime.fromisoformat(
 V019_AM_MAX_CHECK_TS = datetime.fromisoformat(
     "2026-12-15T09:43:59.027033+00:00"
 ).timestamp()
-# v0.19 PM max check — holdout cut for everything invented through that harvest.
+# v0.19 PM max check — keep for cohort labels / prior-slice notes.
 V019_PM_MAX_CHECK_TS = datetime.fromisoformat(
     "2026-12-15T21:40:51.301118+00:00"
+).timestamp()
+# v0.20 AM max check — holdout cut for everything invented through that harvest.
+V020_AM_MAX_CHECK_TS = datetime.fromisoformat(
+    "2026-12-16T09:35:44.225610+00:00"
 ).timestamp()
 # Median pool_quote_usd of the 111 v0.18 AM GO rows (all had the field).
 AM_GO_POOL_QUOTE_USD_MEDIAN = 1710.0
@@ -72,6 +78,8 @@ FROZEN_V019_AM_VARIANTS = HERE / "sources" / "variants-v019-am.csv"
 FROZEN_V019_AM_OOS = HERE / "sources" / "variants_oos-v019-am.csv"
 FROZEN_V019_PM_VARIANTS = HERE / "sources" / "variants-v019-pm.csv"
 FROZEN_V019_PM_OOS = HERE / "sources" / "variants_oos-v019-pm.csv"
+FROZEN_V020_AM_VARIANTS = HERE / "sources" / "variants-v020-am.csv"
+FROZEN_V020_AM_OOS = HERE / "sources" / "variants_oos-v020-am.csv"
 
 HORIZONS = (1, 6, 24, 72)
 GATE_ORDER = [
@@ -734,6 +742,32 @@ def apply_exit_rule(
             else:
                 chosen_ret = r1[0]
                 exit_tag = "1h_no_later"
+        elif rule == "tp10_sl40_else_72h":
+            # Take +10% at 1h if hit, else −40% stop, else hold to 72h.
+            o72 = om.get(c.mint, {}).get(72)
+            r72 = (
+                ret_pnl(c, o72, dead_as_m100=False) if o72 else (None, None, "missing")
+            )
+            if r1[2] != "ok":
+                exit_tag = "no_1h"
+            elif r1[0] is not None and r1[0] >= 10.0:
+                chosen_ret = r1[0]
+                exit_tag = "tp10_1h"
+            elif r1[0] is not None and r1[0] <= -40.0:
+                chosen_ret = r1[0]
+                exit_tag = "sl40_1h"
+            elif r72[2] == "ok":
+                chosen_ret = r72[0]
+                exit_tag = "hold_72h"
+            elif r24[2] == "ok":
+                chosen_ret = r24[0]
+                exit_tag = "hold_24h_no_72h"
+            elif r6[2] == "ok":
+                chosen_ret = r6[0]
+                exit_tag = "hold_6h_no_later"
+            else:
+                chosen_ret = r1[0]
+                exit_tag = "1h_no_later"
         else:
             raise ValueError(f"unknown exit rule: {rule}")
 
@@ -811,12 +845,14 @@ def write_tweaks_md(
     new_v019_names: set[str],
     new_v019_pm_names: set[str],
     new_v020_names: set[str],
+    new_v020_pm_names: set[str],
     oos_base_med: float | None,
     v019_rationales: dict[str, tuple[str, str, str]],
     v019_pm_rationales: dict[str, tuple[str, str, str]],
     v020_rationales: dict[str, tuple[str, str, str]],
+    v020_pm_rationales: dict[str, tuple[str, str, str]],
 ) -> None:
-    """Rebuild TWEAKS.md: freeze through v0.19 PM; live = v0.20 AM + post-PM OOS."""
+    """Rebuild TWEAKS.md: freeze through v0.20 AM; live = v0.20 PM + post-AM OOS."""
     oos_by = {r["name"]: r for r in oos_rows}
     full_by = {r["name"]: r for r in full_rows}
     hist_am = _load_variant_csv(FROZEN_AM_VARIANTS)
@@ -827,6 +863,8 @@ def write_tweaks_md(
     hist_v019_oos = _load_variant_csv(FROZEN_V019_AM_OOS)
     hist_v019_pm = _load_variant_csv(FROZEN_V019_PM_VARIANTS)
     hist_v019_pm_oos = _load_variant_csv(FROZEN_V019_PM_OOS)
+    hist_v020 = _load_variant_csv(FROZEN_V020_AM_VARIANTS)
+    hist_v020_oos = _load_variant_csv(FROZEN_V020_AM_OOS)
 
     lines: list[str] = []
     lines.append("# Gate / strategy tweak ledger (grok-preflight paper)")
@@ -836,13 +874,15 @@ def write_tweaks_md(
     lines.append(
         "Every threshold / ignore-gate / exit / sizing idea tried against recorded "
         "`gates_json` + Jupiter outcome quotes. **Cumulative distinct trials: "
-        f"{cumulative_trials}** ({n_prior_trials} prior through v0.19 PM, "
-        f"+ {n_new_trials} new in v0.20 AM). Re-measuring an earlier tweak on newer "
+        f"{cumulative_trials}** ({n_prior_trials} prior through v0.20 AM, "
+        f"+ {n_new_trials} new in v0.20 PM). Re-measuring an earlier tweak on newer "
         "data is an out-of-sample check, not a new trial. "
-        "v0.18 AM, v0.18 PM, v0.19 AM, and v0.19 PM ledger columns are **frozen** "
-        "(`sources/variants-am.csv`, `variants_oos-am.csv`, `variants-pm.csv`, "
-        "`variants_oos-pm.csv`, `variants-v019-am.csv`, `variants_oos-v019-am.csv`, "
-        "`variants-v019-pm.csv`, `variants_oos-v019-pm.csv`)."
+        "v0.18 AM, v0.18 PM, v0.19 AM, v0.19 PM, and v0.20 AM ledger columns are "
+        "**frozen** (`sources/variants-am.csv`, `variants_oos-am.csv`, "
+        "`variants-pm.csv`, `variants_oos-pm.csv`, `variants-v019-am.csv`, "
+        "`variants_oos-v019-am.csv`, `variants-v019-pm.csv`, "
+        "`variants_oos-v019-pm.csv`, `variants-v020-am.csv`, "
+        "`variants_oos-v020-am.csv`)."
     )
     lines.append("")
     lines.append("## Multiple-testing caveat")
@@ -886,11 +926,18 @@ def write_tweaks_md(
         "| OOS post-v019-AM 1h | Checks after v0.19 AM max, scored at the v0.19 PM "
         "harvest (frozen) |"
     )
-    lines.append("| v0.20 AM 1h | Full morning dump through ~09:xx UTC 16 Dec |")
     lines.append(
-        "| OOS post-v019-PM 1h | Checks with `ts` **after** v0.19 PM max "
-        "(2026-12-15T21:40:51.301118+00:00). True holdout for tweaks invented "
-        "through the evening harvest, including the four v0.19 PM ideas. |"
+        "| v0.20 AM 1h | Full morning dump through ~09:35 UTC 16 Dec (frozen) |"
+    )
+    lines.append(
+        "| OOS post-v019-PM 1h | Checks after v0.19 PM max, scored at the v0.20 AM "
+        "harvest (frozen) |"
+    )
+    lines.append("| v0.20 PM 1h | Full evening dump through ~21:43 UTC 16 Dec |")
+    lines.append(
+        "| OOS post-v020-AM 1h | Checks with `ts` **after** v0.20 AM max "
+        "(2026-12-16T09:35:44.225610+00:00). True holdout for tweaks invented "
+        "through the morning harvest, including the four v0.20 AM ideas. |"
     )
     lines.append(
         "| Held? | Δ median vs that window's baseline ≥ 0, and only if the variant "
@@ -1183,7 +1230,7 @@ def write_tweaks_md(
     lines.append(
         "Full morning dump through 2026-12-15T09:43:59, and checks after "
         "2026-12-14T21:42:10. Frozen from `sources/variants-v019-am.csv` / "
-        "`variants_oos-v019-am.csv`. Not recomputed on the v0.19 PM dump."
+        "`variants_oos-v019-am.csv`. Not recomputed on the v0.20 PM dump."
     )
     lines.append("")
     lines.append(
@@ -1258,7 +1305,7 @@ def write_tweaks_md(
     lines.append(
         "Full evening dump through 2026-12-15T21:40:51, and checks after "
         "2026-12-15T09:43:59. Frozen from `sources/variants-v019-pm.csv` / "
-        "`variants_oos-v019-pm.csv`. Not recomputed on the v0.20 AM dump."
+        "`variants_oos-v019-pm.csv`. Not recomputed on the v0.20 PM dump."
     )
     lines.append("")
     lines.append(
@@ -1325,19 +1372,16 @@ def write_tweaks_md(
             f"{oos.get('median_pct_1h')} | {oos.get('delta_median_vs_baseline_1h')} | {note} |"
         )
 
-    # --- Live v0.20 AM remeasure + post-v0.19-PM holdout ---
+    # --- Frozen v0.20 AM remeasure + post-v0.19-PM holdout ---
     lines.append("")
     lines.append(
-        "## v0.20 AM remeasure and post-v0.19-PM holdout (not new trials)"
+        "## v0.20 AM remeasure and post-v0.19-PM holdout (frozen; not new trials)"
     )
     lines.append("")
     lines.append(
-        "Full morning dump, and checks with `ts` after "
-        "2026-12-15T21:40:51.301118+00:00. That post-PM window is the out-of-sample "
-        "check for tweaks invented at or before the evening harvest, including the "
-        "four v0.19 PM ideas. It is **not** a discovery holdout for the new AM ideas "
-        "below (those are first-look on this dump; the post-PM column is a temporal "
-        "split of that first look)."
+        "Full morning dump through 2026-12-16T09:35:44, and checks after "
+        "2026-12-15T21:40:51. Frozen from `sources/variants-v020-am.csv` / "
+        "`variants_oos-v020-am.csv`. Not recomputed on the v0.20 PM dump."
     )
     lines.append("")
     lines.append(
@@ -1367,29 +1411,26 @@ def write_tweaks_md(
             hist_v019_pm.get(name, {}).get("delta_median_vs_baseline_1h")
         )
 
-    remeasure_names = [
-        r["name"] for r in full_rows if r["name"] not in new_v020_names
-    ]
-    for name in remeasure_names:
-        full = full_by.get(name, {})
-        oos = oos_by.get(name, {})
-        oos_d = oos.get("delta_median_vs_baseline_1h")
-        held = _held_post_v019_pm(name, prior_delta_by_name.get(name), _num(oos_d))
+    for name, full in hist_v020.items():
+        if name in new_v020_names:
+            continue
+        oos = hist_v020_oos.get(name, {})
+        oos_d = _num(oos.get("delta_median_vs_baseline_1h"))
+        held = _held_post_v019_pm(name, prior_delta_by_name.get(name), oos_d)
         lines.append(
             f"| `{name}` | {full.get('n_1h')} | {full.get('median_pct_1h')} | "
             f"{full.get('delta_median_vs_baseline_1h')} | {oos.get('n_1h')} | "
-            f"{oos.get('median_pct_1h')} | {oos_d} | "
+            f"{oos.get('median_pct_1h')} | {oos.get('delta_median_vs_baseline_1h')} | "
             f"{full.get('partial_promotions', 0)} | {held} |"
         )
 
     lines.append("")
-    lines.append("## New AM ideas (first tried on v0.20 AM harvest)")
+    lines.append("## New AM ideas (first tried on v0.20 AM harvest) — frozen")
     lines.append("")
     lines.append(
         "Specified from the first thick 72h outcome cell and the 16 Dec INSIGHTS "
-        "holders near-miss note, before this dump's outcomes were treated as a "
-        "discovery sample. Each counts as a new trial. Baseline post-PM 1h median: "
-        f"**{oos_base_med}**%."
+        "holders near-miss note. Frozen numbers from the v0.20 AM harvest "
+        "(`sources/variants-v020-am.csv` / `variants_oos-v020-am.csv`)."
     )
     lines.append("")
     lines.append(
@@ -1398,9 +1439,89 @@ def write_tweaks_md(
     )
     lines.append("|---|---|---|---|---|---|---|---|---|---|")
     for name in sorted(new_v020_names):
+        r = hist_v020.get(name, {})
+        oos = hist_v020_oos.get(name, {})
+        fam, rationale, note = v020_rationales.get(name, ("other", "", ""))
+        lines.append(
+            f"| `{name}` | {fam} | {rationale} | {r.get('n_1h')} | {r.get('median_pct_1h')} | "
+            f"{r.get('delta_median_vs_baseline_1h')} | {oos.get('n_1h')} | "
+            f"{oos.get('median_pct_1h')} | {oos.get('delta_median_vs_baseline_1h')} | {note} |"
+        )
+
+    # --- Live v0.20 PM remeasure + post-AM holdout ---
+    lines.append("")
+    lines.append("## v0.20 PM remeasure and post-AM holdout (not new trials)")
+    lines.append("")
+    lines.append(
+        "Full evening dump, and checks with `ts` after "
+        "2026-12-16T09:35:44.225610+00:00. That post-AM window is the out-of-sample "
+        "check for tweaks invented at or before the morning harvest, including the "
+        "four v0.20 AM ideas. It is **not** a discovery holdout for the new PM ideas "
+        "below (those are first-look on this dump; the post-AM column is a temporal "
+        "split of that first look)."
+    )
+    lines.append("")
+    lines.append(
+        "| variant | PM n | PM med% | PM Δmed | post-AM n | post-AM med% | "
+        "post-AM Δmed | partial | held_post_AM |"
+    )
+    lines.append("|---|---|---|---|---|---|---|---|---|")
+
+    def _held_post_v020_am(
+        name: str, prior_delta: float | None, oos_d: float | None
+    ) -> str:
+        if name == "baseline_live_limits":
+            return "—"
+        if name in new_v020_pm_names:
+            return "first_look"
+        if prior_delta is None or prior_delta <= 0:
+            return "was_not_better_before"
+        if oos_d is None:
+            return "n/a"
+        return "yes" if oos_d >= 0 else "no"
+
+    for name, row in hist_v020.items():
+        if name not in prior_delta_by_name or prior_delta_by_name[name] is None:
+            prior_delta_by_name[name] = _num(row.get("delta_median_vs_baseline_1h"))
+    for name in new_v020_names:
+        prior_delta_by_name[name] = _num(
+            hist_v020.get(name, {}).get("delta_median_vs_baseline_1h")
+        )
+
+    remeasure_names = [
+        r["name"] for r in full_rows if r["name"] not in new_v020_pm_names
+    ]
+    for name in remeasure_names:
+        full = full_by.get(name, {})
+        oos = oos_by.get(name, {})
+        oos_d = oos.get("delta_median_vs_baseline_1h")
+        held = _held_post_v020_am(name, prior_delta_by_name.get(name), _num(oos_d))
+        lines.append(
+            f"| `{name}` | {full.get('n_1h')} | {full.get('median_pct_1h')} | "
+            f"{full.get('delta_median_vs_baseline_1h')} | {oos.get('n_1h')} | "
+            f"{oos.get('median_pct_1h')} | {oos_d} | "
+            f"{full.get('partial_promotions', 0)} | {held} |"
+        )
+
+    lines.append("")
+    lines.append("## New PM ideas (first tried on v0.20 PM harvest)")
+    lines.append("")
+    lines.append(
+        "Specified from the v0.20 AM TWEAKS / JOURNAL OOS hold-up notes and the "
+        "thicker 72h GO cell, before this dump's outcomes were treated as a "
+        "discovery sample. Each counts as a new trial. Baseline post-AM 1h median: "
+        f"**{oos_base_med}**%."
+    )
+    lines.append("")
+    lines.append(
+        "| variant | family | rationale / source | full n | full med% | full Δmed | "
+        "post-AM n | post-AM med% | post-AM Δmed | notes |"
+    )
+    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    for name in sorted(new_v020_pm_names):
         r = full_by.get(name, {})
         oos = oos_by.get(name, {})
-        fam, rationale, note = v020_rationales.get(name, ("other", "", ""))
+        fam, rationale, note = v020_pm_rationales.get(name, ("other", "", ""))
         lines.append(
             f"| `{name}` | {fam} | {rationale} | {r.get('n_1h')} | {r.get('median_pct_1h')} | "
             f"{r.get('delta_median_vs_baseline_1h')} | {oos.get('n_1h')} | "
@@ -1420,7 +1541,7 @@ def write_tweaks_md(
     lines.append("")
     lines.append(
         f"Generated by `{VERSION}` / `{HARVEST}` via `analyze_paper_dump.py`. "
-        f"Baseline post-v0.19-PM OOS median (1h): **{oos_base_med}**%."
+        f"Baseline post-v0.20-AM OOS median (1h): **{oos_base_med}**%."
     )
     lines.append("")
     TWEAKS_MD.write_text("\n".join(lines))
@@ -1721,6 +1842,9 @@ def main() -> None:
     post_v019_pm = [c for c in checks if c.ts > V019_PM_MAX_CHECK_TS + 1e-3]
     post_v019_pm_go = [c for c in go if c.ts > V019_PM_MAX_CHECK_TS + 1e-3]
     pre_v019_pm_go = [c for c in go if c.ts <= V019_PM_MAX_CHECK_TS + 1e-3]
+    post_v020_am = [c for c in checks if c.ts > V020_AM_MAX_CHECK_TS + 1e-3]
+    post_v020_am_go = [c for c in go if c.ts > V020_AM_MAX_CHECK_TS + 1e-3]
+    pre_v020_am_go = [c for c in go if c.ts <= V020_AM_MAX_CHECK_TS + 1e-3]
     # Historical slices for JOURNAL
     am_cohort = [c for c in checks if c.ts <= V017_AM_MAX_CHECK_TS + 1e-3]
     pm_window = [
@@ -1802,6 +1926,14 @@ def main() -> None:
     }
     go_pre_v019_pm = {
         str(h): collect_cell(pre_v019_pm_go, om, h, dead_as_m100=False)
+        for h in HORIZONS
+    }
+    go_post_v020_am = {
+        str(h): collect_cell(post_v020_am_go, om, h, dead_as_m100=False)
+        for h in HORIZONS
+    }
+    go_pre_v020_am = {
+        str(h): collect_cell(pre_v020_am_go, om, h, dead_as_m100=False)
         for h in HORIZONS
     }
     go_pre_pm = {
@@ -2873,7 +3005,99 @@ def main() -> None:
 
         return variants, exit_rows, names
 
-    # Full sample (morning dump)
+    def build_new_v020_pm_ideas(
+        pool: list[Check],
+        go_pool: list[Check],
+        base_1h_for_delta: dict[str, Any],
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], set[str]]:
+        """Four ideas from v0.20 AM OOS hold-up + thicker 72h GO cell."""
+        variants: list[dict[str, Any]] = []
+        names: set[str] = set()
+        baseline_limits = dict(BASE_LIMITS)
+
+        # 1) max_order_pct_6 — interpolate order ladder between 5 and 8
+        lim = dict(baseline_limits)
+        lim["max_order_pct_of_pool"] = 6.0
+        variants.append(
+            eval_gate_variant(
+                "max_order_pct_6",
+                lim,
+                set(),
+                "Order cap 6% between prior 5% and 8% ladder points.",
+                pool,
+                first_tried="v0.20-PM",
+                family="threshold",
+            )
+        )
+        names.add("max_order_pct_6")
+
+        # 2) max_order_pct_5_impact_1_holders_25 — combine held impact-1 with holders-25
+        lim = dict(baseline_limits)
+        lim["max_order_pct_of_pool"] = 5.0
+        lim["max_impact_pct"] = 1.0
+        lim["holders_top10_pct"] = 25.0
+        variants.append(
+            eval_gate_variant(
+                "max_order_pct_5_impact_1_holders_25",
+                lim,
+                set(),
+                "Held max_order_pct_5_impact_1 plus holders cap 25%.",
+                pool,
+                first_tried="v0.20-PM",
+                family="combo_threshold",
+            )
+        )
+        names.add("max_order_pct_5_impact_1_holders_25")
+
+        # 3) exit_tp10_sl40_else_72h — TP10 / SL40 else hold to 72h
+        exit_rows: list[dict[str, Any]] = []
+        m = apply_exit_rule(go_pool, om, "tp10_sl40_else_72h", pnl_notional_sol=0.05)
+        fake_1h = {
+            "n": m["n"],
+            "median_pct": m["median_pct"],
+            "mean_pct": m["mean_pct"],
+            "win_rate_pct": m["win_rate_pct"],
+            "total_pnl_sol": m["total_pnl_sol"],
+        }
+        fake_6h = {"n": 0, "median_pct": None, "total_pnl_sol": None}
+        row = comparison_row(
+            "exit_tp10_sl40_else_72h",
+            len(go_pool),
+            fake_1h,
+            fake_6h,
+            base_1h_for_delta,
+            0,
+        )
+        row["family"] = "exit"
+        row["first_tried"] = "v0.20-PM"
+        row["exit_detail"] = m
+        exit_rows.append(row)
+        names.add("exit_tp10_sl40_else_72h")
+
+        # 4) dex_only_order_5_holders_25 — DexScreener-only + order 5% + holders 25%
+        def dex_only(c: Check) -> bool:
+            return source_by_mint.get(c.mint) == "dexscreener_profiles"
+
+        lim = dict(baseline_limits)
+        lim["max_order_pct_of_pool"] = 5.0
+        lim["holders_top10_pct"] = 25.0
+        variants.append(
+            eval_gate_variant(
+                "dex_only_order_5_holders_25",
+                lim,
+                set(),
+                "DexScreener source + order cap 5% + holders 25%.",
+                pool,
+                first_tried="v0.20-PM",
+                family="combo_source_threshold",
+                source_filter=dex_only,
+            )
+        )
+        names.add("dex_only_order_5_holders_25")
+
+        return variants, exit_rows, names
+
+    # Full sample (evening dump)
     full_am = build_am_cohort(checks, label_baseline_go=go)
     full_base_1h = full_am[0]["by_horizon"]["1"]
     full_pm_v, full_pm_exits = build_pm_ideas(checks, go, full_base_1h)
@@ -2890,38 +3114,44 @@ def main() -> None:
     full_v020_v, full_v020_exits, new_v020_names = build_new_v020_am_ideas(
         checks, go, full_base_1h
     )
+    full_v020_pm_v, full_v020_pm_exits, new_v020_pm_names = build_new_v020_pm_ideas(
+        checks, go, full_base_1h
+    )
 
-    # OOS = checks after the v0.19 PM max. True holdout for tweaks through PM.
-    oos_am = build_am_cohort(post_v019_pm, label_baseline_go=post_v019_pm_go)
+    # OOS = checks after the v0.20 AM max. True holdout for tweaks through AM.
+    oos_am = build_am_cohort(post_v020_am, label_baseline_go=post_v020_am_go)
     oos_base_1h = collect_cell(
-        post_v019_pm_go, om, 1, dead_as_m100=False, pnl_notional_sol=0.05
+        post_v020_am_go, om, 1, dead_as_m100=False, pnl_notional_sol=0.05
     )
     oos_base_6h = collect_cell(
-        post_v019_pm_go, om, 6, dead_as_m100=False, pnl_notional_sol=0.05
+        post_v020_am_go, om, 6, dead_as_m100=False, pnl_notional_sol=0.05
     )
     oos_base_24h = collect_cell(
-        post_v019_pm_go, om, 24, dead_as_m100=False, pnl_notional_sol=0.05
+        post_v020_am_go, om, 24, dead_as_m100=False, pnl_notional_sol=0.05
     )
     oos_am[0]["by_horizon"]["1"] = oos_base_1h
     oos_am[0]["by_horizon"]["6"] = oos_base_6h
     oos_am[0]["by_horizon"]["24"] = oos_base_24h
     oos_pm_v, oos_pm_exits = build_pm_ideas(
-        post_v019_pm, post_v019_pm_go, oos_base_1h
+        post_v020_am, post_v020_am_go, oos_base_1h
     )
     oos_new_v, oos_new_exits, _ = build_new_am_ideas(
-        post_v019_pm, post_v019_pm_go, oos_base_1h
+        post_v020_am, post_v020_am_go, oos_base_1h
     )
     oos_pm_new_v, oos_pm_new_exits, _ = build_new_pm_ideas(
-        post_v019_pm, post_v019_pm_go, oos_base_1h
+        post_v020_am, post_v020_am_go, oos_base_1h
     )
     oos_v019_v, oos_v019_exits, _ = build_new_v019_am_ideas(
-        post_v019_pm, post_v019_pm_go, oos_base_1h
+        post_v020_am, post_v020_am_go, oos_base_1h
     )
     oos_v019_pm_v, oos_v019_pm_exits, _ = build_new_v019_pm_ideas(
-        post_v019_pm, post_v019_pm_go, oos_base_1h
+        post_v020_am, post_v020_am_go, oos_base_1h
     )
     oos_v020_v, oos_v020_exits, _ = build_new_v020_am_ideas(
-        post_v019_pm, post_v019_pm_go, oos_base_1h
+        post_v020_am, post_v020_am_go, oos_base_1h
+    )
+    oos_v020_pm_v, oos_v020_pm_exits, _ = build_new_v020_pm_ideas(
+        post_v020_am, post_v020_am_go, oos_base_1h
     )
 
     def comps(
@@ -2951,6 +3181,7 @@ def main() -> None:
     full_v019_comps = comps(full_v019_v, full_base_1h) + full_v019_exits
     full_v019_pm_comps = comps(full_v019_pm_v, full_base_1h) + full_v019_pm_exits
     full_v020_comps = comps(full_v020_v, full_base_1h) + full_v020_exits
+    full_v020_pm_comps = comps(full_v020_pm_v, full_base_1h) + full_v020_pm_exits
     oos_am_comps = comps(oos_am, oos_base_1h)
     oos_pm_comps = comps(oos_pm_v, oos_base_1h) + oos_pm_exits
     oos_new_comps = comps(oos_new_v, oos_base_1h) + oos_new_exits
@@ -2958,6 +3189,7 @@ def main() -> None:
     oos_v019_comps = comps(oos_v019_v, oos_base_1h) + oos_v019_exits
     oos_v019_pm_comps = comps(oos_v019_pm_v, oos_base_1h) + oos_v019_pm_exits
     oos_v020_comps = comps(oos_v020_v, oos_base_1h) + oos_v020_exits
+    oos_v020_pm_comps = comps(oos_v020_pm_v, oos_base_1h) + oos_v020_pm_exits
 
     all_full = (
         full_am_comps
@@ -2967,6 +3199,7 @@ def main() -> None:
         + full_v019_comps
         + full_v019_pm_comps
         + full_v020_comps
+        + full_v020_pm_comps
     )
     all_oos = (
         oos_am_comps
@@ -2976,6 +3209,7 @@ def main() -> None:
         + oos_v019_comps
         + oos_v019_pm_comps
         + oos_v020_comps
+        + oos_v020_pm_comps
     )
 
     eligible = [
@@ -3078,9 +3312,9 @@ def main() -> None:
             }
         )
 
-    # 63 through v0.19 PM. v0.20 AM ideas are the new trials.
-    n_prior = 63
-    n_new = len(full_v020_comps)
+    # 67 through v0.20 AM. v0.20 PM ideas are the new trials.
+    n_prior = 67
+    n_new = len(full_v020_pm_comps)
     cumulative = n_prior + n_new
 
     # Hypotheses
@@ -3114,19 +3348,9 @@ def main() -> None:
                 "EUA COT + futures prices; same free-price constraint as H3.",
             ),
             (
-                "H9",
-                "CFTC hedging pressure needs COT + futures panel; free but out of "
-                "scope for this AM paper harvest.",
-            ),
-            (
                 "H11",
                 "SolRPDS offline rug labels need GitHub dataset + PIT gate-input "
                 "reconstruction via RPC; larger offline project.",
-            ),
-            (
-                "H12",
-                "Token-unlock overlay needs DefiLlama emissions files + Binance "
-                "klines across many alts; not memecoin paper.db.",
             ),
             (
                 "H14",
@@ -3153,7 +3377,10 @@ def main() -> None:
     h2_post_v019_pm = run_h2(post_v019_pm, om, post_v019_pm_go, seed=20261216)
     h2_post_v019_pm["slice"] = "checks after v0.19 PM max"
     h2["post_v019_pm_slice"] = {k: h2_post_v019_pm.get(k) for k in h2_slice_keys}
-    h8 = run_h8(go, om, post_v019_pm_go)
+    h2_post_v020_am = run_h2(post_v020_am, om, post_v020_am_go, seed=20261216)
+    h2_post_v020_am["slice"] = "checks after v0.20 AM max"
+    h2["post_v020_am_slice"] = {k: h2_post_v020_am.get(k) for k in h2_slice_keys}
+    h8 = run_h8(go, om, post_v020_am_go)
     h10_path = HERE / "h10_results.json"
     if h10_path.exists():
         h10 = json.loads(h10_path.read_text())
@@ -3201,14 +3428,20 @@ def main() -> None:
         ),
     }
 
-    # Drop H5 / H13 / H12 from queued if tested (H12 only if results file exists)
+    # Drop H5 / H13 / H12 / H9 from queued if tested (results files).
     h12_path = HERE / "h12_results.json"
     h12 = None
     if h12_path.exists():
         h12 = json.loads(h12_path.read_text())
+    h9_path = HERE / "h9_results.json"
+    h9 = None
+    if h9_path.exists():
+        h9 = json.loads(h9_path.read_text())
     drop_queued = {"H5", "H13"}
     if h12 is not None and h12.get("status") != "queued":
         drop_queued.add("H12")
+    if h9 is not None and h9.get("status") != "queued":
+        drop_queued.add("H9")
     queued = [q for q in queued if q["id"] not in drop_queued]
     tested = [h1, h2, h8, h10]
     if h5.get("status") != "queued":
@@ -3221,6 +3454,21 @@ def main() -> None:
         queued.append(h13)
     if h12 is not None and h12.get("status") != "queued":
         tested.append(h12)
+    if h9 is not None and h9.get("status") != "queued":
+        tested.append(h9)
+    elif h9 is not None:
+        queued.append(h9)
+    else:
+        queued.append(
+            {
+                "id": "H9",
+                "status": "queued",
+                "why": (
+                    "CFTC hedging pressure (Basu & Miffre); free COT + Yahoo "
+                    "futures — run h9_hedging_pressure.py."
+                ),
+            }
+        )
     hypotheses = {
         "tested": tested,
         "queued": queued,
@@ -3245,15 +3493,15 @@ def main() -> None:
             "worst_pct": -100.0,
         },
         "note": (
-            "paper-report may lag the dump slightly (report ~4279 checked / 304 GO). "
-            "This dump is authoritative; count mismatches vs report are expected."
+            "paper-report is still the AM 09:15 report (unchanged). This PM dump "
+            "is authoritative and newer."
         ),
     }
 
     summary = {
         "version": VERSION,
         "harvest": HARVEST,
-        "title": "grok-preflight paper trading — morning harvest 2026-12-16",
+        "title": "grok-preflight paper trading — evening harvest 2026-12-16",
         "claim_tier": None,
         "evidence_of_alpha": False,
         "market": "solana_memecoin",
@@ -3265,13 +3513,15 @@ def main() -> None:
             "max_check_ts_utc": max_ts_iso,
             "min_check_ts_utc": min_ts_iso,
             "note": (
-                "AM dump 2026-12-16 Europe/London. Stored gzipped (pre-commit "
-                "check-added-large-files maxkb=2000). OOS for tweaks invented through "
-                "the v0.19 PM harvest = checks after 2026-12-15T21:40:51.301118+00:00. "
-                "post_v019_am slices retained for JOURNAL continuity vs prior harvest."
+                "PM dump 2026-12-16 Europe/London. Stored gzipped (pre-commit "
+                "check-added-large-files maxkb=2000). AM dump kept at "
+                "sources/paper-db-dump-am.sql.gz. OOS for tweaks invented through "
+                "the v0.20 AM harvest = checks after 2026-12-16T09:35:44.225610+00:00. "
+                "post_v019_pm slices retained for JOURNAL continuity vs prior harvest."
             ),
+            "am_dump": "sources/paper-db-dump-am.sql.gz",
             "uncompressed_sha256": (
-                "97b0d31da7f874f74cd636e154e3e65b3770a00b01c505422bdb4ff979ba5cdb"
+                "6d0026500736b71f374046cb288352c17f829963d196479d5bebee4d48d9ee10"
             ),
         },
         "cohort_cuts": {
@@ -3297,6 +3547,10 @@ def main() -> None:
             "n_checks_post_v019_pm": len(post_v019_pm),
             "n_go_post_v019_pm": len(post_v019_pm_go),
             "n_go_pre_v019_pm": len(pre_v019_pm_go),
+            "v020_am_max_check_ts_utc": "2026-12-16T09:35:44.225610+00:00",
+            "n_checks_post_v020_am": len(post_v020_am),
+            "n_go_post_v020_am": len(post_v020_am_go),
+            "n_go_pre_v020_am": len(pre_v020_am_go),
         },
         "handling_rules": {
             "ok": "Included in primary return cells: ret_pct=100*(value_sol-size_sol)/size_sol.",
@@ -3347,6 +3601,8 @@ def main() -> None:
             "post_v019_am": go_post_v019_am,
             "pre_v019_pm_remeasured": go_pre_v019_pm,
             "post_v019_pm": go_post_v019_pm,
+            "pre_v020_am_remeasured": go_pre_v020_am,
+            "post_v020_am": go_post_v020_am,
             "go_then_fell_90pct": fell_90,
             "passed_then_rugged": rugged,
             "go_paper_size_sol_observed": sorted({c.size_sol for c in go}),
@@ -3374,21 +3630,21 @@ def main() -> None:
         },
         "variants": {
             "n_prior_trials": n_prior,
-            "n_new_am_variants": n_new,
+            "n_new_pm_variants": n_new,
             "cumulative_distinct_trials": cumulative,
             "baseline_name": "baseline_live_limits",
             "oos_definition": (
-                "checks with ts after v0.19 PM max_check_ts "
-                "2026-12-15T21:40:51.301118+00:00"
+                "checks with ts after v0.20 AM max_check_ts "
+                "2026-12-16T09:35:44.225610+00:00"
             ),
             "multiple_testing_warning": (
                 f"Cumulative distinct trials = {cumulative} "
-                f"({n_prior} prior through v0.19 PM + {n_new} new AM). "
+                f"({n_prior} prior through v0.20 AM + {n_new} new PM). "
                 "Partial promotions and ignore-gate variants are not candidates. "
                 "Do not promote without a later harvest."
             ),
             "comparisons_1h_full": all_full,
-            "comparisons_1h_oos_post_v019_pm": all_oos,
+            "comparisons_1h_oos_post_v020_am": all_oos,
             "am_promising_oos_holdup_post_am": am_hold,
             "pm_promising_oos_holdup_post_am": pm_hold,
             "am_new_ideas_oos_holdup_post_am": am_new_hold,
@@ -3497,8 +3753,10 @@ def main() -> None:
                 cohort = "v019_am"
             elif c.ts <= V019_PM_MAX_CHECK_TS + 1e-3:
                 cohort = "v019_pm"
+            elif c.ts <= V020_AM_MAX_CHECK_TS + 1e-3:
+                cohort = "v020_am"
             else:
-                cohort = "post_v019_pm"
+                cohort = "post_v020_am"
             for h in HORIZONS:
                 o = om.get(c.mint, {}).get(h)
                 if not o:
@@ -3665,6 +3923,35 @@ def main() -> None:
             "Later gates may not have run on pure near-miss promotes — counted as partial.",
         ),
     }
+    v020_pm_rationales = {
+        "max_order_pct_6": (
+            "threshold",
+            "Interpolate order ladder between 5 and 8 because max_order_pct_5 kept "
+            "positive Δ OOS but absolute median still negative; try 6% as a midpoint "
+            "(source: v0.20 AM TWEAKS / JOURNAL OOS hold-up for max_order_pct_5 family).",
+            "New grid point between existing ladder values.",
+        ),
+        "max_order_pct_5_impact_1_holders_25": (
+            "combo_threshold",
+            "Combine held max_order_pct_5_impact_1 with the softer holders_25 from "
+            "v0.19 PM's max_order_pct_5_holders_25 "
+            "(source: v0.20 AM JOURNAL OOS table — both families held Δ).",
+            "New combo trial.",
+        ),
+        "exit_tp10_sl40_else_72h": (
+            "exit",
+            "Take +10% at 1h if hit else −40% stop else hold to 72h "
+            "(source: first thick 72h GO cell + prior exit_tp10 / sl40 families).",
+            "Exit mark only. Same GO selection as baseline.",
+        ),
+        "dex_only_order_5_holders_25": (
+            "combo_source_threshold",
+            "DexScreener-only + order 5% + holders 25% "
+            "(source: dexscreener_source_only held in AM post-PM window; soften "
+            "holders from prior dex_only_max_order_5).",
+            "New combo trial.",
+        ),
+    }
     write_tweaks_md(
         all_full,
         all_oos,
@@ -3676,10 +3963,12 @@ def main() -> None:
         new_v019_names=new_v019_names,
         new_v019_pm_names=new_v019_pm_names,
         new_v020_names=new_v020_names,
+        new_v020_pm_names=new_v020_pm_names,
         oos_base_med=oos_base_1h.get("median_pct"),
         v019_rationales=v019_rationales,
         v019_pm_rationales=v019_pm_rationales,
         v020_rationales=v020_rationales,
+        v020_pm_rationales=v020_pm_rationales,
     )
 
     print(f"version={VERSION} harvest={HARVEST}")
@@ -3695,6 +3984,9 @@ def main() -> None:
     print(
         f"post_v019_pm_checks={len(post_v019_pm)} post_v019_pm_go={len(post_v019_pm_go)}"
     )
+    print(
+        f"post_v020_am_checks={len(post_v020_am)} post_v020_am_go={len(post_v020_am_go)}"
+    )
     print(f"go_1h_ok={go_by_h['1']}")
     print(f"go_6h_ok={go_by_h['6']}")
     print(f"go_24h_ok={go_by_h['24']}")
@@ -3705,6 +3997,9 @@ def main() -> None:
     print(f"go_post_v019_pm_1h={go_post_v019_pm['1']}")
     print(f"go_post_v019_pm_24h={go_post_v019_pm['24']}")
     print(f"go_pre_v019_pm_1h={go_pre_v019_pm['1']}")
+    print(f"go_post_v020_am_1h={go_post_v020_am['1']}")
+    print(f"go_post_v020_am_24h={go_post_v020_am['24']}")
+    print(f"go_pre_v020_am_1h={go_pre_v020_am['1']}")
     print(f"oos_baseline_1h={oos_base_1h}")
     print(f"go_longest={go_longest}")
     print(f"ran_2x_n={len(ran_2x)} rugged_n={len(rugged)} fell90_n={len(fell_90)}")
@@ -3714,11 +4009,15 @@ def main() -> None:
         "max_order_pct_5",
         "max_order_pct_5_holders_20",
         "sell_sim_5_order_5",
+        "sell_sim_5_order_5_holders_20",
         "holders_top10_20",
         "max_order_pct_5_impact_1",
+        "max_order_pct_4",
+        "holders_near_miss_30_to_31",
         *sorted(new_v019_pm_names),
+        *sorted(new_v020_names),
     ]
-    print("focus_oos_holdup_post_v019_pm:")
+    print("focus_oos_holdup_post_v020_am:")
     for name in focus_holdup:
         full = next((r for r in all_full if r["name"] == name), None)
         oos = oos_by_name.get(name, {})
@@ -3761,8 +4060,17 @@ def main() -> None:
             f"d={full['delta_median_vs_baseline_1h']} partial={full.get('partial_promotions')} "
             f"oos n={oos['n_1h']} med={oos['median_pct_1h']} d={oos['delta_median_vs_baseline_1h']}"
         )
-    print("new_v020_am:")
+    print("new_v020_am_remeasure:")
     for name in sorted(new_v020_names):
+        full = next(r for r in all_full if r["name"] == name)
+        oos = next(r for r in all_oos if r["name"] == name)
+        print(
+            f"  {name}: full n={full['n_1h']} med={full['median_pct_1h']} "
+            f"d={full['delta_median_vs_baseline_1h']} partial={full.get('partial_promotions')} "
+            f"oos n={oos['n_1h']} med={oos['median_pct_1h']} d={oos['delta_median_vs_baseline_1h']}"
+        )
+    print("new_v020_pm:")
+    for name in sorted(new_v020_pm_names):
         full = next(r for r in all_full if r["name"] == name)
         oos = next(r for r in all_oos if r["name"] == name)
         print(
@@ -3774,6 +4082,10 @@ def main() -> None:
     print("H10", h10.get("status"), h10.get("headline"))
     print("H5", h5.get("status"), h5.get("headline"))
     print("H13", h13.get("status"), h13.get("headline"))
+    if h12 is not None:
+        print("H12", h12.get("status"), h12.get("verdict") or h12.get("headline"))
+    if h9 is not None:
+        print("H9", h9.get("status"), h9.get("verdict") or h9.get("headline"))
     print("H1 headline", h1["headline"])
     print(
         "H2",
@@ -3792,6 +4104,7 @@ def main() -> None:
     )
     print("H2 post_v019_am_slice", h2.get("post_v019_am_slice"))
     print("H2 post_v019_pm_slice", h2.get("post_v019_pm_slice"))
+    print("H2 post_v020_am_slice", h2.get("post_v020_am_slice"))
     print(
         "wrote summary.json hypotheses.json funnel.csv outcomes.csv "
         "variants.csv variants_oos.csv TWEAKS.md"
