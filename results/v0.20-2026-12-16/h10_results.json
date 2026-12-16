@@ -1,0 +1,194 @@
+{
+  "id": "H10",
+  "title": "Extreme-negative BTCUSDT funding, next 24h spot return",
+  "status": "tested",
+  "claim_tier": null,
+  "confidence": "low",
+  "data": {
+    "source": "https://data.binance.vision/",
+    "funding": "futures/um fundingRate BTCUSDT",
+    "spot": "spot/klines BTCUSDT 1h open-to-open 24h",
+    "n_funding_prints": 7578,
+    "n_hourly_opens": 63829,
+    "dropped_off_hour": 0,
+    "missed_price": 4,
+    "last_funding_utc": "2026-11-30T16:00:00Z",
+    "last_open_utc": "2026-12-13T23:00:00Z",
+    "first_scored_utc": "2020-06-29T00:00:00Z",
+    "last_scored_utc": "2026-11-30T16:00:00Z",
+    "fee_assumption": "10 bps per side spot taker (20 bps round trip) subtracted from the simple return. Assumption, not an account fill. Gross is the fee-free figure."
+  },
+  "rule": {
+    "window_days": 180,
+    "min_prior_prints": 300,
+    "low_decile": "rate <= trailing p10, current print excluded",
+    "high_decile_contrast": "rate >= trailing p90",
+    "split": "train T<2024-01-01, test T>=2024-01-01",
+    "seed_random_draw": 20261214,
+    "overlap": "Funding every 8h and a 24h return overlap. nw_t_lag2 is a Newey-West t on the event series with Bartlett lag 2. 00:00 UTC rows are the non-overlapping companion of the same rule."
+  },
+  "train_2019_2023": {
+    "n_events_with_24h": 3839,
+    "unconditional_gross": {
+      "n": 3839,
+      "mean": 0.001769,
+      "median": 0.000726,
+      "win_rate": 0.5163,
+      "nw_t_lag2": 2.248
+    },
+    "low_decile_gross": {
+      "n": 515,
+      "mean": 0.003522,
+      "median": 0.001348,
+      "win_rate": 0.5282,
+      "nw_t_lag2": 1.429
+    },
+    "low_decile_net_20bps": {
+      "n": 515,
+      "mean": 0.001522,
+      "median": -0.000652,
+      "win_rate": 0.4893,
+      "nw_t_lag2": 0.618
+    },
+    "high_decile_gross": {
+      "n": 884,
+      "mean": -0.000259,
+      "median": -0.002124,
+      "win_rate": 0.4536,
+      "nw_t_lag2": -0.187
+    },
+    "high_decile_net_20bps": {
+      "n": 884,
+      "mean": -0.002259,
+      "median": -0.004124,
+      "win_rate": 0.405,
+      "nw_t_lag2": -1.632
+    },
+    "low_decile_00utc_only_gross": {
+      "n": 181,
+      "mean": 0.002599,
+      "median": 0.001858,
+      "win_rate": 0.5249,
+      "nw_t_lag2": 0.969
+    },
+    "random_draw_same_n_gross": {
+      "n": 515,
+      "mean": 0.002803,
+      "median": 0.001207,
+      "win_rate": 0.534,
+      "nw_t_lag2": 1.916
+    },
+    "low_minus_uncond_mean_gross": 0.001753
+  },
+  "test_2024_2026": {
+    "n_events_with_24h": 3195,
+    "unconditional_gross": {
+      "n": 3195,
+      "mean": 0.000613,
+      "median": 0.000709,
+      "win_rate": 0.5208,
+      "nw_t_lag2": 1.013
+    },
+    "low_decile_gross": {
+      "n": 438,
+      "mean": 0.00245,
+      "median": 0.001674,
+      "win_rate": 0.5342,
+      "nw_t_lag2": 1.668
+    },
+    "low_decile_net_20bps": {
+      "n": 438,
+      "mean": 0.00045,
+      "median": -0.000326,
+      "win_rate": 0.4817,
+      "nw_t_lag2": 0.307
+    },
+    "high_decile_gross": {
+      "n": 509,
+      "mean": 0.003065,
+      "median": 0.001689,
+      "win_rate": 0.5501,
+      "nw_t_lag2": 1.981
+    },
+    "high_decile_net_20bps": {
+      "n": 509,
+      "mean": 0.001065,
+      "median": -0.000311,
+      "win_rate": 0.4951,
+      "nw_t_lag2": 0.688
+    },
+    "low_decile_00utc_only_gross": {
+      "n": 167,
+      "mean": 0.001448,
+      "median": 9e-06,
+      "win_rate": 0.503,
+      "nw_t_lag2": 0.752
+    },
+    "random_draw_same_n_gross": {
+      "n": 438,
+      "mean": 0.000238,
+      "median": 0.000141,
+      "win_rate": 0.5091,
+      "nw_t_lag2": 0.192
+    },
+    "low_minus_uncond_mean_gross": 0.001837
+  },
+  "headline": {
+    "n_events_with_24h": 3195,
+    "unconditional_gross": {
+      "n": 3195,
+      "mean": 0.000613,
+      "median": 0.000709,
+      "win_rate": 0.5208,
+      "nw_t_lag2": 1.013
+    },
+    "low_decile_gross": {
+      "n": 438,
+      "mean": 0.00245,
+      "median": 0.001674,
+      "win_rate": 0.5342,
+      "nw_t_lag2": 1.668
+    },
+    "low_decile_net_20bps": {
+      "n": 438,
+      "mean": 0.00045,
+      "median": -0.000326,
+      "win_rate": 0.4817,
+      "nw_t_lag2": 0.307
+    },
+    "high_decile_gross": {
+      "n": 509,
+      "mean": 0.003065,
+      "median": 0.001689,
+      "win_rate": 0.5501,
+      "nw_t_lag2": 1.981
+    },
+    "high_decile_net_20bps": {
+      "n": 509,
+      "mean": 0.001065,
+      "median": -0.000311,
+      "win_rate": 0.4951,
+      "nw_t_lag2": 0.688
+    },
+    "low_decile_00utc_only_gross": {
+      "n": 167,
+      "mean": 0.001448,
+      "median": 9e-06,
+      "win_rate": 0.503,
+      "nw_t_lag2": 0.752
+    },
+    "random_draw_same_n_gross": {
+      "n": 438,
+      "mean": 0.000238,
+      "median": 0.000141,
+      "win_rate": 0.5091,
+      "nw_t_lag2": 0.192
+    },
+    "low_minus_uncond_mean_gross": 0.001837
+  },
+  "verdict": "Test window is the only window that can support a claim. Train is a replication description, not a licence to retune the decile. No other cutoff was tried. Claim tier stays none: one asset, overlapping returns, a published and contested effect, and a fee assumption.",
+  "beats_unconditional_on_test_gross_mean": true,
+  "test_low_net_mean": 0.00045,
+  "test_low_gross_nw_t": 1.668,
+  "promoted": false
+}
