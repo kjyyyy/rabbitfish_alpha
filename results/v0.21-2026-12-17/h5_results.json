@@ -1,0 +1,109 @@
+{
+  "id": "H5",
+  "title": "Natural gas EIA storage-announcement-day effect",
+  "status": "tested",
+  "claim_tier": null,
+  "confidence": "low",
+  "data": {
+    "prices": "Yahoo Finance chart API NG=F daily (continuous front month)",
+    "calendar": "Thursday EIA storage reports with pre-specified holiday shifts",
+    "n_bars": 3007,
+    "first_bar": "2015-01-02",
+    "last_bar": "2026-12-15",
+    "n_announcement_sessions": 623,
+    "fee_assumption": "10 bps round-trip on continuous series (stated; not a fill model)"
+  },
+  "limitation": "Yahoo continuous NG=F splices create fake jumps on roll days; rolls often cluster near month-end and can contaminate announcement windows. Holiday shifts are a pre-specified approximation of EIA calendar moves, not scraped release times. Single-instrument inference; UK retail access not verified.",
+  "design": {
+    "signal": "long NG close-to-close on EIA storage report sessions only",
+    "benchmark": "non-announcement trading-day close-to-close returns",
+    "oos_start": "2020-01-01",
+    "source": "ideas-2026-12-14.md H5 / Prokopczuk et al. Energy Journal 2021"
+  },
+  "full_sample": {
+    "announcement": {
+      "label": "ann",
+      "n": 623,
+      "mean_pct": -0.1081,
+      "median_pct": -0.2535,
+      "win_rate_pct": 47.8,
+      "nw_t_lag5": -0.656
+    },
+    "other_days": {
+      "label": "other",
+      "n": 2383,
+      "mean_pct": 0.1482,
+      "median_pct": 0.0764,
+      "win_rate_pct": 50.8,
+      "nw_t_lag5": 1.831
+    },
+    "announcement_net_stated_fee": {
+      "label": "ann_net",
+      "n": 623,
+      "mean_pct": -0.2081,
+      "median_pct": -0.3535,
+      "win_rate_pct": 46.2,
+      "nw_t_lag5": -1.263
+    },
+    "mean_spread_ann_minus_other_pp": -0.2562,
+    "share_of_cumulative_return_on_ann_days": -0.2355
+  },
+  "in_sample_pre_2020": {
+    "announcement": {
+      "label": "ann_is",
+      "n": 260,
+      "mean_pct": -0.0804,
+      "median_pct": -0.1543,
+      "win_rate_pct": 48.1,
+      "nw_t_lag5": -0.431
+    },
+    "other_days": {
+      "label": "other_is",
+      "n": 995,
+      "mean_pct": 0.0412,
+      "median_pct": -0.0334,
+      "win_rate_pct": 49.1,
+      "nw_t_lag5": 0.438
+    },
+    "mean_spread_pp": -0.1216
+  },
+  "oos_2020_onward": {
+    "announcement": {
+      "label": "ann_oos",
+      "n": 363,
+      "mean_pct": -0.1278,
+      "median_pct": -0.3136,
+      "win_rate_pct": 47.7,
+      "nw_t_lag5": -0.512
+    },
+    "other_days": {
+      "label": "other_oos",
+      "n": 1388,
+      "mean_pct": 0.2249,
+      "median_pct": 0.2264,
+      "win_rate_pct": 52.0,
+      "nw_t_lag5": 1.855
+    },
+    "mean_spread_pp": -0.3527,
+    "announcement_net_stated_fee": {
+      "label": "ann_oos_net",
+      "n": 363,
+      "mean_pct": -0.2278,
+      "median_pct": -0.4136,
+      "win_rate_pct": 45.7,
+      "nw_t_lag5": -0.913
+    }
+  },
+  "headline": {
+    "oos_ann_n": 363,
+    "oos_ann_mean_pct": -0.1278,
+    "oos_ann_median_pct": -0.3136,
+    "oos_ann_nw_t": -0.512,
+    "oos_other_mean_pct": 0.2249,
+    "oos_spread_pp": -0.3527,
+    "oos_ann_net_mean_pct": -0.2278,
+    "full_share_cumret_on_ann": -0.2355
+  },
+  "verdict": "OOS (2020+) announcement-day mean -0.1278% vs other-day 0.2249% (spread -0.3527 pp, n=363, NW t=-0.512). After the stated 10 bp round trip, mean is -0.2278%. Yahoo continuous-roll contamination remains open. Claim tier: none. Not counted in the memecoin tweak trial ledger.",
+  "not_a_memecoin_tweak": true
+}
