@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.21 - grok-preflight AM harvest (2026-12-17)
+
+Research artefacts only — **no `alphalab` package code change** (package remains 0.15.1).
+
+- **`results/v0.21-2026-12-17/`** — morning harvest of the external `grok-preflight` Solana
+  memecoin paper run. Dump max check **2026-12-17 09:18 UTC**: **4918** checked, **362** GO,
+  **4173** reject, **383** infra. GO 72h n=107, win **1.9%**, median **−74.0%** (first
+  non-zero 72h win rate after a 0% streak).
+- **Outcomes (ok):** 1h 2291 / 6h 2236 / 24h 1992 / 72h 959. GO 1h median **−37.5%**,
+  total **−4.487 SOL**. Cumulative tweak trials **75** (71 prior + 4 new). Nothing promoted.
+- **H16** entry-hour conditioning and **H18** ETF day-of-year seasonality tested (both fail;
+  claim tier none). Still queued: H3–H4, H6–H7, H11, H14, H15 (MELT), H17 (NG seasonality).
+  Ledger: `results/TWEAKS.md`.
+
 ## Unreleased - 151 Trading Strategies
 
 - **`alphalab.paper151`**: verdicts for all 175 numbered entries of Kakushadze & Serur (2018):

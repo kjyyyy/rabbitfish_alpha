@@ -1,0 +1,81 @@
+{
+  "id": "H18",
+  "title": "Slow day-of-year seasonality on roll-free ETF panel",
+  "status": "tested",
+  "source": "ideas-2026-12-17.md H18; arXiv:2611.15657 (slow features)",
+  "data": {
+    "provider": "yahoo finance chart API (adj close); Stooq CSV JS-blocked",
+    "panel": [
+      "DBA",
+      "DBC",
+      "EFA",
+      "GLD",
+      "IEF",
+      "SLV",
+      "SPY",
+      "TLT",
+      "UNG",
+      "USO"
+    ],
+    "fetch_errors": {},
+    "n_symbols_used": 10
+  },
+  "params": {
+    "feature": "day_of_year",
+    "oos_start": "2015-01-01",
+    "fee_bps_one_side": 10.0,
+    "vol_window": 40,
+    "seed": 20261217,
+    "placebo": "shuffle DOY labels within each training year",
+    "execution": "signal on close d, earn ret into close d+1 (declared)"
+  },
+  "is_net": {
+    "label": "IS net",
+    "n": 2764,
+    "mean_daily": -0.000936,
+    "ann_pct_approx": -23.59,
+    "nw_t": -9.876,
+    "hit_rate_pct": 39.7
+  },
+  "oos_net": {
+    "label": "OOS net",
+    "n": 2755,
+    "mean_daily": -0.001039,
+    "ann_pct_approx": -26.17,
+    "nw_t": -9.781,
+    "hit_rate_pct": 39.6
+  },
+  "oos_gross": {
+    "label": "OOS gross",
+    "n": 2755,
+    "mean_daily": -2.7e-05,
+    "ann_pct_approx": -0.67,
+    "nw_t": -0.251,
+    "hit_rate_pct": 49.0
+  },
+  "placebo_is_net": {
+    "label": "placebo IS net",
+    "n": 2764,
+    "mean_daily": -0.00117,
+    "ann_pct_approx": -29.48,
+    "nw_t": -12.398,
+    "hit_rate_pct": 38.4
+  },
+  "placebo_oos_net": {
+    "label": "placebo OOS net",
+    "n": 2755,
+    "mean_daily": -0.000995,
+    "ann_pct_approx": -25.08,
+    "nw_t": -10.498,
+    "hit_rate_pct": 40.0
+  },
+  "clears_nw_t_gt_2_vs_flat": false,
+  "beats_placebo_oos_mean": false,
+  "passes_pre_registered_bar": false,
+  "limitation": "ETF substitute for futures panel; shorter history; commodity ETF contango; simple DOY mean is a coarse smoother; fees approximated via turnover; not Deflated Sharpe; Yahoo/Stooq terms \u2014 research use only.",
+  "verdict": "OOS net must clear NW t>2 vs flat and beat the DOY-shuffle placebo. FAIL / does not clear bar.",
+  "claim_tier": null,
+  "confidence": "low",
+  "events_csv": "h18_events.csv",
+  "one_line": "OOS net ann\u2248-26.17% NW t=-9.78; placebo ann\u2248-25.08%; fails pre-registered bar."
+}

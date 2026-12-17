@@ -1,0 +1,66 @@
+{
+  "id": "H16",
+  "title": "Entry-hour conditioning of GO vs random-entry null",
+  "status": "tested",
+  "source": "ideas-2026-12-17.md H16; arXiv:2606.08232 (prior: non-significant hour effect on a small paper sample)",
+  "data": "sources/paper-db-dump.sql.gz (GO + priced peers only)",
+  "params": {
+    "buckets_utc": [
+      "00-06",
+      "06-12",
+      "12-18",
+      "18-24"
+    ],
+    "seed": 20261217,
+    "k_null": 5,
+    "window_seconds": 1800,
+    "n_perm": 2000,
+    "pre_registered_contrast": "range of (GO median \u2212 null median) across buckets"
+  },
+  "n_go_with_peers": 357,
+  "overall": {
+    "go_1h_median_pct": -37.9,
+    "null_1h_median_pct": -5.4,
+    "go_minus_null_pp": -32.4
+  },
+  "by_bucket": {
+    "00-06": {
+      "n": 64,
+      "go_1h_median_pct": -29.8,
+      "null_1h_median_pct": -4.7,
+      "go_minus_null_pp": -25.1,
+      "paired_beat_rate_pct": 31.2
+    },
+    "06-12": {
+      "n": 112,
+      "go_1h_median_pct": -40.7,
+      "null_1h_median_pct": -7.2,
+      "go_minus_null_pp": -33.5,
+      "paired_beat_rate_pct": 29.5
+    },
+    "12-18": {
+      "n": 109,
+      "go_1h_median_pct": -32.4,
+      "null_1h_median_pct": -5.7,
+      "go_minus_null_pp": -26.7,
+      "paired_beat_rate_pct": 33.9
+    },
+    "18-24": {
+      "n": 72,
+      "go_1h_median_pct": -40.1,
+      "null_1h_median_pct": -4.4,
+      "go_minus_null_pp": -35.8,
+      "paired_beat_rate_pct": 27.8
+    }
+  },
+  "observed_delta_range_pp": 10.6,
+  "perm_p_one_sided_range_ge_obs": 0.6412,
+  "limitation": "Small n per bucket; hour may proxy DexScreener vs RugCheck mix; Jupiter memecoin quotes unreliable; GO book already loses vs null overall. Source paper itself reported non-significant hour effect.",
+  "verdict": "Pre-registered hour-bucket contrast on GO\u2212null \u0394. If permutation p is not small, do not claim hour conditioning. Absolute GO medians remain negative. Claim tier: none.",
+  "claim_tier": null,
+  "confidence": "low",
+  "counts_as_paper_gate_tweak_trial": false,
+  "note": "Hypothesis test on the paper book, not a gate-threshold tweak; not added to the TWEAKS cumulative trial count.",
+  "one_line": "Hour buckets do not separate GO\u2212null \u0394 (range 10.6 pp, perm p=0.6412). Fails.",
+  "passes": false
+}
