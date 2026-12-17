@@ -2,11 +2,11 @@
 
 *Research ledger, not advice. Nothing here places orders.*
 
-Every threshold / ignore-gate / exit / sizing idea tried against recorded `gates_json` + Jupiter outcome quotes. **Cumulative distinct trials: 71** (67 prior through v0.20 AM, + 4 new in v0.20 PM). Re-measuring an earlier tweak on newer data is an out-of-sample check, not a new trial. v0.18 AM, v0.18 PM, v0.19 AM, v0.19 PM, and v0.20 AM ledger columns are **frozen** (`sources/variants-am.csv`, `variants_oos-am.csv`, `variants-pm.csv`, `variants_oos-pm.csv`, `variants-v019-am.csv`, `variants_oos-v019-am.csv`, `variants-v019-pm.csv`, `variants_oos-v019-pm.csv`, `variants-v020-am.csv`, `variants_oos-v020-am.csv`).
+Every threshold / ignore-gate / exit / sizing idea tried against recorded `gates_json` + Jupiter outcome quotes. **Cumulative distinct trials: 75** (71 prior through v0.20 PM, + 4 new in v0.21 AM). Re-measuring an earlier tweak on newer data is an out-of-sample check, not a new trial. v0.18 AM, v0.18 PM, v0.19 AM, v0.19 PM, v0.20 AM, and v0.20 PM ledger columns are **frozen** (`sources/variants-am.csv`, `variants_oos-am.csv`, `variants-pm.csv`, `variants_oos-pm.csv`, `variants-v019-am.csv`, `variants_oos-v019-am.csv`, `variants-v019-pm.csv`, `variants_oos-v019-pm.csv`, `variants-v020-am.csv`, `variants_oos-v020-am.csv`, `variants-v020-pm.csv`, `variants_oos-v020-pm.csv`).
 
 ## Multiple-testing caveat
 
-With **I = 71** trials on overlapping paper samples, the expected max Sharpe under pure noise is roughly √(2 log I) (≈ 2.92 in Sharpe-like units). López de Prado notes ~20 iterations can manufacture a false edge at conventional significance. **No tweak is promoted** unless it beats baseline on a pre-registered later window; even then confidence stays low while n is tens–low hundreds of GO positions, fees/slippage are incomplete, and memecoin Jupiter quotes are unreliable.
+With **I = 75** trials on overlapping paper samples, the expected max Sharpe under pure noise is roughly √(2 log I) (≈ 2.94 in Sharpe-like units). López de Prado notes ~20 iterations can manufacture a false edge at conventional significance. **No tweak is promoted** unless it beats baseline on a pre-registered later window; even then confidence stays low while n is tens–low hundreds of GO positions, fees/slippage are incomplete, and memecoin Jupiter quotes are unreliable.
 
 ## How to read columns
 
@@ -24,8 +24,10 @@ With **I = 71** trials on overlapping paper samples, the expected max Sharpe und
 | OOS post-v019-AM 1h | Checks after v0.19 AM max, scored at the v0.19 PM harvest (frozen) |
 | v0.20 AM 1h | Full morning dump through ~09:35 UTC 16 Dec (frozen) |
 | OOS post-v019-PM 1h | Checks after v0.19 PM max, scored at the v0.20 AM harvest (frozen) |
-| v0.20 PM 1h | Full evening dump through ~21:43 UTC 16 Dec |
-| OOS post-v020-AM 1h | Checks with `ts` **after** v0.20 AM max (2026-12-16T09:35:44.225610+00:00). True holdout for tweaks invented through the morning harvest, including the four v0.20 AM ideas. |
+| v0.20 PM 1h | Full evening dump through ~21:43 UTC 16 Dec (frozen) |
+| OOS post-v020-AM 1h | Checks after v0.20 AM max, scored at the v0.20 PM harvest (frozen) |
+| v0.21 AM 1h | Full morning dump through ~09:18 UTC 17 Dec |
+| OOS post-v020-PM 1h | Checks with `ts` **after** v0.20 PM max (2026-12-16T21:43:17.513350+00:00). True holdout for tweaks invented through the evening harvest, including the four v0.20 PM ideas. |
 | Held? | Δ median vs that window's baseline ≥ 0, and only if the variant was already better than baseline when it was invented. |
 
 Primary cell: 1h `ok` only (pending/dead/no_position excluded from n).
@@ -172,7 +174,7 @@ Specified from the morning INSIGHTS note, the H1 freeze-then-holdout step, and H
 
 ## v0.19 AM remeasure and post-v0.18-PM holdout (frozen; not new trials)
 
-Full morning dump through 2026-12-15T09:43:59, and checks after 2026-12-14T21:42:10. Frozen from `sources/variants-v019-am.csv` / `variants_oos-v019-am.csv`. Not recomputed on the v0.20 PM dump.
+Full morning dump through 2026-12-15T09:43:59, and checks after 2026-12-14T21:42:10. Frozen from `sources/variants-v019-am.csv` / `variants_oos-v019-am.csv`. Not recomputed on the v0.21 AM dump.
 
 | variant | AM n | AM med% | AM Δmed | post-PM n | post-PM med% | post-PM Δmed | partial | held_post_PM |
 |---|---|---|---|---|---|---|---|---|
@@ -245,7 +247,7 @@ Specified from the 15 Dec INSIGHTS note and the newly thick 24h outcome cell. Fr
 
 ## v0.19 PM remeasure and post-v0.19-AM holdout (frozen; not new trials)
 
-Full evening dump through 2026-12-15T21:40:51, and checks after 2026-12-15T09:43:59. Frozen from `sources/variants-v019-pm.csv` / `variants_oos-v019-pm.csv`. Not recomputed on the v0.20 PM dump.
+Full evening dump through 2026-12-15T21:40:51, and checks after 2026-12-15T09:43:59. Frozen from `sources/variants-v019-pm.csv` / `variants_oos-v019-pm.csv`. Not recomputed on the v0.21 AM dump.
 
 | variant | PM n | PM med% | PM Δmed | post-AM n | post-AM med% | post-AM Δmed | partial | held_post_AM |
 |---|---|---|---|---|---|---|---|---|
@@ -322,7 +324,7 @@ Specified from the morning RESULTS / TWEAKS OOS decay notes and promising combos
 
 ## v0.20 AM remeasure and post-v0.19-PM holdout (frozen; not new trials)
 
-Full morning dump through 2026-12-16T09:35:44, and checks after 2026-12-15T21:40:51. Frozen from `sources/variants-v020-am.csv` / `variants_oos-v020-am.csv`. Not recomputed on the v0.20 PM dump.
+Full morning dump through 2026-12-16T09:35:44, and checks after 2026-12-15T21:40:51. Frozen from `sources/variants-v020-am.csv` / `variants_oos-v020-am.csv`. Not recomputed on the v0.21 AM dump.
 
 | variant | AM n | AM med% | AM Δmed | post-PM n | post-PM med% | post-PM Δmed | partial | held_post_PM |
 |---|---|---|---|---|---|---|---|---|
@@ -401,9 +403,9 @@ Specified from the first thick 72h outcome cell and the 16 Dec INSIGHTS holders 
 | `exit_sl40_else_72h` | exit | If 1h ≤ −40% take that mark else hold to 72h when quoted (source: extend exit_sl40_else_24h family to 72h hold). | 301 | -52.8 | -14.6 | 46 | -21.6 | -2.1 | Exit mark only. Same GO selection as baseline. |
 | `holders_near_miss_30_to_31` | threshold_promote | Promote holders rejects with real_top10 in (30%, 31%] (source: INSIGHTS 2026-12-16 — new holders 2x-runners at top10 30.8% and 30.9%; tighter than prior 30_to_35). | 312 | -38.1 | 0.1 | 50 | -16.2 | 3.3 | Later gates may not have run on pure near-miss promotes — counted as partial. |
 
-## v0.20 PM remeasure and post-AM holdout (not new trials)
+## v0.20 PM remeasure and post-AM holdout (frozen; not new trials)
 
-Full evening dump, and checks with `ts` after 2026-12-16T09:35:44.225610+00:00. That post-AM window is the out-of-sample check for tweaks invented at or before the morning harvest, including the four v0.20 AM ideas. It is **not** a discovery holdout for the new PM ideas below (those are first-look on this dump; the post-AM column is a temporal split of that first look).
+Full evening dump through 2026-12-16T21:43:17, and checks after 2026-12-16T09:35:44. Frozen from `sources/variants-v020-pm.csv` / `variants_oos-v020-pm.csv`. Not recomputed on the v0.21 AM dump.
 
 | variant | PM n | PM med% | PM Δmed | post-AM n | post-AM med% | post-AM Δmed | partial | held_post_AM |
 |---|---|---|---|---|---|---|---|---|
@@ -475,9 +477,9 @@ Full evening dump, and checks with `ts` after 2026-12-16T09:35:44.225610+00:00. 
 | `exit_prefer_longest_1h6h24h72h` | 337 | -61.9 | -24.2 | 32 | -31.6 | -15.1 | 0 | was_not_better_before |
 | `exit_sl40_else_72h` | 336 | -54.7 | -17.0 | 32 | -31.6 | -15.1 | 0 | was_not_better_before |
 
-## New PM ideas (first tried on v0.20 PM harvest)
+## New PM ideas (first tried on v0.20 PM harvest) — frozen
 
-Specified from the v0.20 AM TWEAKS / JOURNAL OOS hold-up notes and the thicker 72h GO cell, before this dump's outcomes were treated as a discovery sample. Each counts as a new trial. Baseline post-AM 1h median: **-16.5**%.
+Specified from the v0.20 AM TWEAKS / JOURNAL OOS hold-up notes and the thicker 72h GO cell. Frozen numbers from the v0.20 PM harvest (`sources/variants-v020-pm.csv` / `variants_oos-v020-pm.csv`).
 
 | variant | family | rationale / source | full n | full med% | full Δmed | post-AM n | post-AM med% | post-AM Δmed | notes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -486,8 +488,97 @@ Specified from the v0.20 AM TWEAKS / JOURNAL OOS hold-up notes and the thicker 7
 | `max_order_pct_5_impact_1_holders_25` | combo_threshold | Combine held max_order_pct_5_impact_1 with the softer holders_25 from v0.19 PM's max_order_pct_5_holders_25 (source: v0.20 AM JOURNAL OOS table — both families held Δ). | 197 | -17.3 | 20.4 | 21 | -19.0 | -2.5 | New combo trial. |
 | `max_order_pct_6` | threshold | Interpolate order ladder between 5 and 8 because max_order_pct_5 kept positive Δ OOS but absolute median still negative; try 6% as a midpoint (source: v0.20 AM TWEAKS / JOURNAL OOS hold-up for max_order_pct_5 family). | 466 | -21.5 | 16.2 | 46 | -13.9 | 2.6 | New grid point between existing ladder values. |
 
+## v0.21 AM remeasure and post-v0.20-PM holdout
+
+Full morning dump, and checks with `ts` after 2026-12-16T21:43:17.513350+00:00. That post-PM window is the out-of-sample check for tweaks invented at or before the evening harvest, including the four v0.20 PM ideas. It is **not** a discovery holdout for the new AM ideas below (those are first-look on this dump; the post-PM column is a temporal split of that first look).
+
+| variant | AM n | AM med% | AM Δmed | post-PM n | post-PM med% | post-PM Δmed | partial | held_post_PM |
+|---|---|---|---|---|---|---|---|---|
+| `baseline_live_limits` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | — |
+| `ignore_gate_1_authority` | 365 | -37.0 | 0.5 | 18 | -36.0 | 0.0 | 627 | was_not_better_before |
+| `ignore_gate_2_sell_sim` | 474 | -46.1 | -8.6 | 21 | -52.1 | -16.1 | 1800 | was_not_better_before |
+| `ignore_gate_3_liquidity` | 1722 | -4.2 | 33.3 | 48 | -3.4 | 32.6 | 1542 | yes |
+| `ignore_gate_4_holders` | 479 | -39.4 | -1.9 | 28 | -36.0 | 0.0 | 128 | was_not_better_before |
+| `ignore_gate_5_creator` | 367 | -38.2 | -0.7 | 18 | -36.0 | 0.0 | 8 | was_not_better_before |
+| `ignore_gate_6_chase_impact` | 426 | -39.1 | -1.6 | 18 | -36.0 | 0.0 | 68 | was_not_better_before |
+| `ignore_gate_7_freshness` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `sell_sim_max_loss_5` | 351 | -35.3 | 2.2 | 18 | -36.0 | 0.0 | 0 | yes |
+| `sell_sim_max_loss_10` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `sell_sim_max_loss_15` | 367 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `sell_sim_max_loss_20` | 368 | -37.3 | 0.2 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_order_pct_1` | 291 | -45.4 | -7.9 | 16 | -48.8 | -12.8 | 0 | was_not_better_before |
+| `max_order_pct_2` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_order_pct_3` | 408 | -27.8 | 9.7 | 18 | -36.0 | 0.0 | 0 | yes |
+| `max_order_pct_5` | 478 | -22.9 | 14.6 | 20 | -30.7 | 5.3 | 0 | yes |
+| `holders_top10_20` | 99 | -24.6 | 12.9 | 5 | -70.3 | -34.3 | 0 | no |
+| `holders_top10_30` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `holders_top10_40` | 421 | -39.7 | -2.2 | 25 | -40.6 | -4.6 | 0 | was_not_better_before |
+| `holders_top10_50` | 445 | -40.0 | -2.5 | 26 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_impact_pct_1` | 153 | -40.2 | -2.7 | 5 | -27.0 | 9.0 | 0 | yes |
+| `max_impact_pct_3` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_impact_pct_5` | 373 | -38.0 | -0.5 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_impact_pct_8` | 385 | -38.0 | -0.5 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_chase_pct_5` | 345 | -37.2 | 0.3 | 17 | -31.4 | 4.6 | 0 | was_not_better_before |
+| `max_chase_pct_10` | 353 | -37.2 | 0.3 | 17 | -31.4 | 4.6 | 0 | was_not_better_before |
+| `max_chase_pct_15` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_chase_pct_25` | 363 | -37.9 | -0.4 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `max_order_pct_5_impact_1` | 272 | -18.7 | 18.8 | 7 | -20.9 | 15.1 | 0 | yes |
+| `max_order_pct_5_holders_20` | 218 | -16.1 | 21.4 | 7 | -57.1 | -21.1 | 0 | no |
+| `max_order_pct_3_impact_1` | 202 | -25.0 | 12.5 | 5 | -27.0 | 9.0 | 0 | yes |
+| `sell_sim_5_order_5` | 470 | -22.5 | 15.0 | 20 | -30.7 | 5.3 | 0 | yes |
+| `tight_order1_impact1_holders20` | 16 | -52.0 | -14.5 | 1 | -70.3 | -34.3 | 0 | was_not_better_before |
+| `dexscreener_source_only` | 299 | -32.4 | 5.1 | 16 | -36.0 | 0.0 | 0 | yes |
+| `size_half_0.025` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `exit_always_1h` | 359 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `exit_always_6h` | 360 | -49.6 | -12.1 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `exit_prefer_longest_1h6h` | 360 | -49.6 | -12.1 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `exit_tp20_sl40_else_6h` | 359 | -45.5 | -8.0 | 18 | -39.4 | -3.4 | 0 | was_not_better_before |
+| `exit_sl50_else_6h` | 359 | -51.3 | -13.8 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `exit_tp10_else_6h` | 359 | -46.6 | -9.1 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `exit_dead_1h_as_m100` | 360 | -37.7 | -0.2 | 18 | -36.0 | 0.0 | 0 | was_not_better_before |
+| `promote_order_near_miss_2_to_5` | 478 | -22.9 | 14.6 | 20 | -30.7 | 5.3 | 126 | yes |
+| `max_order_pct_8` | 518 | -20.2 | 17.3 | 24 | -23.9 | 12.1 | 0 | yes |
+| `holders_top10_25` | 236 | -31.6 | 5.9 | 12 | -59.6 | -23.6 | 0 | no |
+| `pool_quote_usd_min_1000` | 248 | -53.8 | -16.3 | 11 | -65.7 | -29.7 | 0 | was_not_better_before |
+| `chase_nonpositive` | 285 | -30.0 | 7.5 | 16 | -30.7 | 5.3 | 0 | yes |
+| `dex_only_max_order_5` | 357 | -21.2 | 16.3 | 18 | -30.7 | 5.3 | 0 | yes |
+| `max_order_5_holders_20_chase0` | 88 | -21.1 | 16.4 | 4 | -63.7 | -27.7 | 0 | no |
+| `exit_prefer_longest_1h6h24h` | 360 | -63.9 | -26.4 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `promote_lp_lock_rejects` | 535 | -44.8 | -7.3 | 19 | -31.4 | 4.6 | 226 | was_not_better_before |
+| `promote_pool_pair_rejects` | 762 | -6.7 | 30.8 | 23 | -27.0 | 9.0 | 232 | yes |
+| `exclude_pump_suffix` | 77 | -29.8 | 7.7 | 2 | -88.8 | -52.8 | 0 | was_not_better_before |
+| `pool_quote_usd_min_am_go_median` | 205 | -51.7 | -14.2 | 8 | -71.5 | -35.5 | 0 | was_not_better_before |
+| `exit_sl50_else_24h` | 359 | -58.1 | -20.6 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `holders_near_miss_30_to_35` | 401 | -38.9 | -1.4 | 22 | -36.0 | 0.0 | 42 | was_not_better_before |
+| `chase_near_miss_15_to_20` | 361 | -37.5 | 0.0 | 18 | -36.0 | 0.0 | 2 | yes |
+| `rugcheck_source_only` | 60 | -40.5 | -3.0 | 2 | -39.0 | -3.0 | 0 | was_not_better_before |
+| `exit_always_24h` | 360 | -63.9 | -26.4 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `max_order_pct_4` | 451 | -24.8 | 12.7 | 19 | -31.4 | 4.6 | 0 | yes |
+| `max_order_pct_5_holders_25` | 355 | -19.9 | 17.6 | 14 | -44.3 | -8.3 | 0 | no |
+| `sell_sim_5_order_5_holders_20` | 216 | -16.0 | 21.5 | 7 | -57.1 | -21.1 | 0 | no |
+| `exit_sl40_else_24h` | 359 | -55.9 | -18.4 | 18 | -39.4 | -3.4 | 0 | was_not_better_before |
+| `holders_near_miss_30_to_31` | 371 | -37.5 | 0.0 | 19 | -40.6 | -4.6 | 12 | no |
+| `exit_always_72h` | 360 | -65.2 | -27.7 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `exit_prefer_longest_1h6h24h72h` | 360 | -65.2 | -27.7 | 18 | -34.8 | 1.2 | 0 | was_not_better_before |
+| `exit_sl40_else_72h` | 359 | -56.2 | -18.7 | 18 | -39.4 | -3.4 | 0 | was_not_better_before |
+| `max_order_pct_6` | 496 | -21.4 | 16.1 | 23 | -27.0 | 9.0 | 0 | yes |
+| `max_order_pct_5_impact_1_holders_25` | 204 | -17.2 | 20.3 | 4 | -18.5 | 17.5 | 0 | yes |
+| `dex_only_order_5_holders_25` | 251 | -13.0 | 24.5 | 12 | -46.7 | -10.7 | 0 | no |
+| `exit_tp10_sl40_else_72h` | 359 | -50.5 | -13.0 | 18 | -39.4 | -3.4 | 0 | was_not_better_before |
+
+## New AM ideas (first tried on v0.21 AM)
+
+Specified from the v0.20 PM TWEAKS / OOS hold-up notes and the 17 Dec INSIGHTS GO-leak note, before this dump's outcomes were treated as a discovery sample. Each counts as a new trial. Baseline post-PM 1h median: **-36.0**%.
+
+| variant | family | rationale / source | full n | full med% | full Δmed | post-PM n | post-PM med% | post-PM Δmed | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| `dex_only_sell_sim_5_order_5` | combo_source_threshold | DexScreener-only + sell_sim 5 + order 5 (source: dex_only_order_5_holders_25 held + sell_sim_5_order_5 held). | 351 | -21.2 | 16.3 | 18 | -30.7 | 5.3 | New combo trial. |
+| `exit_sl30_else_6h` | exit | If 1h ≤ −30% take that mark else hold to 6h when quoted (source: INSIGHTS 2026-12-17 GO leak rose to 15.8% and median worsened to −65.4%; tighter than sl40/sl50 families). | 359 | -46.0 | -8.5 | 18 | -39.4 | -3.4 | Exit mark only. Same GO selection as baseline. |
+| `max_order_pct_7` | threshold | Continue order ladder between 6 and 8 because max_order_pct_6 first-look held Δ+2.6 (source: v0.20 PM new ideas). | 507 | -20.8 | 16.7 | 23 | -27.0 | 9.0 | New grid point between existing ladder values. |
+| `sell_sim_5_order_5_holders_25` | combo_threshold | Combine held sell_sim_5_order_5 (post-AM Δ+4.3) with softer holders 25% (source: v0.20 PM OOS table; sell_sim_5_order_5 held; holders_20 combo tiny-n). | 349 | -19.5 | 18.0 | 14 | -44.3 | -8.3 | New combo trial. |
+
 ## Promotion rule (this lab)
 
 A tweak may be labelled **candidate** only if: (1) Δ median vs baseline ≥ 0 on a true post-invention holdout, (2) n_OOS is not trivially smaller in a way that selects away the left tail without a mechanism, (3) partial ignore-gate promotions are excluded, and (4) the cumulative trial count is disclosed. Even then confidence is **low** until longer horizons and a later harvest replicate.
 
-Generated by `v0.20-2026-12-16` / `PM` via `analyze_paper_dump.py`. Baseline post-v0.20-AM OOS median (1h): **-16.5**%.
+Generated by `v0.21-2026-12-17` / `AM` via `analyze_paper_dump.py`. Baseline post-v0.20-PM OOS median (1h): **-36.0**%.
